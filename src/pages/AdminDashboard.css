@@ -1,0 +1,206 @@
+/* ========================================
+   ADMIN DASHBOARD STYLES — Adaptive UI
+   ======================================== */
+
+.admin-dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.admin-header {
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  padding: 0 var(--space-xl);
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-header-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.admin-workspace {
+  display: flex;
+  flex-grow: 1;
+  height: calc(100vh - var(--navbar-height));
+  overflow: hidden;
+}
+
+.admin-sidebar {
+  width: 260px;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-sm);
+  overflow-y: auto;
+}
+
+.admin-sidebar-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: var(--radius-md);
+  text-align: left;
+  justify-content: flex-start;
+  cursor: pointer;
+  margin-bottom: 4px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.admin-sidebar-tab:hover {
+  background: var(--btn-hover-bg);
+  color: var(--text-primary);
+}
+
+.admin-sidebar-tab--active {
+  background: var(--gradient-primary);
+  color: white !important;
+}
+
+.admin-main {
+  flex-grow: 1;
+  padding: var(--space-xl);
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+}
+
+.admin-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.admin-tab-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-sm);
+  color: var(--text-primary);
+}
+
+.admin-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.admin-card-row:hover {
+  border-color: var(--text-accent);
+}
+
+.admin-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.admin-stat-chip {
+  padding: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+.admin-form-group {
+  margin-bottom: var(--space-md);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.admin-inline-edit {
+  display: flex;
+  gap: var(--space-sm);
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-backup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.admin-backup-card {
+  padding: var(--space-xl);
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 220px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .admin-workspace {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: row;
+    overflow-x: auto;
+    padding: var(--space-sm);
+  }
+  .admin-sidebar-tab {
+    margin-bottom: 0;
+    margin-right: 6px;
+    white-space: nowrap;
+    width: auto;
+  }
+  .admin-main {
+    padding: var(--space-md);
+  }
+  .admin-container {
+    padding: var(--space-lg);
+  }
+  .admin-form-grid, .admin-backup-grid {
+    grid-template-columns: 1fr;
+  }
+}

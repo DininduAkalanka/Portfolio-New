@@ -1,0 +1,270 @@
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
+import { useTheme } from '../context/ThemeContext';
+import './Navbar.css';
+
+const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+];
+
+function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClick, toggleTheme, theme }) {
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            key="mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={onClose}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(6,6,10,0.65)',
+              zIndex: 10001,
+              WebkitTapHighlightColor: 'transparent',
+            }}
+          />
+
+          {/* Drawer */}
+          <motion.div
+            key="mobile-drawer"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', stiffness: 320, damping: 32, mass: 0.9 }}
+            className="navbar__mobile-menu"
+            style={{ zIndex: 10002 }}
+          >
+            {/* Header */}
+            <div className="navbar__mobile-header">
+              <span className="navbar__mobile-title">Menu</span>
+              <button
+                className="navbar__mobile-close"
+                onClick={onClose}
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Links */}
+            <nav className="navbar__mobile-links">
+              {navLinks.map((link, i) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  className={`navbar__mobile-link${activeSection === link.href.slice(1) ? ' navbar__mobile-link--active' : ''}`}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.045, duration: 0.3 }}
+                  onClick={(e) => handleClick(e, link.href)}
+                >
+                  <span className="navbar__mobile-link-num">0{i + 1}</span>
+                  {link.label}
+                </motion.a>
+              ))}
+            </nav>
+
+            {/* Theme Toggle */}
+            <motion.button
+              onClick={toggleTheme}
+              className="navbar__mobile-theme-toggle"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: navLinks.length * 0.045 + 0.1, duration: 0.35 }}
+              aria-label="Toggle theme"
+            >
+              {theme === 'light' ? (
+                <><Moon size={16} /> Switch to Dark</>
+              ) : (
+                <><Sun size={16} /> Switch to Light</>
+              )}
+            </motion.button>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+}
+
+function Navbar() {
+  const { profile } = usePortfolio();
+  const { theme, toggleTheme } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '-20% 0px -55% 0px' }
+    );
+
+    const sectionIds = navLinks.map((link) => link.href.slice(1));
+    const observedElements = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        observer.observe(el);
+        observedElements.push(el);
+      }
+    });
+
+    return () => {
+      observedElements.forEach((el) => observer.unobserve(el));
+    };
+  }, []);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
+
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+    document.body.style.overflow = '';
+  };
+
+  const handleClick = (e, href) => {
+    e.preventDefault();
+    const el = document.querySelector(href);
+    if (mobileOpen) {
+      closeMobileMenu();
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      }
+    } else {
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <>
+      <nav
+        className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
+        role="navigation"
+        aria-label="Main navigation"
+      >
+        <div className="container navbar__container">
+          {/* Logo */}
+          <a href="#home" onClick={(e) => handleClick(e, '#home')} className="navbar__logo">
+            <span className="navbar__logo-text">{profile.name || 'Dinindu Akalanka'}</span>
+            <span className="navbar__logo-dot" />
+          </a>
+
+          {/* Desktop Links */}
+          <div className="navbar__links">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleClick(e, link.href)}
+                className={`navbar__link${activeSection === link.href.slice(1) ? ' navbar__link--active' : ''}`}
+              >
+                {activeSection === link.href.slice(1) && (
+                  <motion.div
+                    layoutId="nav-indicator"
+                    className="navbar__link-indicator"
+                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 1 }}>{link.label}</span>
+              </a>
+            ))}
+          </div>
+          {/* Right Side Actions */}
+          <div className="navbar__actions">
+            {/* Theme Toggle (desktop) */}
+            <button
+              className="navbar__theme-toggle"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+
+            {/* Mobile Hamburger */}
+            <button
+              className="navbar__mobile-toggle"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {mobileOpen ? (
+                  <motion.span
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    style={{ display: 'flex' }}
+                  >
+                    <X size={22} />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    style={{ display: 'flex' }}
+                  >
+                    <Menu size={22} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu rendered via portal directly to document.body */}
+      <MobileMenuPortal
+        isOpen={mobileOpen}
+        onClose={closeMobileMenu}
+        navLinks={navLinks}
+        activeSection={activeSection}
+        handleClick={handleClick}
+        toggleTheme={toggleTheme}
+        theme={theme}
+      />
+    </>
+  );
+}
+
+export default Navbar;
