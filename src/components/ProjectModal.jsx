@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { X, ExternalLink } from 'lucide-react';
@@ -5,6 +6,16 @@ import { Github } from './Icons';
 
 function ProjectModal({ project, onClose }) {
   if (!project) return null;
+
+  // Close on Escape key press
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
 
   return createPortal(
     <motion.div

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Download } from 'lucide-react';
 import { Github, Linkedin, Twitter } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 import InteractiveConsole from './InteractiveConsole';
@@ -75,9 +75,10 @@ function Hero() {
             </span>
           </div>
 
+
           {profile.social && (
-            <div style={{ display: 'flex', gap: '6px' }}>
-              {profile.resumeUrl && profile.resumeUrl !== '#' && (
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+              {profile.resumeUrl && profile.resumeUrl !== '#' ? (
                 <a
                   href={profile.resumeUrl}
                   target="_blank"
@@ -88,6 +89,20 @@ function Hero() {
                   <Download size={15} />
                   Download Resume
                 </a>
+              ) : (
+                <span
+                  title="Resume coming soon — contact me directly"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '8px',
+                    padding: '12px 22px', borderRadius: '6px', fontSize: 'var(--text-sm)',
+                    fontWeight: 600, border: '1.5px solid var(--border-color)',
+                    color: 'var(--text-tertiary)', opacity: 0.5, cursor: 'not-allowed',
+                    userSelect: 'none',
+                  }}
+                >
+                  <Download size={15} />
+                  Resume
+                </span>
               )}
               {profile.social.github && (
                 <a href={profile.social.github} target="_blank" rel="noopener noreferrer"
@@ -113,6 +128,7 @@ function Hero() {
             </div>
           )}
         </motion.div>
+
 
         {/* Main Display Name — Full Width Editorial */}
         <motion.div

@@ -121,7 +121,7 @@ function ExperienceCard({ exp, formatDate, align }) {
       }}>
         {exp.logo ? (
           <a href={exp.companyUrl || '#'} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', flexShrink: 0 }}>
-            <img src={exp.logo} alt={exp.company} style={{
+            <img src={exp.logo} alt={exp.company} loading="lazy" decoding="async" style={{
               width: '42px', height: '42px', borderRadius: 'var(--radius-sm)', objectFit: 'contain',
               background: '#fff', padding: '2px', border: '1px solid var(--border-color)'
             }} />

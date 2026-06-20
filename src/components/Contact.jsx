@@ -7,17 +7,26 @@ function Contact() {
   const { profile } = usePortfolio();
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status === 'error') setStatus('idle');
+    if (status === 'error') { setStatus('idle'); setErrorMsg(''); }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error');
+      setErrorMsg('Please fill in all required fields.');
+      return;
+    }
+    if (!isValidEmail(formData.email)) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address (e.g. you@example.com).');
       return;
     }
     // Open real mailto link with form data
@@ -28,9 +37,11 @@ function Contact() {
     const mailtoUrl = `mailto:${profile.email || 'dininduakalanka@gmail.com'}?subject=${subject}&body=${body}`;
     window.open(mailtoUrl, '_blank');
     setStatus('sent');
+    setErrorMsg('');
     setFormData({ name: '', email: '', subject: '', message: '' });
     setTimeout(() => setStatus('idle'), 4000);
   };
+
 
   return (
     <section id="contact" className="section" style={{ background: 'var(--bg-secondary)' }}>
@@ -174,9 +185,9 @@ function Contact() {
                   {status === 'sent' ? '✓ Email Client Opened!' : (<>Send Message <Send size={16} /></>)}
                 </button>
 
-                {status === 'error' && (
+                {status === 'error' && errorMsg && (
                   <p style={{ fontSize: '13px', color: 'var(--accent-red)', marginTop: '12px', textAlign: 'center' }}>
-                    Please fill in all required fields.
+                    {errorMsg}
                   </p>
                 )}
               </form>

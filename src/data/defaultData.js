@@ -9,7 +9,7 @@ export const defaultData = {
     avatar: profilePhoto,
     location: "Sri Lanka",
     email: "dininduakalanka@gmail.com",
-    resumeUrl: "#",
+    resumeUrl: "/Dinindu_Akalanka_Resume.pdf",
     social: {
       github: "https://github.com/DininduAkalanka",
       linkedin: "https://www.linkedin.com/in/dinindu-akalanka-990610270/"
@@ -46,7 +46,6 @@ export const defaultData = {
     { id: "17", name: "FastAPI", level: 80, category: "Backend", icon: "⚡", iconKey: "fastapi" },
     { id: "18", name: "RESTful APIs", level: 90, category: "Backend", icon: "🔌", iconKey: "api" },
     { id: "19", name: "JWT Auth", level: 85, category: "Backend", icon: "🔐", iconKey: "jwt" },
-    { id: "20", name: "PHP", level: 85, category: "Backend", icon: "🐘", iconKey: "php" },
     { id: "21", name: "PostgreSQL", level: 85, category: "Backend", icon: "🐘", iconKey: "postgresql" },
     { id: "22", name: "MySQL", level: 90, category: "Backend", icon: "🐬", iconKey: "mysql" },
     // AI & ML
@@ -309,7 +308,9 @@ export const defaultData = {
   ],
 
   settings: {
-    adminPassword: "Dinin@2026!",
+    // Password is SHA-256 hashed (password + '_portfolio_salt_2026').
+    // Raw password is NOT stored here. Use Admin Login form to authenticate.
+    adminPassword: "0aecaf51274008c33aa3c1871712b47cf0b812a2c7b8440b102ca080fb511ead",
     siteName: "Dinindu Akalanka Portfolio",
     siteDescription: "Computer Science Undergraduate & Full Stack Developer"
   }

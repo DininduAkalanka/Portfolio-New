@@ -80,10 +80,45 @@ function ServiceCard({ service, index }) {
         fontSize: '15px',
         color: 'var(--text-secondary)',
         lineHeight: 1.6,
-        margin: 0
+        marginBottom: service.features && service.features.length > 0 ? '20px' : '0',
       }}>
         {service.description}
       </p>
+
+      {service.features && service.features.length > 0 && (
+        <ul style={{
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+          marginTop: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px',
+        }}>
+          {service.features.map((feature, fIdx) => (
+            <li key={fIdx} style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              fontSize: '13px',
+              color: 'var(--text-secondary)',
+            }}>
+              <span style={{
+                width: '16px', height: '16px', borderRadius: '50%',
+                background: 'rgba(13, 148, 136, 0.1)',
+                border: '1px solid rgba(13, 148, 136, 0.25)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0,
+              }}>
+                <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6l3 3 5-5" stroke="var(--accent-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </span>
+              {feature}
+            </li>
+          ))}
+        </ul>
+      )}
     </motion.div>
   );
 }

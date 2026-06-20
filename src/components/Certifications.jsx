@@ -58,6 +58,8 @@ function CertificationCard({ cert, index }) {
           <img 
             src={cert.image} 
             alt={`${cert.title} Certificate`} 
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', pointerEvents: 'none' }} 
           />
         ) : (

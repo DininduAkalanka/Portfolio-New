@@ -35,7 +35,7 @@ describe('Projects Component', () => {
 
   it('renders the projects header', () => {
     renderProjects();
-    expect(screen.getByText('Featured Projects')).toBeInTheDocument();
+    expect(screen.getByText('Project Experience')).toBeInTheDocument();
   });
 
   it('renders filter categories including All', () => {

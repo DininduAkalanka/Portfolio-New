@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'portfolio_data';
 const DATA_VERSION_KEY = 'portfolio_data_version';
-export const DATA_VERSION = 12; // Increment to force localStorage reset when defaults change
+export const DATA_VERSION = 13; // Incremented to clear plain-text password from localStorage cache
 
 export function shouldResetData() {
   try {
