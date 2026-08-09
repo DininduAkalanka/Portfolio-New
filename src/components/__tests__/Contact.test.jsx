@@ -58,7 +58,7 @@ describe('Contact Component', () => {
     fireEvent.submit(form);
     
     await waitFor(() => {
-      expect(screen.getByText(/Message Sent Successfully!/i)).toBeInTheDocument();
+      expect(screen.getByText(/Message Sent!/i)).toBeInTheDocument();
     });
   });
 });
