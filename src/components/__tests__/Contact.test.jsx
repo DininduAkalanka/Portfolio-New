@@ -41,7 +41,11 @@ describe('Contact Component', () => {
     expect(screen.getByText('Please fill in all required fields.')).toBeInTheDocument();
   });
 
-  it('opens email client upon valid submission', async () => {
+  it('submits form successfully when required fields are valid', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      json: async () => ({ success: true })
+    });
+
     renderContact();
     
     // Fill required fields
@@ -53,9 +57,8 @@ describe('Contact Component', () => {
     const form = submitBtn.closest('form');
     fireEvent.submit(form);
     
-    // Should immediately show success (mailto opens in background)
     await waitFor(() => {
-      expect(submitBtn).toHaveTextContent('✓ Email Client Opened!');
+      expect(screen.getByText(/Message Sent Successfully!/i)).toBeInTheDocument();
     });
   });
 });

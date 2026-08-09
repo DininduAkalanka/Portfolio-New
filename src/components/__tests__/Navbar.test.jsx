@@ -38,12 +38,12 @@ describe('Navbar Component', () => {
 
   it('renders logo and navigation links', () => {
     renderNavbar();
-    expect(screen.getByText('Home')).toBeInTheDocument();
-    expect(screen.getByText('About')).toBeInTheDocument();
-    expect(screen.getByText('Skills')).toBeInTheDocument();
-    expect(screen.getByText('Projects')).toBeInTheDocument();
-    expect(screen.getByText('Experience')).toBeInTheDocument();
-    expect(screen.getByText('Contact')).toBeInTheDocument();
+    expect(screen.getAllByText('Home')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('About')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('Skills')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('Projects')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('Experience')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('Contact')[0]).toBeInTheDocument();
   });
 
   it('handles clicking a link with smooth scroll behavior', () => {
@@ -56,7 +56,7 @@ describe('Navbar Component', () => {
       return originalQuerySelector.call(document, selector);
     });
 
-    const aboutLink = screen.getByText('About');
+    const aboutLink = screen.getAllByText('About')[0];
     fireEvent.click(aboutLink);
 
     expect(document.querySelector).toHaveBeenCalledWith('#about');
@@ -70,7 +70,7 @@ describe('Navbar Component', () => {
     renderNavbar();
 
     // Initially 'Home' is active as set by default state
-    const homeLink = screen.getByText('Home').closest('a');
+    const homeLink = screen.getAllByText('Home')[0].closest('a');
     expect(homeLink).toHaveClass('navbar__link--active');
 
     // Simulate intersecting 'about' section inside act()
@@ -83,7 +83,7 @@ describe('Navbar Component', () => {
       ]);
     });
 
-    const aboutLink = screen.getByText('About').closest('a');
+    const aboutLink = screen.getAllByText('About')[0].closest('a');
     expect(aboutLink).toHaveClass('navbar__link--active');
     expect(homeLink).not.toHaveClass('navbar__link--active');
   });
