@@ -33,7 +33,7 @@ function Testimonials() {
   return (
     <section id="testimonials" className="section">
       {/* Section Number */}
-      <div className="section-number" style={{ top: '5%', right: '3%' }}>07</div>
+
 
       <div className="container container-narrow" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div

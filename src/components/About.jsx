@@ -110,7 +110,7 @@ function About() {
                 }}>
                   <Mail size={15} style={{ color: 'var(--accent-secondary)' }} />
                   <span style={{ fontSize: '14px' }}>
-                    {profile.email || 'dininduakalanka@gmail.com'}
+                    {profile.email || 'akalankada2018@gmail.com'}
                   </span>
                 </a>
               </div>
@@ -140,7 +140,7 @@ function About() {
                     letterSpacing: '-0.03em',
                     lineHeight: 1,
                     marginBottom: '6px',
-                    background: 'var(--gradient-text)',
+                    background: 'linear-gradient(135deg, #14b8a6 0%, #38bdf8 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',

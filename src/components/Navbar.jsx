@@ -72,8 +72,7 @@ function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClic
                   transition={{ delay: i * 0.045, duration: 0.3 }}
                   onClick={(e) => handleClick(e, link.href)}
                 >
-                  <span className="navbar__mobile-link-num">0{i + 1}</span>
-                  {link.label}
+                  <span className="navbar__mobile-link-text">{link.label}</span>
                 </motion.a>
               ))}
             </nav>
@@ -182,7 +181,6 @@ function Navbar() {
           {/* Logo */}
           <a href="#home" onClick={(e) => handleClick(e, '#home')} className="navbar__logo">
             <span className="navbar__logo-text">{profile.name || 'Dinindu Akalanka'}</span>
-            <span className="navbar__logo-dot" />
           </a>
 
           {/* Desktop Links */}

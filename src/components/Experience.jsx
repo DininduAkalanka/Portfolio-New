@@ -23,7 +23,7 @@ function Experience() {
   return (
     <section id="experience" className="section section--accent-stripe">
       {/* Section Number */}
-      <div className="section-number" style={{ top: '5%', right: '3%' }}>05</div>
+
 
       <div className="container container-narrow" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div

@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter } from './Icons';
+import { Github, Linkedin, HackerRank } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 
 function Footer() {
@@ -6,6 +6,12 @@ function Footer() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Services', 'Contact'];
@@ -36,14 +42,6 @@ function Footer() {
           }}>
             {profile.name || 'Dinindu Akalanka'}
           </span>
-          <span style={{
-            display: 'inline-block',
-            width: '8px', height: '8px',
-            borderRadius: '50%',
-            background: 'var(--accent-primary-light)',
-            marginLeft: '2px',
-            verticalAlign: 'super',
-          }} />
         </div>
 
         {/* Middle Row — Links + Socials */}
@@ -60,6 +58,7 @@ function Footer() {
               <span key={link} style={{ display: 'inline-flex', alignItems: 'center' }}>
                 <a
                   href={`#${link.toLowerCase()}`}
+                  onClick={(e) => handleNavClick(e, `#${link.toLowerCase()}`)}
                   style={{
                     fontSize: '13px', color: 'var(--text-tertiary)',
                     textDecoration: 'none', transition: 'color 0.2s ease',
@@ -99,14 +98,12 @@ function Footer() {
                 <Linkedin size={14} />
               </a>
             )}
-            {profile.social?.twitter && (
-              <a href={profile.social.twitter} target="_blank" rel="noopener noreferrer"
-                className="btn btn-secondary btn-icon"
-                style={{ width: '32px', height: '32px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}
-                aria-label="Twitter">
-                <Twitter size={14} />
-              </a>
-            )}
+            <a href={profile.social?.hackerrank || "https://www.hackerrank.com/profile/dinindu_akalanka"} target="_blank" rel="noopener noreferrer"
+              className="btn btn-secondary btn-icon"
+              style={{ width: '32px', height: '32px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}
+              aria-label="HackerRank">
+              <HackerRank size={14} />
+            </a>
           </div>
         </div>
 
@@ -119,7 +116,7 @@ function Footer() {
             fontSize: '12px', color: 'var(--text-tertiary)',
             fontFamily: 'var(--font-mono)',
           }}>
-            © {new Date().getFullYear()} {profile.name || 'Dinindu Akalanka'}. Designed & Built with care.
+            © {new Date().getFullYear()} {profile.name || 'Dinindu Akalanka'}. All rights reserved.
           </span>
 
           <button

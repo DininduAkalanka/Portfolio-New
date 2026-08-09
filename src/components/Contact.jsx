@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Send, Mail, MapPin, ArrowUpRight, CheckCircle, AlertCircle } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+
+// ─────────────────────────────────────────────────────────────────
+// Fix 8: Real form submission via Web3Forms (free, no backend needed)
+// Get your access key at https://web3forms.com — enter your email,
+// grab the key instantly, and paste it below.
+// ─────────────────────────────────────────────────────────────────
+const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 
 function Contact() {
   const { profile } = usePortfolio();
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [errorMsg, setErrorMsg] = useState('');
 
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -17,8 +24,10 @@ function Contact() {
     if (status === 'error') { setStatus('idle'); setErrorMsg(''); }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Client-side validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error');
       setErrorMsg('Please fill in all required fields.');
@@ -29,24 +38,46 @@ function Contact() {
       setErrorMsg('Please enter a valid email address (e.g. you@example.com).');
       return;
     }
-    // Open real mailto link with form data
-    const subject = encodeURIComponent(formData.subject || `Message from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-    );
-    const mailtoUrl = `mailto:${profile.email || 'dininduakalanka@gmail.com'}?subject=${subject}&body=${body}`;
-    window.open(mailtoUrl, '_blank');
-    setStatus('sent');
+
+    setStatus('sending');
     setErrorMsg('');
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setStatus('idle'), 4000);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim() || `Portfolio message from ${formData.name.trim()}`,
+          message: formData.message.trim(),
+          from_name: 'Portfolio Contact Form',
+          replyto: formData.email.trim(),
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus('sent');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus('idle'), 6000);
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg('Failed to send message. Please email me directly at ' + (profile.email || 'akalankada2018@gmail.com'));
+      console.error('[Contact] Submission error:', err);
+    }
   };
 
 
   return (
     <section id="contact" className="section" style={{ background: 'var(--bg-secondary)' }}>
       {/* Section Number */}
-      <div className="section-number" style={{ top: '5%', right: '3%' }}>08</div>
+
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div
@@ -86,7 +117,7 @@ function Contact() {
               {/* Contact Info — Simple inline */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <a
-                  href={`mailto:${profile.email || 'dininduakalanka@gmail.com'}`}
+                  href={`mailto:${profile.email || 'akalankada2018@gmail.com'}`}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '12px',
                     color: 'var(--text-secondary)', textDecoration: 'none',
@@ -96,7 +127,7 @@ function Contact() {
                   onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
                 >
                   <Mail size={16} style={{ color: 'var(--accent-primary-light)' }} />
-                  {profile.email || 'dininduakalanka@gmail.com'}
+                  {profile.email || 'akalankada2018@gmail.com'}
                   <ArrowUpRight size={12} style={{ opacity: 0.5 }} />
                 </a>
 
@@ -180,16 +211,27 @@ function Contact() {
                   style={{
                     width: '100%', padding: '14px',
                     justifyContent: 'center', fontSize: 'var(--text-base)',
+                    opacity: status === 'sending' ? 0.7 : 1,
+                    transition: 'opacity 0.2s ease',
                   }}
                 >
-                  {status === 'sent' ? '✓ Email Client Opened!' : (<>Send Message <Send size={16} /></>)}
+                  {status === 'sending' && <>Sending… <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}>⏳</span></>}
+                  {status === 'sent' && <><CheckCircle size={16} /> Message Sent!</>}
+                  {(status === 'idle' || status === 'error') && <>Send Message <Send size={16} /></>}
                 </button>
 
-                {status === 'error' && errorMsg && (
-                  <p style={{ fontSize: '13px', color: 'var(--accent-red)', marginTop: '12px', textAlign: 'center' }}>
-                    {errorMsg}
+                {status === 'sent' && (
+                  <p style={{ fontSize: '13px', color: 'var(--accent-green)', marginTop: '12px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <CheckCircle size={14} /> Your message is on its way — I'll reply shortly!
                   </p>
                 )}
+
+                {status === 'error' && errorMsg && (
+                  <p style={{ fontSize: '13px', color: 'var(--accent-red)', marginTop: '12px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <AlertCircle size={14} /> {errorMsg}
+                  </p>
+                )}
+
               </form>
             </div>
           </div>

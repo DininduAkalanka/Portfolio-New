@@ -23,3 +23,21 @@ export function Twitter({ size = 20, ...props }) {
     </svg>
   );
 }
+
+export function HackerRank({ size = 20, ...props }) {
+  return (
+    <i
+      className="fa-brands fa-hackerrank"
+      style={{
+        fontSize: `${size}px`,
+        lineHeight: 1,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: `${size}px`,
+        height: `${size}px`,
+      }}
+      {...props}
+    />
+  );
+}

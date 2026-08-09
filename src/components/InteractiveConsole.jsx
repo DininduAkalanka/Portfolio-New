@@ -56,7 +56,7 @@ function InteractiveConsole() {
     roles: profile.roles || ['Full Stack Developer'],
     location: profile.location || 'Sri Lanka',
     status: 'open_to_work',
-    focus: 'Full-Stack Dev, AI/ML, Mobile Apps'
+    focus: 'Full-Stack Dev & Applied AI'
   }, null, 2);
 
   // Group skills by category for skills.sh
@@ -78,7 +78,7 @@ function InteractiveConsole() {
       overflow: 'hidden',
       fontFamily: 'var(--font-mono)',
       fontSize: '12px',
-      height: '380px',
+      height: '410px',
       display: 'flex',
       flexDirection: 'column',
       position: 'relative'
@@ -146,18 +146,20 @@ function InteractiveConsole() {
       </div>
 
       {/* Editor/Console Body */}
-      <div style={{
-        flexGrow: 1,
-        padding: '20px',
-        overflowY: 'auto',
-        color: 'var(--text-secondary)',
-        lineHeight: '1.7',
-        textAlign: 'left'
-      }}>
+      <div
+        className="console-body"
+        style={{
+          flex: 1,
+          padding: '18px 20px 36px 20px',
+          overflowY: 'auto',
+          color: 'var(--text-secondary)',
+          lineHeight: '1.7',
+          textAlign: 'left'
+        }}
+      >
         {activeTab === 'profile.json' && (
-          <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
+          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit' }}>
             {profileJson.split('\n').map((line, idx) => {
-              // Simple JSON syntax highlighting
               if (line.includes(':')) {
                 const parts = line.split(':');
                 const key = parts[0];
@@ -176,20 +178,20 @@ function InteractiveConsole() {
 
         {activeTab === 'skills.sh' && (
           <div>
-            <div style={{ color: 'var(--text-tertiary)', marginBottom: '12px' }}>
+            <div style={{ color: 'var(--text-tertiary)', marginBottom: '14px' }}>
               $ cat skills.txt
             </div>
             {Object.keys(skillsByCategory).map((cat, idx) => (
-              <div key={idx} style={{ marginBottom: '16px' }}>
-                <span style={{ color: 'var(--accent-pink-light)', fontWeight: 600 }}>{cat}:</span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '6px' }}>
+              <div key={idx} style={{ marginBottom: '18px' }}>
+                <span style={{ color: 'var(--accent-pink-light)', fontWeight: 600, fontSize: '11px' }}>{cat}:</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
                   {skillsByCategory[cat].map((sk, sIdx) => (
                     <span
                       key={sIdx}
                       style={{
-                        background: 'var(--bg-glass-strong)',
+                        background: 'rgba(255, 255, 255, 0.05)',
                         border: '1px solid var(--card-border)',
-                        padding: '2px 8px',
+                        padding: '3px 8px',
                         borderRadius: '4px',
                         fontSize: '11px',
                         color: 'var(--text-primary)'
@@ -207,7 +209,7 @@ function InteractiveConsole() {
         {activeTab === 'activity.log' && (
           <div>
             {logs.map((log, idx) => (
-              <div key={idx} style={{ marginBottom: '4px', color: log.includes('OK') || log.includes('Success') || log.includes('Operational') ? 'var(--accent-green)' : 'var(--text-secondary)' }}>
+              <div key={idx} style={{ marginBottom: '6px', color: log.includes('OK') || log.includes('Success') || log.includes('Operational') ? 'var(--accent-green)' : 'var(--text-secondary)' }}>
                 {log}
               </div>
             ))}

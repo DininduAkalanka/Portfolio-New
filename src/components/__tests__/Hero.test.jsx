@@ -45,8 +45,8 @@ describe('Hero Component', () => {
     expect(githubLink).toBeInTheDocument();
     const linkedinLink = screen.getByLabelText('LinkedIn');
     expect(linkedinLink).toBeInTheDocument();
-    const twitterLink = screen.getByLabelText('Twitter');
-    expect(twitterLink).toBeInTheDocument();
+    const hackerrankLink = screen.getByLabelText('HackerRank');
+    expect(hackerrankLink).toBeInTheDocument();
   });
 
   it('renders CTA links correctly', () => {
@@ -54,8 +54,8 @@ describe('Hero Component', () => {
     const viewProjects = screen.getByText('View Projects');
     expect(viewProjects).toHaveAttribute('href', '#projects');
 
-    const getInTouch = screen.getByText('Get in Touch');
-    expect(getInTouch).toHaveAttribute('href', '#contact');
+    const downloadResume = screen.getByText('Download Resume');
+    expect(downloadResume).toBeInTheDocument();
   });
 
   it('renders the interactive console mock', () => {

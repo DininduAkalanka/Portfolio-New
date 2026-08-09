@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'portfolio_data';
 const DATA_VERSION_KEY = 'portfolio_data_version';
-export const DATA_VERSION = 13; // Incremented to clear plain-text password from localStorage cache
+export const DATA_VERSION = 40; // Bumped: replaced production-ready & production-grade with suitable professional engineering terms
 
 export function shouldResetData() {
   try {
@@ -78,5 +78,5 @@ export const storage = {
 };
 
 export const generateId = () => {
-  return Date.now().toString(36) + Math.random().toString(36).substr(2);
+  return Date.now().toString(36) + Math.random().toString(36).substring(2);
 };

@@ -178,7 +178,7 @@ function Services() {
       `}</style>
 
       {/* Section Number */}
-      <div className="section-number" style={{ top: '5%', left: '3%' }}>06</div>
+
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div

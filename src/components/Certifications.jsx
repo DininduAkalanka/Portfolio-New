@@ -109,7 +109,10 @@ function Certifications() {
   const { certifications = [], profile = {} } = usePortfolio();
 
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (certifications.length === 0) return null;
 
@@ -118,33 +121,75 @@ function Certifications() {
       
       {/* Custom styles for Swiper Pagination and Smooth Scroll */}
       <style>{`
-        /* True Continuous Linear Marquee */
+        /* Continuous marquee timing */
         .certifications-swiper-container .swiper-wrapper {
           transition-timing-function: linear !important;
         }
 
-        /* Fix Pagination Positioning */
+        /* Swiper base layout */
         .certifications-swiper-container .swiper {
-          padding-bottom: 60px;
-          overflow: visible; /* Let slides peek out on mobile */
-        }
-        
-        .certifications-swiper-container .swiper-pagination {
-          bottom: 0 !important;
+          padding-bottom: 52px;
+          overflow: visible;
         }
 
+        .certifications-swiper-container .swiper-pagination {
+          bottom: 0 !important;
+          /* No gap — dynamicBullets uses transform:scale() internally, gap fights it */
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        /* Base bullet — inactive */
         .certifications-swiper-container .swiper-pagination-bullet {
-          width: 24px;
-          height: 6px;
-          border-radius: 4px;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
           background: var(--border-color);
           opacity: 1;
-          transition: all 0.3s ease;
+          margin: 0 4px !important;
+          transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                      height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                      opacity 0.35s ease,
+                      background 0.35s ease,
+                      border-radius 0.35s ease;
+          flex-shrink: 0;
         }
-        
+
+        /* Active bullet — expands to pill */
         .certifications-swiper-container .swiper-pagination-bullet-active {
           background: var(--accent-primary);
-          width: 32px;
+          width: 26px !important;
+          border-radius: 4px !important;
+          opacity: 1 !important;
+        }
+
+        /* Immediate neighbours — slightly faded */
+        .certifications-swiper-container .swiper-pagination-bullet-active-prev,
+        .certifications-swiper-container .swiper-pagination-bullet-active-next {
+          width: 8px !important;
+          height: 8px !important;
+          opacity: 0.55 !important;
+        }
+
+        /* Outer neighbours — small peek dots */
+        .certifications-swiper-container .swiper-pagination-bullet-active-prev-prev,
+        .certifications-swiper-container .swiper-pagination-bullet-active-next-next {
+          width: 5px !important;
+          height: 5px !important;
+          opacity: 0.25 !important;
+        }
+
+        /* Mobile: slightly smaller but same dynamic effect */
+        @media (max-width: 576px) {
+          .certifications-swiper-container .swiper-pagination-bullet {
+            width: 7px;
+            height: 7px;
+            margin: 0 3px !important;
+          }
+          .certifications-swiper-container .swiper-pagination-bullet-active {
+            width: 22px !important;
+          }
         }
       `}</style>
 
@@ -180,13 +225,17 @@ function Certifications() {
               spaceBetween={24}
               slidesPerView={1.15}
               centeredSlides={false}
-              pagination={{ clickable: true }}
+              pagination={{
+                clickable: true,
+                dynamicBullets: true,
+                dynamicMainBullets: 3,
+              }}
               loop={true}
-              speed={4000} // Defines the speed of the continuous scroll
-              freeMode={true} // Allows manual swiping/grabbing
+              speed={4000}
+              freeMode={true}
               grabCursor={true}
               autoplay={{
-                delay: 0, // 0 delay creates the continuous marquee effect
+                delay: 0,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }}
@@ -196,7 +245,12 @@ function Certifications() {
                 1024: {
                   slidesPerView: 3,
                   allowTouchMove: certifications.length > 3,
-                  pagination: certifications.length > 3, 
+                  // Keep same dynamicBullets config — do NOT pass boolean here
+                  pagination: {
+                    clickable: true,
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3,
+                  },
                 }
               }}
             >

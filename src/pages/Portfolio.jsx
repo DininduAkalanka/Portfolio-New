@@ -9,30 +9,32 @@ import Certifications from '../components/Certifications';
 import Testimonials from '../components/Testimonials';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import ErrorBoundary from '../components/ErrorBoundary';
 
 function Portfolio() {
   return (
     <>
-      <Navbar />
+      <ErrorBoundary><Navbar /></ErrorBoundary>
       <main id="main-content">
-        <Hero />
+        <ErrorBoundary><Hero /></ErrorBoundary>
         <hr className="section-divider" />
-        <About />
-        <Skills />
+        <ErrorBoundary><About /></ErrorBoundary>
+        <ErrorBoundary><Skills /></ErrorBoundary>
         <hr className="section-divider" />
-        <Projects />
-        <Experience />
+        <ErrorBoundary><Projects /></ErrorBoundary>
+        <ErrorBoundary><Experience /></ErrorBoundary>
         <hr className="section-divider" />
-        <Certifications />
+        <ErrorBoundary><Certifications /></ErrorBoundary>
         <hr className="section-divider" />
-        <Services />
-        <Testimonials />
+        <ErrorBoundary><Services /></ErrorBoundary>
+        <ErrorBoundary><Testimonials /></ErrorBoundary>
         <hr className="section-divider" />
-        <Contact />
+        <ErrorBoundary><Contact /></ErrorBoundary>
       </main>
-      <Footer />
+      <ErrorBoundary><Footer /></ErrorBoundary>
     </>
   );
 }
 
 export default Portfolio;
+

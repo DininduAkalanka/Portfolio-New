@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo, memo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
 import { getSkillIcon } from './SkillIcons';
@@ -8,13 +8,11 @@ function useMediaQuery(query) {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
     const media = window.matchMedia(query);
-    if (media.matches !== matches) {
-      setMatches(media.matches);
-    }
+    setMatches(media.matches);
     const listener = () => setMatches(media.matches);
     media.addEventListener('change', listener);
     return () => media.removeEventListener('change', listener);
-  }, [matches, query]);
+  }, [query]); // Fix: removed 'matches' from deps to prevent infinite re-render loop
   return matches;
 }
 
@@ -28,20 +26,22 @@ const categoryIcons = {
   'default': <CheckCircle size={24} />
 };
 
-function SkillChip({ skill }) {
+const SkillChip = memo(function SkillChip({ skill }) {
   const svgIcon = getSkillIcon(skill.iconKey);
 
   return (
     <div className="skill-chip">
-      <span className="skill-chip__icon">
-        {svgIcon || <CheckCircle size={16} />}
-      </span>
+      {svgIcon && (
+        <span className="skill-chip__icon">
+          {svgIcon}
+        </span>
+      )}
       <span>{skill.name}</span>
     </div>
   );
-}
+});
 
-function BentoCard({ category, skills, index, className }) {
+const BentoCard = memo(function BentoCard({ category, skills, index, className }) {
   const icon = categoryIcons[category] || categoryIcons['default'];
 
   const [hovered, setHovered] = useState(false);
@@ -99,21 +99,21 @@ function BentoCard({ category, skills, index, className }) {
       </motion.div>
     </motion.div>
   );
-}
+})
 
 function Skills() {
-  const { skills } = usePortfolio();
+  const { skills, projects } = usePortfolio();
   const isMobile = useMediaQuery('(max-width: 768px)');
   const [activeCategory, setActiveCategory] = useState('');
 
-  // Group skills by category
-  const groupedSkills = skills.reduce((acc, skill) => {
+  // Group skills by category — memoized to avoid recalculating on every render
+  const groupedSkills = useMemo(() => skills.reduce((acc, skill) => {
     if (!acc[skill.category]) {
       acc[skill.category] = [];
     }
     acc[skill.category].push(skill);
     return acc;
-  }, {});
+  }, {}), [skills]);
 
   const categories = Object.keys(groupedSkills);
 
@@ -126,7 +126,7 @@ function Skills() {
   return (
     <section id="skills" className="section section--dot-pattern">
       {/* Section Number Watermark */}
-      <div className="section-number" style={{ top: '5%', right: '3%' }}>03</div>
+
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }}>
@@ -244,7 +244,7 @@ function Skills() {
             {[
               { label: 'Total Technologies', value: skills.length, suffix: '+' },
               { label: 'Core Categories', value: categories.length },
-              { label: 'Projects Built', value: 15, suffix: '+' },
+              { label: 'Projects Built', value: projects.length, suffix: '+' },
             ].map((stat, i) => (
               <div key={i} className="skills-stat">
                 <span className="skills-stat__value">

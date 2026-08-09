@@ -7,6 +7,36 @@ const PortfolioContext = createContext(null);
 
 export function PortfolioProvider({ children }) {
   const [data, setData] = useState(() => {
+    // Run migration check first — if version bumped, clears stale localStorage
+    const wasReset = shouldResetData();
+
+    // If data was just reset (version bump), always use fresh defaultData
+    if (wasReset) {
+      return { ...defaultData };
+    }
+
+    // Load saved data from localStorage
+    const saved = storage.get('portfolio_data');
+    if (saved) {
+      // Always use defaultData.projects as the source of truth for the projects list.
+      // Admin edits (title, description etc.) are merged in on top by matching id.
+      // This means new projects added to defaultData always appear automatically.
+      const mergedProjects = defaultData.projects.map((defaultProject) => {
+        const savedProject = (saved.projects || []).find((p) => p.id === defaultProject.id);
+        return savedProject ? { ...defaultProject, ...savedProject } : defaultProject;
+      });
+
+      return {
+        ...defaultData,
+        ...saved,
+        // Use merged projects (defaultData as base + admin edits patched in)
+        projects: mergedProjects,
+        // Deep merge profile & settings so new default fields aren't lost
+        profile: { ...defaultData.profile, ...saved.profile },
+        settings: { ...defaultData.settings, ...saved.settings },
+      };
+    }
+
     return { ...defaultData };
   });
 
