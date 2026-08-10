@@ -4,11 +4,11 @@ import { Send, Mail, MapPin, ArrowUpRight, CheckCircle, AlertCircle } from 'luci
 import { usePortfolio } from '../context/PortfolioContext';
 
 // ─────────────────────────────────────────────────────────────────
-// Fix 8: Real form submission via Web3Forms (free, no backend needed)
-// Get your access key at https://web3forms.com — enter your email,
-// grab the key instantly, and paste it below.
+// Contact form submission via Web3Forms (free, no backend required).
+// The access key is loaded from the VITE_WEB3FORMS_KEY environment
+// variable. Set it in .env locally or in Vercel Environment Variables
+// for production. See .env.example for documentation.
 // ─────────────────────────────────────────────────────────────────
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 
 function Contact() {
   const { profile } = usePortfolio();
@@ -39,6 +39,15 @@ function Contact() {
       return;
     }
 
+    // Runtime guard: ensure the environment variable is configured
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (!accessKey || accessKey === '' || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      setStatus('error');
+      setErrorMsg('Contact form is not configured yet. Please email me directly at ' + (profile.email || 'akalankada2018@gmail.com'));
+      console.error('[Contact] VITE_WEB3FORMS_KEY environment variable is not set. See .env.example.');
+      return;
+    }
+
     setStatus('sending');
     setErrorMsg('');
 
@@ -47,7 +56,7 @@ function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
+          access_key: accessKey,
           name: formData.name.trim(),
           email: formData.email.trim(),
           subject: formData.subject.trim() || `Portfolio message from ${formData.name.trim()}`,

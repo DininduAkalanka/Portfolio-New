@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import Contact from '../Contact';
 import { PortfolioProvider } from '../../context/PortfolioContext';
 
@@ -42,6 +42,10 @@ describe('Contact Component', () => {
   });
 
   it('submits form successfully when required fields are valid', async () => {
+    // Mock the environment variable so the runtime guard passes
+    const originalEnv = import.meta.env.VITE_WEB3FORMS_KEY;
+    import.meta.env.VITE_WEB3FORMS_KEY = 'test-access-key-for-ci';
+
     global.fetch = vi.fn().mockResolvedValue({
       json: async () => ({ success: true })
     });
@@ -60,5 +64,17 @@ describe('Contact Component', () => {
     await waitFor(() => {
       expect(screen.getByText(/Message Sent!/i)).toBeInTheDocument();
     });
+
+    // Verify fetch was called with the env variable key, not a hardcoded one
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.web3forms.com/submit',
+      expect.objectContaining({
+        method: 'POST',
+        body: expect.stringContaining('test-access-key-for-ci'),
+      })
+    );
+
+    // Restore
+    import.meta.env.VITE_WEB3FORMS_KEY = originalEnv;
   });
 });
