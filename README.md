@@ -59,7 +59,7 @@ Application Layer
 ├── React Router (SPA routing with 404 fallback)
 ├── Context Providers
 │   ├── ThemeContext (dark/light mode with system preference detection)
-│   └── PortfolioContext (centralized data state with localStorage persistence)
+│   └── PortfolioContext (read-only provider for the static content in src/data)
 ├── ErrorBoundary (per-section fault isolation)
 └── Component Tree
     ├── Navbar (scroll-spy, intersection observer, responsive drawer)
@@ -77,7 +77,7 @@ Application Layer
 ### Key Design Decisions
 
 - **Context over Redux**: The application uses React Context for state management. Given the single-page scope, Context provides adequate state propagation without the overhead of external state libraries.
-- **localStorage Persistence with Versioned Cache**: Portfolio data is cached in localStorage with a version key. When the data schema changes, the version is incremented to force a cache refresh on client browsers.
+- **Content as Code**: All portfolio content lives in `src/data/defaultData.js`. Editing that file and pushing to `main` is the publishing workflow, so every visitor sees the same reviewed, version-controlled content and nothing is persisted in the browser.
 - **Per-Section Error Boundaries**: Each section is wrapped in an ErrorBoundary component. If a single section encounters a rendering error, the remainder of the page continues to function without interruption.
 - **Canvas-Based Neural Network Animation**: The hero section renders a custom HTML5 Canvas animation simulating a neural network with particle nodes, synapse connections, and signal pulses. The implementation uses requestAnimationFrame for 60fps rendering with automatic particle density reduction on mobile devices.
 
@@ -110,7 +110,6 @@ Application Layer
 - Full SEO implementation: Open Graph, Twitter Card, JSON-LD structured data, semantic HTML
 - Responsive layout tested across mobile (360px), tablet (768px), and desktop (1440px+) breakpoints
 - Accessibility: skip-to-content link, semantic landmarks, ARIA labels on interactive elements
-- Admin panel with SHA-256 hashed password authentication for content management
 - Custom 404 page with navigation back to the main portfolio
 
 ---
@@ -150,11 +149,7 @@ Application Layer
 │   │   └── defaultData.js         # Portfolio content (projects, skills, experience)
 │   ├── pages/
 │   │   ├── Portfolio.jsx          # Main portfolio page layout
-│   │   ├── AdminLogin.jsx         # Admin authentication
-│   │   ├── AdminDashboard.jsx     # Content management panel
 │   │   └── NotFound.jsx           # 404 error page
-│   ├── utils/
-│   │   └── storage.js             # localStorage persistence utilities
 │   ├── index.css                  # Design system (tokens, utilities, components)
 │   ├── App.jsx                    # Root component with routing
 │   └── main.jsx                   # Application entry point

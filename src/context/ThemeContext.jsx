@@ -1,12 +1,25 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useEffect } from 'react';
 
+const THEME_KEY = 'portfolio_theme';
+
+// localStorage can throw (Safari private mode, blocked cookies, quota).
+// The theme is a nice-to-have, so storage failures must never crash the app.
+const themeStorage = {
+  get() {
+    try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+  },
+  set(value) {
+    try { localStorage.setItem(THEME_KEY, value); } catch { /* ignore */ }
+  },
+};
+
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   // 1. Initial theme selection: Check localStorage override -> Fallback to System Preference (prefers-color-scheme)
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('portfolio_theme');
+    const saved = themeStorage.get();
     if (saved && (saved === 'dark' || saved === 'light')) {
       return saved;
     }
@@ -19,14 +32,14 @@ export function ThemeProvider({ children }) {
 
   // Track if user explicitly clicked the toggle override
   const [hasManualOverride, setHasManualOverride] = useState(() => {
-    return !!localStorage.getItem('portfolio_theme');
+    return !!themeStorage.get();
   });
 
   // 2. Apply data-theme attribute & save to localStorage when theme changes
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     if (hasManualOverride) {
-      localStorage.setItem('portfolio_theme', theme);
+      themeStorage.set(theme);
     }
   }, [theme, hasManualOverride]);
 
@@ -38,7 +51,7 @@ export function ThemeProvider({ children }) {
 
     const handleSystemThemeChange = (e) => {
       // Only auto-switch if user hasn't set a manual preference in localStorage
-      if (!localStorage.getItem('portfolio_theme')) {
+      if (!themeStorage.get()) {
         setTheme(e.matches ? 'dark' : 'light');
       }
     };

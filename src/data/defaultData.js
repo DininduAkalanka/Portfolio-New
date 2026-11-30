@@ -1,6 +1,6 @@
 import profilePhoto from '../assets/ProfilePhoto.jpg';
 
-export const defaultData = {
+export const portfolioData = {
   profile: {
     name: "Dinindu Akalanka",
     roles: [
@@ -379,13 +379,5 @@ export const defaultData = {
     { id: "2", icon: "brain", title: "AI & Machine Learning", description: "Architecting production-ready AI solutions, RAG pipelines, vector similarity search engines, and intelligent automation platforms.", features: ["LLM Integration & RAG Systems", "Vector Search & Semantic Retrieval", "Computer Vision & Multilingual NLP", "Prompt Engineering & AI Pipelines"] },
     { id: "3", icon: "palette", title: "UI/UX & Systems Architecture", description: "Designing sleek, modern digital experiences with vibrant aesthetics, dynamic micro-animations, and scalable design systems.", features: ["Modern Responsive Interfaces", "Framer Motion Micro-Animations", "Glassmorphism & Dark Mode Aesthetics", "Clean Architecture & Scalability"] },
     { id: "4", icon: "lightbulb", title: "Cross-Platform Mobile Dev", description: "Developing responsive iOS & Android mobile applications featuring conversational AI assistants and real-time cloud services.", features: ["React Native & Expo Ecosystem", "Firebase Cloud & Auth Services", "Conversational AI Integration", "Native Performance Optimization"] }
-  ],
-
-  settings: {
-    // Password is SHA-256 hashed (password + '_portfolio_salt_2026').
-    // Raw password is NOT stored here. Use Admin Login form to authenticate.
-    adminPassword: "0aecaf51274008c33aa3c1871712b47cf0b812a2c7b8440b102ca080fb511ead",
-    siteName: "Dinindu Akalanka Portfolio",
-    siteDescription: "Computer Science Undergraduate & Full Stack Developer"
-  }
+  ]
 };
