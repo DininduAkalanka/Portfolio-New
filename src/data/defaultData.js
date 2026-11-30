@@ -4,13 +4,12 @@ export const portfolioData = {
   profile: {
     name: "Dinindu Akalanka",
     roles: [
-      "Full Stack Developer",
+      "Full-Stack Developer",
       "AI & LLM Systems Engineer",
-      "Automation Systems Developer",
-      "AI/ML Engineer"
+      "Cloud & DevOps Engineer"
     ],
-    bio: "Computer Science undergraduate at the University of Jaffna focused on engineering reliable, high-performance software systems. My technical focus spans AI-powered automation platforms, scalable backend architecture, and modern full-stack web applications using clean code practices and cloud-native tools. Driven by solving real-world challenges, I combine software engineering principles with applied machine learning to build maintainable, high-impact digital solutions.",
-    shortBio: "Computer Science Undergraduate at the University of Jaffna engineering AI-powered automation systems, scalable backend services, and modern full-stack web applications.",
+    bio: "I'm a full-stack and AI engineer and a Computer Science undergraduate at the University of Jaffna, focused on building production software end to end. As full-stack lead on a five-person team, I delivered a live platform that runs a textile retailer's online store, payments, inventory and production floor, and built its AI microservice: grounded shopping and business assistants plus demand forecasting. I then deployed the same multi-service system to AWS with Terraform, ECS Fargate and keyless GitHub Actions CI/CD, and I freelance on Upwork building React and React Native interfaces.\n\nI care about software that stays correct in production: tested, observable, documented and secure by default, and I'm open to software engineering and AI engineering opportunities.",
+    shortBio: "Full-stack & AI engineer building production systems end to end: Next.js and NestJS platforms, grounded LLM services and AWS infrastructure. CS undergraduate, University of Jaffna.",
     avatar: profilePhoto,
     location: "Sri Lanka",
     email: "akalankada2018@gmail.com",
@@ -21,71 +20,73 @@ export const portfolioData = {
       hackerrank: "https://www.hackerrank.com/profile/dinindu_akalanka"
     },
     certificationsUrl: "https://www.linkedin.com/in/dinindu-akalanka-990610270/details/certifications/",
+    // Evidence over vanity counts: every figure maps to a project or credential
     stats: [
-      { label: "Projects Built", value: "9+" },
-      { label: "Technologies", value: "30+" },
-      { label: "GitHub Repos", value: "11+" },
-      { label: "AI/ML Systems", value: "6+" }
+      { label: "Client platform in production", value: "Live" },
+      { label: "Engineers on the team I led", value: "5" },
+      { label: "Services deployed on AWS", value: "3" },
+      { label: "Verified certifications", value: "12" }
     ]
   },
 
+  // Grouped by discipline, role-first; every core skill is applied in a listed project.
   skills: [
+    // AI & LLM Engineering
+    { id: "1", name: "RAG Pipelines", category: "AI & LLM Engineering", iconKey: "rag" },
+    { id: "2", name: "LLM Integration & Tool Calling", category: "AI & LLM Engineering", iconKey: "llm" },
+    { id: "3", name: "Vector Search (pgvector)", category: "AI & LLM Engineering", iconKey: "vector" },
+    { id: "4", name: "Embeddings", category: "AI & LLM Engineering", iconKey: "embeddings" },
+    { id: "5", name: "Prompt Engineering & Guardrails", category: "AI & LLM Engineering", iconKey: "genai" },
+    { id: "6", name: "Demand Forecasting", category: "AI & LLM Engineering", iconKey: "optimization" },
+    { id: "7", name: "TensorFlow", category: "AI & LLM Engineering", iconKey: "tensorflow" },
+    { id: "8", name: "PyTorch", category: "AI & LLM Engineering", iconKey: "pytorch" },
+    { id: "9", name: "Computer Vision", category: "AI & LLM Engineering", iconKey: "vision" },
+    { id: "10", name: "NumPy", category: "AI & LLM Engineering", iconKey: "numpy" },
+    { id: "11", name: "Pandas", category: "AI & LLM Engineering", iconKey: "pandas" },
+    // Backend & APIs
+    { id: "12", name: "NestJS", category: "Backend & APIs", iconKey: "nestjs" },
+    { id: "13", name: "Node.js", category: "Backend & APIs", iconKey: "nodejs" },
+    { id: "14", name: "FastAPI", category: "Backend & APIs", iconKey: "fastapi" },
+    { id: "15", name: "Express.js", category: "Backend & APIs", iconKey: "expressjs" },
+    { id: "16", name: "REST API Design", category: "Backend & APIs", iconKey: "api" },
+    { id: "17", name: "Prisma ORM", category: "Backend & APIs", iconKey: "prisma" },
+    { id: "18", name: "PostgreSQL", category: "Backend & APIs", iconKey: "postgresql" },
+    { id: "19", name: "MySQL", category: "Backend & APIs", iconKey: "mysql" },
+    { id: "20", name: "MongoDB", category: "Backend & APIs", iconKey: "mongodb" },
+    { id: "21", name: "Firebase", category: "Backend & APIs", iconKey: "firebase" },
+    { id: "22", name: "JWT Auth & RBAC", category: "Backend & APIs", iconKey: "jwt" },
+    // Frontend & Mobile
+    { id: "23", name: "React", category: "Frontend & Mobile", iconKey: "react" },
+    { id: "24", name: "Next.js", category: "Frontend & Mobile", iconKey: "nextjs" },
+    { id: "25", name: "React Native", category: "Frontend & Mobile", iconKey: "reactnative" },
+    { id: "26", name: "Expo", category: "Frontend & Mobile", iconKey: "expo" },
+    { id: "27", name: "Tailwind CSS", category: "Frontend & Mobile", iconKey: "tailwindcss" },
+    { id: "28", name: "HTML5", category: "Frontend & Mobile", iconKey: "html5" },
+    { id: "29", name: "CSS3", category: "Frontend & Mobile", iconKey: "css3" },
+    // Cloud & DevOps
+    { id: "30", name: "AWS (ECS, RDS, ECR, IAM)", category: "Cloud & DevOps", iconKey: "aws" },
+    { id: "31", name: "Terraform", category: "Cloud & DevOps", iconKey: "terraform" },
+    { id: "32", name: "Docker", category: "Cloud & DevOps", iconKey: "docker" },
+    { id: "33", name: "GitHub Actions CI/CD", category: "Cloud & DevOps", iconKey: "githubactions" },
+    { id: "34", name: "Vercel", category: "Cloud & DevOps", iconKey: "vercel" },
+    { id: "35", name: "Render", category: "Cloud & DevOps", iconKey: "render" },
+    { id: "36", name: "Neon Postgres", category: "Cloud & DevOps", iconKey: "neon" },
+    { id: "37", name: "Linux", category: "Cloud & DevOps", iconKey: "linux" },
+    { id: "38", name: "Git & GitHub", category: "Cloud & DevOps", iconKey: "git" },
     // Languages
-    { id: "1", name: "JavaScript (ES6+)", level: 90, category: "Languages", icon: "🟨", iconKey: "javascript" },
-    { id: "2", name: "TypeScript", level: 85, category: "Languages", icon: "🟦", iconKey: "typescript" },
-    { id: "3", name: "PHP", level: 85, category: "Languages", icon: "🐘", iconKey: "php" },
-    { id: "4", name: "Python", level: 90, category: "Languages", icon: "🐍", iconKey: "python" },
-    { id: "5", name: "Java", level: 85, category: "Languages", icon: "☕", iconKey: "java" },
-    { id: "6", name: "SQL", level: 85, category: "Languages", icon: "🗄️", iconKey: "sql" },
-    // Frontend
-    { id: "7", name: "React.js", level: 90, category: "Frontend", icon: "⚛️", iconKey: "react" },
-    { id: "8", name: "React Native", level: 85, category: "Frontend", icon: "📱", iconKey: "reactnative" },
-    { id: "9", name: "Expo", level: 80, category: "Frontend", icon: "🚀", iconKey: "expo" },
-    { id: "10", name: "Tailwind CSS", level: 90, category: "Frontend", icon: "💨", iconKey: "tailwindcss" },
-    { id: "11", name: "HTML5", level: 95, category: "Frontend", icon: "🌐", iconKey: "html5" },
-    { id: "12", name: "CSS3", level: 90, category: "Frontend", icon: "🎨", iconKey: "css3" },
-    { id: "13", name: "Next.js", level: 85, category: "Frontend", icon: "▲", iconKey: "nextjs" },
-    { id: "14", name: "AngularJS", level: 75, category: "Frontend", icon: "🅰️", iconKey: "angular" },
-    // Backend
-    { id: "15", name: "Node.js", level: 85, category: "Backend", icon: "🟢", iconKey: "nodejs" },
-    { id: "16", name: "Express.js", level: 85, category: "Backend", icon: "🚂", iconKey: "expressjs" },
-    { id: "17", name: "FastAPI", level: 80, category: "Backend", icon: "⚡", iconKey: "fastapi" },
-    { id: "18", name: "RESTful APIs", level: 90, category: "Backend", icon: "🔌", iconKey: "api" },
-    { id: "19", name: "JWT Auth", level: 85, category: "Backend", icon: "🔐", iconKey: "jwt" },
-    { id: "21", name: "PostgreSQL", level: 85, category: "Backend", icon: "🐘", iconKey: "postgresql" },
-    { id: "22", name: "MySQL", level: 90, category: "Backend", icon: "🐬", iconKey: "mysql" },
-    // AI & ML
-    { id: "23", name: "RAG Systems", level: 80, category: "AI & ML", icon: "", iconKey: "rag" },
-    { id: "24", name: "Vector Databases", level: 80, category: "AI & ML", icon: "", iconKey: "vector" },
-    { id: "26", name: "LLM Application", level: 85, category: "AI & ML", icon: "", iconKey: "llmapp" },
-    { id: "51", name: "LLM Integration", level: 85, category: "AI & ML", icon: "", iconKey: "llmintegration" },
-    { id: "27", name: "Embeddings", level: 80, category: "AI & ML", icon: "", iconKey: "embeddings" },
-    { id: "52", name: "NumPy", level: 85, category: "AI & ML", icon: "", iconKey: "numpy" },
-    { id: "53", name: "Pandas", level: 85, category: "AI & ML", icon: "", iconKey: "pandas" },
-    { id: "28", name: "PyTorch", level: 75, category: "AI & ML", icon: "", iconKey: "pytorch" },
-    { id: "29", name: "Computer Vision", level: 80, category: "AI & ML", icon: "", iconKey: "vision" },
-    { id: "54", name: "AI Pipelines", level: 85, category: "AI & ML", icon: "", iconKey: "aipipelines" },
-    { id: "55", name: "Prompt Engineering", level: 90, category: "AI & ML", icon: "", iconKey: "promptengineering" },
-    { id: "56", name: "AI Agents", level: 85, category: "AI & ML", icon: "", iconKey: "aiagents" },
-    { id: "57", name: "Agentic Workflows", level: 85, category: "AI & ML", icon: "", iconKey: "agenticworkflows" },
-    // Deep Learning (Merged with AI & ML)
-    { id: "31", name: "Deep Learning", level: 85, category: "AI & ML", icon: "🧠", iconKey: "deeplearning" },
-    { id: "32", name: "TensorFlow", level: 85, category: "AI & ML", icon: "🟠", iconKey: "tensorflow" },
-    // DevOps & Tools
-    { id: "35", name: "Docker", level: 85, category: "DevOps & Tools", icon: "🐋", iconKey: "docker" },
-    { id: "36", name: "Git", level: 90, category: "DevOps & Tools", icon: "📦", iconKey: "git" },
-    { id: "37", name: "GitHub", level: 90, category: "DevOps & Tools", icon: "🐙", iconKey: "github" },
-    { id: "38", name: "Postman", level: 90, category: "DevOps & Tools", icon: "📮", iconKey: "postman" },
-    { id: "39", name: "Linux", level: 85, category: "DevOps & Tools", icon: "🐧", iconKey: "linux" },
-    { id: "40", name: "CI/CD pipelines", level: 80, category: "DevOps & Tools", icon: "🔄", iconKey: "cicd" },
-    { id: "58", name: "AWS (ECS, RDS, ECR, IAM)", level: 75, category: "DevOps & Tools", icon: "", iconKey: "aws" },
-    { id: "59", name: "Terraform", level: 75, category: "DevOps & Tools", icon: "", iconKey: "terraform" },
-    { id: "60", name: "GitHub Actions", level: 80, category: "DevOps & Tools", icon: "", iconKey: "githubactions" },
-    // Backend additions
-    { id: "44", name: "NestJS", level: 85, category: "Backend", icon: "🔺", iconKey: "nestjs" },
-    { id: "49", name: "MongoDB", level: 80, category: "Backend", icon: "🍃", iconKey: "mongodb" },
-    { id: "50", name: "Firebase", level: 85, category: "Backend", icon: "🔥", iconKey: "firebase" },
-    { id: "47", name: "Prisma ORM", level: 85, category: "Backend", icon: "🔷", iconKey: "prisma" }
+    { id: "39", name: "TypeScript", category: "Languages", iconKey: "typescript" },
+    { id: "40", name: "JavaScript (ES6+)", category: "Languages", iconKey: "javascript" },
+    { id: "41", name: "Python", category: "Languages", iconKey: "python" },
+    { id: "42", name: "SQL", category: "Languages", iconKey: "sql" },
+    { id: "43", name: "Java", category: "Languages", iconKey: "java" },
+    { id: "44", name: "PHP", category: "Languages", iconKey: "php" },
+    // Testing & Quality
+    { id: "45", name: "Jest", category: "Testing & Quality", iconKey: "jest" },
+    { id: "46", name: "Pytest", category: "Testing & Quality", iconKey: "pytest" },
+    { id: "47", name: "Playwright", category: "Testing & Quality", iconKey: "playwright" },
+    { id: "48", name: "Cypress", category: "Testing & Quality", iconKey: "cypress" },
+    { id: "49", name: "k6 Load Testing", category: "Testing & Quality", iconKey: "k6" },
+    { id: "50", name: "Postman", category: "Testing & Quality", iconKey: "postman" }
   ],
 
   projects: [
@@ -395,9 +396,37 @@ export const portfolioData = {
   testimonials: [],
 
   services: [
-    { id: "1", icon: "code", title: "Full Stack Engineering", description: "Engineering high-performance web applications with clean modular architecture, scalable APIs, and robust database systems.", features: ["React, Next.js & TypeScript", "Node.js, NestJS & PHP Backends", "PostgreSQL, MySQL & MongoDB", "RESTful APIs & Microservices"] },
-    { id: "2", icon: "brain", title: "AI & Machine Learning", description: "Building AI-powered applications: RAG pipelines, vector similarity search and intelligent automation workflows.", features: ["LLM Integration & RAG Systems", "Vector Search & Semantic Retrieval", "Computer Vision & Multilingual NLP", "Prompt Engineering & AI Pipelines"] },
-    { id: "3", icon: "palette", title: "UI/UX & Systems Architecture", description: "Designing sleek, modern digital experiences with vibrant aesthetics, dynamic micro-animations, and scalable design systems.", features: ["Modern Responsive Interfaces", "Framer Motion Micro-Animations", "Light/Dark Theming & Accessibility", "Clean Architecture & Scalability"] },
-    { id: "4", icon: "lightbulb", title: "Cross-Platform Mobile Dev", description: "Developing responsive iOS & Android mobile applications featuring conversational AI assistants and real-time cloud services.", features: ["React Native & Expo Ecosystem", "Firebase Cloud & Auth Services", "Conversational AI Integration", "Native Performance Optimization"] }
+    {
+      id: "1",
+      icon: "brain",
+      title: "AI & LLM Systems",
+      description: "Grounded AI features that stay accurate on real business data, delivered as a secure, independently deployable microservice.",
+      features: ["RAG and vector search (pgvector)", "LLM tool calling with answer verification", "Prompt-injection guardrails and graceful fallbacks", "Demand forecasting (Holt-Winters)"],
+      proof: "Smart Textile Automation Platform · CommercePilot"
+    },
+    {
+      id: "2",
+      icon: "code",
+      title: "Full-Stack Product Engineering",
+      description: "End-to-end web platforms, from database schema to UI, built to stay correct under real traffic and real payments.",
+      features: ["Next.js and React with TypeScript", "NestJS and FastAPI REST APIs", "PostgreSQL with Prisma and transactional workflows", "Payments, authentication and role-based access"],
+      proof: "Smart Textile Automation Platform · CommercePilot · CrisisFlow"
+    },
+    {
+      id: "3",
+      icon: "cloud",
+      title: "Cloud & DevOps",
+      description: "Reproducible infrastructure and automated, verifiable releases on AWS and modern cloud platforms.",
+      features: ["AWS: ECS Fargate, RDS, ALB, ECR, IAM", "Terraform infrastructure as code", "Docker and keyless GitHub Actions CI/CD (OIDC)", "Runbooks, monitoring and cost control"],
+      proof: "AWS Cloud Deployment & Multi-Service CI/CD"
+    },
+    {
+      id: "4",
+      icon: "mobile",
+      title: "Mobile & Frontend Engineering",
+      description: "Cross-platform apps and responsive, accessible interfaces turned from design into production-ready code.",
+      features: ["React Native and Expo", "Firebase authentication and cloud data", "Accessible, responsive UI with Tailwind CSS", "Figma-to-code delivery for clients"],
+      proof: "UniMatePro · Upwork client work"
+    }
   ]
 };

@@ -6,7 +6,7 @@ import {
   SiPhp, SiHtml5, SiCss, SiBootstrap, SiJavascript, SiGit, SiGithub,
   SiFlutter, SiKubernetes, SiVercel, SiVite, SiTailwindcss,
   SiGraphql, SiRedux, SiWebpack, SiJest, SiLinux, SiNpm,
-  SiRender, SiUpstash, SiTerraform
+  SiRender, SiUpstash, SiTerraform, SiPytest, SiCypress, SiK6
 } from 'react-icons/si';
 import { 
   FaJava, FaNetworkWired, FaDatabase, 
@@ -75,6 +75,9 @@ export const fallbackIcons = {
   vercel:        <SiVercel color="var(--text-primary)" size="24" />,
   aws:           <FaAws color="#FF9900" size="24" />,
   terraform:     <SiTerraform color="#7B42BC" size="24" />,
+  pytest:        <SiPytest color="#0A9EDC" size="24" />,
+  cypress:       <SiCypress color="#69D3A7" size="24" />,
+  k6:            <SiK6 color="#7D64FF" size="24" />,
   githubactions: <SiGithubactions color="#2088FF" size="24" />,
   kubernetes:    <SiKubernetes color="#326CE5" size="24" />,
   jest:          <SiJest color="#C21325" size="24" />,

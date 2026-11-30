@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code, Brain, Palette, Smartphone, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Code, Brain, Palette, Smartphone, Cloud, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, A11y, Keyboard } from 'swiper/modules';
 import 'swiper/css';
@@ -15,6 +15,7 @@ const iconMap = {
   palette: Palette,
   lightbulb: Smartphone,
   mobile: Smartphone,
+  cloud: Cloud,
 };
 
 function ServiceCard({ service }) {
@@ -37,6 +38,14 @@ function ServiceCard({ service }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {/* Evidence: where this capability has actually been shipped */}
+      {service.proof && (
+        <p className="service-card__proof">
+          <span className="service-card__proof-label">Applied in</span>
+          {service.proof}
+        </p>
       )}
     </article>
   );
@@ -104,7 +113,7 @@ function Services() {
             What I Do
           </h2>
           <p className="services-header__subtitle">
-            End-to-end solutions from concept to launch, specializing in modern web and AI products.
+            The four areas I deliver in, each backed by work I've shipped.
           </p>
         </motion.div>
 

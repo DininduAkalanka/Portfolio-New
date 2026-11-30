@@ -3,15 +3,15 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-mo
 import { usePortfolio } from '../context/PortfolioContext';
 import { getSkillIcon } from './SkillIcons';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { Code2, LayoutTemplate, Server, Brain, Cpu, Wrench, CheckCircle } from 'lucide-react';
+import { Code2, LayoutTemplate, Server, Brain, Cloud, ShieldCheck, CheckCircle } from 'lucide-react';
 
 const categoryIcons = {
+  'AI & LLM Engineering': <Brain size={24} />,
+  'Backend & APIs': <Server size={24} />,
+  'Frontend & Mobile': <LayoutTemplate size={24} />,
+  'Cloud & DevOps': <Cloud size={24} />,
   'Languages': <Code2 size={24} />,
-  'Frontend': <LayoutTemplate size={24} />,
-  'Backend': <Server size={24} />,
-  'AI & ML': <Brain size={24} />,
-  'Deep Learning': <Cpu size={24} />,
-  'DevOps & Tools': <Wrench size={24} />,
+  'Testing & Quality': <ShieldCheck size={24} />,
   'default': <CheckCircle size={24} />
 };
 
@@ -91,7 +91,7 @@ const BentoCard = memo(function BentoCard({ category, skills, index, className }
 })
 
 function Skills() {
-  const { skills, projects } = usePortfolio();
+  const { skills } = usePortfolio();
   const isMobile = useMediaQuery('(max-width: 768px)');
   const [selectedCategory, setSelectedCategory] = useState('');
 
@@ -133,7 +133,7 @@ function Skills() {
             </div>
 
             <p className="skills-header__subtitle" style={{ marginTop: 'var(--space-md)' }}>
-              Technologies I work with daily to build modern, scalable solutions.
+              Grouped by discipline and ordered by how I work: every core skill here is applied in a project below.
             </p>
           </motion.div>
 
@@ -179,12 +179,14 @@ function Skills() {
               // Desktop Grid View
               <>
                 {categories.map((cat, index) => {
+                  // 12-column bento: wider cards for the larger groups
                   const bentoSpans = {
-                    'Languages': 'bento-span-5',
-                    'Frontend': 'bento-span-7',
-                    'Backend': 'bento-span-7',
-                    'AI & ML': 'bento-span-5',
-                    'DevOps & Tools': 'bento-span-12'
+                    'AI & LLM Engineering': 'bento-span-7',
+                    'Backend & APIs': 'bento-span-5',
+                    'Frontend & Mobile': 'bento-span-5',
+                    'Cloud & DevOps': 'bento-span-7',
+                    'Languages': 'bento-span-6',
+                    'Testing & Quality': 'bento-span-6',
                   };
                   return (
                     <BentoCard
@@ -200,28 +202,6 @@ function Skills() {
             )}
           </div>
 
-          {/* ── Summary Stats Bar ─── */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="skills-stats"
-            style={{ marginTop: 'var(--space-3xl)' }}
-          >
-            {[
-              { label: 'Total Technologies', value: skills.length, suffix: '+' },
-              { label: 'Core Categories', value: categories.length },
-              { label: 'Projects Built', value: projects.length, suffix: '+' },
-            ].map((stat, i) => (
-              <div key={i} className="skills-stat">
-                <span className="skills-stat__value">
-                  {stat.value}{stat.suffix || ''}
-                </span>
-                <span className="skills-stat__label">{stat.label}</span>
-              </div>
-            ))}
-          </motion.div>
         </motion.div>
       </div>
     </section>

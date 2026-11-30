@@ -83,14 +83,18 @@ function About() {
                 paddingLeft: 'var(--space-xl)',
                 marginBottom: 'var(--space-2xl)',
               }}>
-                <p style={{
-                  fontSize: 'var(--text-lg)',
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.9,
-                  fontWeight: 400,
-                }}>
-                  {profile.bio || 'I build exceptional digital products at the intersection of design, engineering, and artificial intelligence.'}
-                </p>
+                {/* Blank lines in the bio start a new paragraph (easier to scan) */}
+                {(profile.bio || '').split(/\n\s*\n/).filter(Boolean).map((para, i, all) => (
+                  <p key={para.slice(0, 24)} style={{
+                    fontSize: 'var(--text-lg)',
+                    color: 'var(--text-secondary)',
+                    lineHeight: 1.8,
+                    fontWeight: 400,
+                    marginBottom: i < all.length - 1 ? 'var(--space-md)' : 0,
+                  }}>
+                    {para}
+                  </p>
+                ))}
               </div>
 
               {/* Info row — inline text, not glass cards */}
