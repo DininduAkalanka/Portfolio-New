@@ -78,6 +78,9 @@ export const portfolioData = {
     { id: "38", name: "Postman", level: 90, category: "DevOps & Tools", icon: "📮", iconKey: "postman" },
     { id: "39", name: "Linux", level: 85, category: "DevOps & Tools", icon: "🐧", iconKey: "linux" },
     { id: "40", name: "CI/CD pipelines", level: 80, category: "DevOps & Tools", icon: "🔄", iconKey: "cicd" },
+    { id: "58", name: "AWS (ECS, RDS, ECR, IAM)", level: 75, category: "DevOps & Tools", icon: "", iconKey: "aws" },
+    { id: "59", name: "Terraform", level: 75, category: "DevOps & Tools", icon: "", iconKey: "terraform" },
+    { id: "60", name: "GitHub Actions", level: 80, category: "DevOps & Tools", icon: "", iconKey: "githubactions" },
     // Backend additions
     { id: "44", name: "NestJS", level: 85, category: "Backend", icon: "🔺", iconKey: "nestjs" },
     { id: "49", name: "MongoDB", level: 80, category: "Backend", icon: "🍃", iconKey: "mongodb" },
@@ -102,6 +105,25 @@ export const portfolioData = {
       timeline: "4 Months",
       liveUrl: "https://www.nandanatextile.lk",
       githubUrl: "https://github.com/DininduAkalanka/textile-automation-platform"
+    },
+    {
+      id: "10",
+      title: "Textile Platform on AWS — Terraform, ECS Fargate & Keyless CI/CD",
+      status: "Hands-on AWS DevOps lab",
+      description: "Independently deployed the full three-service Smart Textile Automation Platform (Next.js storefront, NestJS API, FastAPI RAG service) to AWS as a hands-on cloud engineering and DevOps lab: I designed the architecture, provisioned the infrastructure, automated the releases and documented the operations end to end.\n\nInfrastructure as Code: Terraform (with S3 remote state) provisions a two-Availability-Zone VPC with six subnets across public, application and database tiers; an internet-facing Application Load Balancer with path-based routing; three Amazon ECS services on AWS Fargate; Amazon RDS for PostgreSQL in private database subnets; private Amazon ECR repositories with immutable tags; AWS Cloud Map private DNS for service discovery; and CloudWatch logs and metrics. Secrets live in AWS Secrets Manager and are injected when tasks start; security groups restrict every hop, and the database is reachable only on TCP 5432 from approved services.\n\nKeyless CI/CD with GitHub Actions: three path-filtered workflows release each service independently. Each run authenticates to AWS through GitHub OIDC and AWS STS (no stored AWS access keys; trust scoped to this repository and branch), builds a Docker image tagged with the commit SHA and run ID, pushes it to ECR, registers a new ECS task-definition revision, updates the service and verifies that the new revision reaches a steady state. Recorded deployments complete in about 4-12 minutes. Terraform owns the infrastructure while the pipeline owns the running release, so infrastructure changes never roll back a deployment.\n\nOperated like a real system: seven Architecture Decision Records (ECS Fargate, no NAT Gateway, OIDC, Cloud Map, immutable images, migration tasks), an AWS Well-Architected review across all six pillars with a prioritised gap analysis (HTTPS via ACM, private subnets, Multi-AZ, alarms), a runbook, troubleshooting playbooks, cost management (no NAT Gateway, Graviton db.t4g.micro, Cloud Map instead of internal load balancers) and teardown and recovery procedures. Verified in AWS: all services at steady state, healthy load-balancer targets, RDS connected, service discovery and service-to-service API-key authentication working.",
+      shortDescription: "Deployed a three-service AI platform to AWS with Terraform, ECS Fargate, RDS and an ALB, released by keyless GitHub Actions CI/CD (OIDC), and documented with ADRs and a Well-Architected review.",
+      image: "/projects/aws-cloud-architecture.webp",
+      imageFull: "/projects/aws-cloud-architecture-full.webp",
+      imageFullLabel: "View full-size architecture",
+      imageFit: "contain", // architecture diagram — never crop
+      imageBg: "#181818",
+      tags: ["AWS", "Terraform", "ECS Fargate", "GitHub Actions", "Docker", "RDS PostgreSQL", "ECR", "ALB", "IAM / OIDC", "Secrets Manager", "CloudWatch", "Cloud Map"],
+      category: "Cloud & DevOps",
+      role: "Cloud & DevOps Engineer",
+      team: "Solo Project",
+      timeline: "14 Build Phases",
+      liveUrl: "",
+      githubUrl: "https://github.com/DininduAkalanka/textile-automation-aws-deployment"
     },
     {
       id: "0",

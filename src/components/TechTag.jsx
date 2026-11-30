@@ -22,7 +22,11 @@ export function getTagIcon(tag) {
   if (t.includes('vercel')) return getSkillIcon('vercel');
   if (t === 'render' || t.includes('render.com')) return getSkillIcon('render');
   if (t === 'neon' || t.includes('neon db')) return getSkillIcon('neon');
-  if (t.includes('github actions') || t.includes('ci/cd')) return getSkillIcon('cicd');
+  if (t.includes('github actions')) return getSkillIcon('githubactions');
+  if (t.includes('ci/cd')) return getSkillIcon('cicd');
+  if (t.includes('terraform')) return getSkillIcon('terraform');
+  // AWS and its services (ECS Fargate, RDS, ECR, ALB, CloudWatch, IAM/OIDC) share the AWS mark
+  if (/\b(aws|amazon|ecs|fargate|rds|ecr|alb|cloudwatch|iam)\b/.test(t)) return getSkillIcon('aws');
   if (t.includes('jest')) return getSkillIcon('jest');
   if (t.includes('playwright')) return getSkillIcon('playwright');
   if (t.includes('react native')) return getSkillIcon('reactnative');

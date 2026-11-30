@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
-import { X, ExternalLink } from 'lucide-react';
+import { X, ExternalLink, Maximize2 } from 'lucide-react';
 import { Github } from './Icons';
 import TechTag from './TechTag';
 import ProjectMedia from './ProjectMedia';
@@ -88,7 +88,21 @@ function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="pm-scroll">
-          <ProjectMedia project={project} className="pm-media" eager />
+          <div className="pm-media-wrap">
+            <ProjectMedia project={project} className="pm-media" eager />
+            {/* Detailed images (e.g. architecture diagrams) can be opened at full resolution */}
+            {project.imageFull && (
+              <a
+                href={project.imageFull}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-media-expand"
+              >
+                <Maximize2 size={14} aria-hidden="true" />
+                {project.imageFullLabel || 'View full size'}
+              </a>
+            )}
+          </div>
 
           <div className="pm-content">
             <h2 id={titleId} className="pm-title">{project.title}</h2>

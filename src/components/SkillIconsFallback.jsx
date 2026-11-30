@@ -6,12 +6,12 @@ import {
   SiPhp, SiHtml5, SiCss, SiBootstrap, SiJavascript, SiGit, SiGithub,
   SiFlutter, SiKubernetes, SiVercel, SiVite, SiTailwindcss,
   SiGraphql, SiRedux, SiWebpack, SiJest, SiLinux, SiNpm,
-  SiRender, SiUpstash
+  SiRender, SiUpstash, SiTerraform
 } from 'react-icons/si';
 import { 
   FaJava, FaNetworkWired, FaDatabase, 
   FaRobot, FaMobileAlt, FaCodeBranch, FaEye, FaCogs, FaMagic, FaChartLine,
-  FaServer, FaBrain, FaMicrochip, FaVial, FaCloud
+  FaServer, FaBrain, FaMicrochip, FaVial, FaAws
 } from 'react-icons/fa';
 import { VscVscode } from 'react-icons/vsc';
 
@@ -73,7 +73,9 @@ export const fallbackIcons = {
   vscode:        <VscVscode color="#007ACC" size="24" />,
   playwright:    <FaVial color="#2EAD33" size="24" />,
   vercel:        <SiVercel color="var(--text-primary)" size="24" />,
-  aws:           <FaCloud color="#FF9900" size="24" />,
+  aws:           <FaAws color="#FF9900" size="24" />,
+  terraform:     <SiTerraform color="#7B42BC" size="24" />,
+  githubactions: <SiGithubactions color="#2088FF" size="24" />,
   kubernetes:    <SiKubernetes color="#326CE5" size="24" />,
   jest:          <SiJest color="#C21325" size="24" />,
   webpack:       <SiWebpack color="#8DD6F9" size="24" />,

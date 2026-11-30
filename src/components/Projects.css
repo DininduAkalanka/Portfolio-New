@@ -418,3 +418,37 @@
   background: currentColor;
   box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
 }
+
+/* ── "View full size" for detailed images (architecture diagrams) ── */
+.pm-media-wrap {
+  position: relative;
+}
+
+.pm-media-expand {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 10, 14, 0.78);
+  backdrop-filter: blur(6px);
+  color: #f1f5f9;
+  font: 600 12px var(--font-body);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pm-media-expand:hover {
+  background: rgba(10, 10, 14, 0.92);
+  border-color: var(--accent-primary-light);
+}
+
+.pm-media-expand:focus-visible {
+  outline: 2px solid var(--accent-primary-light);
+  outline-offset: 2px;
+}
