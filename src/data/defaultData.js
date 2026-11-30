@@ -9,7 +9,7 @@ export const portfolioData = {
       "Cloud & DevOps Engineer"
     ],
     bio: "I'm pursuing a four-year BSc (Hons) in Computer Science at the University of Jaffna, and I learn best by building things that solve real-world problems.\n\nI started with small projects and kept taking on bigger ones: a tour-booking website, a disaster-response tool and a study app for fellow students. I then led a five-person team building the platform a textile retailer now runs on in live production, covering everything from online orders and payments to its production floor, and deployed the same system to AWS myself to strengthen my cloud skills.\n\nI'm most interested in using modern technology and AI to turn everyday work into simple, reliable digital platforms that make people's jobs easier.",
-    shortBio: "I use modern technology and AI to solve real-world problems, building digital platforms that make people's everyday work easier. Currently pursuing a four-year BSc (Hons) in Computer Science at the University of Jaffna.",
+    shortBio: "I use modern technology and AI to solve real-world problems and make everyday work easier.",
     avatar: profilePhoto,
     location: "Sri Lanka",
     email: "akalankada2018@gmail.com",
