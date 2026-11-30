@@ -1,4 +1,4 @@
-import profilePhoto from '../assets/ProfilePhoto.jpg';
+import profilePhoto from '../assets/profile-photo.webp';
 
 export const portfolioData = {
   profile: {
@@ -92,7 +92,7 @@ export const portfolioData = {
       title: "CommercePilot — Multi-Tenant SaaS Commerce Automation",
       description: "Designed and developed a robust multi-tenant SaaS platform that automates WhatsApp-based commerce for small businesses using AI-powered order processing. The platform leverages Retrieval-Augmented Generation (RAG), vector search, multilingual natural language understanding, confidence-based AI workflows, and human-in-the-loop approval to transform customer conversations into verified e-commerce orders. Built with a scalable modular architecture, secure multi-tenant design, real-time processing, comprehensive testing, and cloud-native deployment, the system demonstrates enterprise-level software engineering practices suitable for commercial SaaS products.",
       shortDescription: "Multi-tenant SaaS platform automating WhatsApp commerce via AI order processing, RAG vector search, multilingual NLP, and human-in-the-loop verification.",
-      image: "/projects/CommercePilot-1b-light-copy.png?v=1",
+      image: "/projects/commercepilot.webp",
       tags: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "pgvector", "RAG", "WhatsApp API", "Docker"],
       category: "AI/ML",
       role: "Full Stack Architect",
@@ -107,7 +107,7 @@ export const portfolioData = {
       title: "CrisisFlow — AI-Powered Disaster Response Platform",
       description: "Engineered an AI-powered disaster response platform that assists emergency management teams by automating incident analysis, geospatial intelligence, and crisis coordination. The platform integrates computer vision, natural language processing, vector similarity search, and spatial analytics to classify disaster events, extract actionable information from multilingual emergency reports, detect duplicate incidents, and visualize high-priority response zones through interactive mapping. Designed using a scalable API-first architecture with real-time system monitoring, performance optimization, and containerized deployment.",
       shortDescription: "Intelligent disaster response platform using TensorFlow (87% accuracy) to classify and coordinate emergency incidents in real-time with interactive mapping.",
-      image: "/projects/crisisflow.png",
+      image: "/projects/crisisflow.webp",
       tags: ["React", "FastAPI", "Python", "PostgreSQL", "TensorFlow", "Docker"],
       category: "AI/ML",
       role: "Lead Architect",
@@ -121,7 +121,7 @@ export const portfolioData = {
       title: "UniMatePro — AI-Powered University Companion",
       description: "Developed an AI-powered cross-platform mobile application that enhances the university experience by combining intelligent study assistance, academic organization, and personalized productivity tools within a single platform. The application integrates multiple state-of-the-art AI models for conversational assistance, text summarization, and semantic search while leveraging Firebase cloud services, modern React Native architecture, and native mobile capabilities to deliver a scalable, responsive, and feature-rich student productivity ecosystem.",
       shortDescription: "An AI-powered cross-platform mobile application that combines intelligent study assistance, academic organization, semantic search, and personalized productivity features using React Native, Firebase, and state-of-the-art language models to improve the university learning experience.",
-      image: "/projects/unimate.png",
+      image: "/projects/unimatepro.webp",
       tags: ["React Native", "Expo", "TypeScript", "Firebase", "Llama 3.2", "BART", "Semantic Search", "Mobile"],
       category: "AI/ML",
       role: "Mobile Developer",
@@ -135,7 +135,7 @@ export const portfolioData = {
       title: "SeqSync — Sequence Alignment Visualizer",
       description: "A professional bioinformatics tool implementing and visualizing Needleman-Wunsch and Smith-Waterman algorithms with real-time dynamic programming matrix rendering. Built solo with React 19 + Vite in under 2 weeks. Provides step-by-step traceback animation, custom scoring matrices, and side-by-side comparison — making complex algorithmic concepts visually intuitive for students.",
       shortDescription: "Interactive bioinformatics visualizer for Needleman-Wunsch & Smith-Waterman algorithms — built solo with React 19 + Vite in under 2 weeks.",
-      image: "/projects/seqsync.png?v=2",
+      image: "/projects/seqsync.webp",
       tags: ["React 19", "Vite", "JavaScript", "Bioinformatics", "Algorithms"],
       category: "Web",
       role: "Full Stack Dev",
@@ -149,7 +149,7 @@ export const portfolioData = {
       title: "CeylonTour.com — Tourism Management Platform",
       description: "Architected and developed a full-stack digital tourism and itinerary management platform designed to streamline travel bookings and customer inquiries. The platform features an automated reservation engine with SMTP mailer integration for instant customer booking verifications, parameterized SQL database security against injection vulnerabilities, custom responsive UI layouts, and direct WhatsApp API dispatch. Built to deliver reliable performance, optimized database query execution, and seamless cross-device accessibility for high-traffic tourism operations.",
       shortDescription: "Full-featured tourism & booking management platform featuring real-time itinerary reservation, automated SMTP email dispatch, secure SQL parameterization, and instant WhatsApp customer integration.",
-      image: "/projects/ceylontour.jpg",
+      image: "/projects/ceylontour.webp",
       tags: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
       category: "Web",
       role: "Backend Dev",
@@ -177,7 +177,7 @@ export const portfolioData = {
       title: "To-Do List Application",
       description: "Responsive task manager built with React hooks (useState, useEffect), featuring add, delete, and reorder controls with intuitive up/down prioritization. Lightweight vanilla CSS with smooth transitions and persistent state. Deployed as a live GitHub Pages app with zero external dependencies beyond React.",
       shortDescription: "Interactive React task manager with add, delete, and reorder functionality — deployed live on GitHub Pages with zero external dependencies.",
-      image: "/projects/todolist.png",
+      image: "/projects/todolist.webp",
       tags: ["React", "CSS", "JavaScript"],
       category: "Web",
       role: "Frontend Dev",
@@ -191,7 +191,7 @@ export const portfolioData = {
       title: "Weather Application",
       description: "Real-time weather app consuming the OpenWeather API to display temperature, humidity, and wind speed with dynamic condition-based icons. Built with vanilla HTML/CSS/JS + Bootstrap — achieves a 95+ Lighthouse performance score on mobile. Handles API error states gracefully with user-friendly fallback UI.",
       shortDescription: "Real-time weather app using OpenWeather API — 95+ Lighthouse performance score, dynamic icons, handles API errors gracefully.",
-      image: "/projects/weather.png",
+      image: "/projects/weather.webp",
       tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "OpenWeather API"],
       category: "Web",
       role: "Frontend Dev",
@@ -205,7 +205,7 @@ export const portfolioData = {
       title: "Bank Account ATM System",
       description: "Java OOP console application implementing a 2-account ATM system (Savings & Current) demonstrating inheritance, polymorphism, and encapsulation. Menu-driven interface handles deposits, withdrawals, balance inquiries, and account info. Written to match real-world banking logic with input validation and edge-case handling.",
       shortDescription: "Java OOP ATM system demonstrating inheritance & polymorphism — Savings & Current accounts with full deposit/withdrawal/inquiry operations.",
-      image: "/projects/bankatm.png",
+      image: "/projects/bankatm.webp",
       tags: ["Java", "OOP"],
       category: "Desktop",
       role: "Developer",
@@ -222,7 +222,7 @@ export const portfolioData = {
       role: "Bachelor of Science Honours, Computer Science",
       company: "University of Jaffna",
       companyUrl: "https://csc.jfn.ac.lk/",
-      logo: "/projects/Jaffna_university_logo.png",
+      logo: "/logos/university-of-jaffna.webp",
       location: "Jaffna, Sri Lanka",
       startDate: "2023-01",
       endDate: "2027 (Expected)",
@@ -241,7 +241,7 @@ export const portfolioData = {
       role: "React Native & React.js Engineer",
       company: "Upwork",
       companyUrl: "https://www.upwork.com",
-      logo: "/projects/upworkLogo.png",
+      logo: "/logos/upwork.webp",
       location: "Remote",
       startDate: "2023-01",
       endDate: "Present",
@@ -264,7 +264,7 @@ export const portfolioData = {
       title: "Deep Learning Specialization",
       issuer: "DeepLearning.AI / Coursera",
       date: "Jun 2026",
-      image: "/projects/Deep Learing.png",
+      image: "/certificates/deep-learning-specialization.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/specialization/certificate/LDXMZ5BHZ5JF"
     },
@@ -273,7 +273,7 @@ export const portfolioData = {
       title: "Prompt Engineering Specialization",
       issuer: "Vanderbilt University / Coursera",
       date: "Jun 2026",
-      image: "/projects/Prompt Engineering.png",
+      image: "/certificates/prompt-engineering-specialization.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/specialization/6NK5MJGC01HS"
     },
@@ -283,7 +283,7 @@ export const portfolioData = {
       title: "Neural Networks and Deep Learning",
       issuer: "DeepLearning.AI / Coursera",
       date: "Jun 2026",
-      image: "/projects/Neural Networks and Deep Learning.png",
+      image: "/certificates/neural-networks-and-deep-learning.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/Y83URI0HMOE5"
     },
@@ -292,7 +292,7 @@ export const portfolioData = {
       title: "Convolutional Neural Networks",
       issuer: "DeepLearning.AI / Coursera",
       date: "Jun 2026",
-      image: "/projects/Convolutional Neural Networks.png",
+      image: "/certificates/convolutional-neural-networks.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/Y4DD3I8HIT3W"
     },
@@ -301,7 +301,7 @@ export const portfolioData = {
       title: "Introduction to Large Language Models",
       issuer: "Google Cloud / Coursera",
       date: "Jun 2026",
-      image: "/projects/Introduction to Large Language Models.png",
+      image: "/certificates/intro-to-large-language-models.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/JXNJ7AHFR9NO"
     },
@@ -310,7 +310,7 @@ export const portfolioData = {
       title: "Develop Generative AI Applications",
       issuer: "IBM / Coursera",
       date: "Jun 2026",
-      image: "/projects/Develop Generative AI Applications Get Started.png",
+      image: "/certificates/develop-generative-ai-applications.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/L24Q32YZFYE6"
     },
@@ -319,7 +319,7 @@ export const portfolioData = {
       title: "Build RAG Applications: Get Started",
       issuer: "IBM / Coursera",
       date: "Jun 2026",
-      image: "/projects/Build RAG Applications Get Started.png",
+      image: "/certificates/build-rag-applications.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/CEGDLYQXY7F3"
     },
@@ -328,7 +328,7 @@ export const portfolioData = {
       title: "Machine Learning with Python",
       issuer: "LinkedIn Learning",
       date: "2026",
-      image: "/projects/Machine Learning with Python Foundations.png",
+      image: "/certificates/machine-learning-with-python.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
       credentialUrl: "https://www.linkedin.com/learning/certificates/29af197a94296e911f2847754ed9f96e5969af393a0ecaac5d0b184bcb3291db?trk=share_certificate"
     },
@@ -338,7 +338,7 @@ export const portfolioData = {
       title: "React.js Certification",
       issuer: "HackerRank",
       date: "2024",
-      image: "/projects/React.png",
+      image: "/certificates/hackerrank-react.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png",
       credentialUrl: "https://www.hackerrank.com/certificates/iframe/43c7c6feeed7"
     },
@@ -347,7 +347,7 @@ export const portfolioData = {
       title: "React Native, v3",
       issuer: "Frontend Masters",
       date: "2024",
-      image: "/projects/React Native, v3.png",
+      image: "/certificates/react-native-v3.webp",
       issuerLogo: "",
       credentialUrl: "https://static.frontendmasters.com/ud/c/bf3eef5f85/YHzGPPlJYC/react-native-v3.pdf"
     },
@@ -357,7 +357,7 @@ export const portfolioData = {
       title: "DevOps Foundations",
       issuer: "LinkedIn Learning",
       date: "Feb 2026",
-      image: "/projects/DevOps Foundations.png",
+      image: "/certificates/devops-foundations.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
       credentialUrl: "https://www.linkedin.com/learning/certificates/2c5e793a4c6eaf0a7e2a3ad1a95e076f528c97edd0490fa3766a21a15db4f137?trk=share_certificate"
     },
@@ -366,7 +366,7 @@ export const portfolioData = {
       title: "SQL (Intermediate)",
       issuer: "HackerRank",
       date: "2024",
-      image: "/projects/SQL(Intermediate).png",
+      image: "/certificates/hackerrank-sql-intermediate.webp",
       issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png",
       credentialUrl: "https://www.hackerrank.com/certificates/35f697abe301?test_finished=true"
     }
