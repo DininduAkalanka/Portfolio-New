@@ -337,3 +337,29 @@
     padding: 18px 20px;
   }
 }
+
+/* Drawer: resume + social links */
+.navbar__mobile-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.navbar__mobile-resume {
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+}
+
+.navbar__mobile-social {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.navbar__mobile-social .btn-icon {
+  width: 44px;
+  height: 44px;
+}

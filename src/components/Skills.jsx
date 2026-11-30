@@ -1,19 +1,20 @@
-import { useState, useRef, useEffect, useMemo, memo } from 'react';
+import { useState, useRef, useMemo, useSyncExternalStore, memo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
 import { getSkillIcon } from './SkillIcons';
 import { Code2, LayoutTemplate, Server, Brain, Cpu, Wrench, CheckCircle } from 'lucide-react';
 
+// Subscribes to a CSS media query without setState-in-effect (no extra render pass).
 function useMediaQuery(query) {
-  const [matches, setMatches] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    setMatches(media.matches);
-    const listener = () => setMatches(media.matches);
-    media.addEventListener('change', listener);
-    return () => media.removeEventListener('change', listener);
-  }, [query]); // Fix: removed 'matches' from deps to prevent infinite re-render loop
-  return matches;
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener('change', onChange);
+      return () => media.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false
+  );
 }
 
 const categoryIcons = {
@@ -104,7 +105,7 @@ const BentoCard = memo(function BentoCard({ category, skills, index, className }
 function Skills() {
   const { skills, projects } = usePortfolio();
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const [activeCategory, setActiveCategory] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   // Group skills by category — memoized to avoid recalculating on every render
   const groupedSkills = useMemo(() => skills.reduce((acc, skill) => {
@@ -116,12 +117,8 @@ function Skills() {
   }, {}), [skills]);
 
   const categories = Object.keys(groupedSkills);
-
-  useEffect(() => {
-    if (categories.length > 0 && !activeCategory) {
-      setActiveCategory(categories[0]);
-    }
-  }, [categories, activeCategory]);
+  // Derived instead of synced through an effect: defaults to the first category.
+  const activeCategory = selectedCategory || categories[0] || '';
 
   return (
     <section id="skills" className="section section--dot-pattern">
@@ -154,31 +151,14 @@ function Skills() {
 
           {/* ── Mobile Category Selector ─── */}
           {isMobile && categories.length > 0 && (
-            <div className="project-filters" style={{
-              display: 'flex', flexWrap: 'nowrap', gap: '4px',
-              background: 'var(--bg-glass)', border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-xl)', padding: '6px', backdropFilter: 'blur(10px)',
-              marginBottom: 'var(--space-xl)', overflowX: 'auto',
-              WebkitOverflowScrolling: 'touch', width: '100%',
-              msOverflowStyle: 'none', scrollbarWidth: 'none',
-            }}>
+            <div className="filter-pills skills-filter" role="group" aria-label="Filter skills by category">
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  style={{
-                    padding: '8px 18px',
-                    fontSize: '12px',
-                    fontWeight: 500,
-                    fontFamily: 'var(--font-body)',
-                    cursor: 'pointer',
-                    background: activeCategory === cat ? 'var(--accent-primary)' : 'transparent',
-                    color: activeCategory === cat ? '#fff' : 'var(--text-tertiary)',
-                    border: 'none',
-                    borderRadius: 'var(--radius-full)',
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    flexShrink: 0,
-                  }}
+                  type="button"
+                  aria-pressed={activeCategory === cat}
+                  className={`filter-pill${activeCategory === cat ? ' filter-pill--active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
                 >
                   {cat}
                 </button>

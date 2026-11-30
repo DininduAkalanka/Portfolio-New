@@ -9,7 +9,7 @@ import {
   SiRender, SiUpstash
 } from 'react-icons/si';
 import { 
-  FaJava, FaNetworkWired, FaGitAlt, FaDatabase, 
+  FaJava, FaNetworkWired, FaDatabase, 
   FaRobot, FaMobileAlt, FaCodeBranch, FaEye, FaCogs, FaMagic, FaChartLine,
   FaServer, FaBrain, FaMicrochip, FaVial, FaCloud
 } from 'react-icons/fa';
@@ -59,7 +59,6 @@ export const fallbackIcons = {
 
   // Hosting & DevOps
   render:        <SiRender color="#46E3B7" size="24" />,
-  vercel:        <SiVercel color="var(--text-primary)" size="24" />,
   upstash:       <SiUpstash color="#00E9A3" size="24" />,
   neon:          <FaDatabase color="#12fff7" size="24" />,
 

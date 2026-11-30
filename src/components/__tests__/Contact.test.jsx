@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import Contact from '../Contact';
 import { PortfolioProvider } from '../../context/PortfolioContext';
 
@@ -46,7 +46,7 @@ describe('Contact Component', () => {
     const originalEnv = import.meta.env.VITE_WEB3FORMS_KEY;
     import.meta.env.VITE_WEB3FORMS_KEY = 'test-access-key-for-ci';
 
-    global.fetch = vi.fn().mockResolvedValue({
+    globalThis.fetch = vi.fn().mockResolvedValue({
       json: async () => ({ success: true })
     });
 
@@ -66,7 +66,7 @@ describe('Contact Component', () => {
     });
 
     // Verify fetch was called with the env variable key, not a hardcoded one
-    expect(global.fetch).toHaveBeenCalledWith(
+    expect(globalThis.fetch).toHaveBeenCalledWith(
       'https://api.web3forms.com/submit',
       expect.objectContaining({
         method: 'POST',
