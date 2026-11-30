@@ -835,45 +835,10 @@ a:hover {
    ======================================== */
 
 /* Stats Strip Grid */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--stats-count, 3), 1fr);
-  margin-top: var(--space-4xl);
-  border-top: 1px solid var(--border-color);
-  padding-top: var(--space-2xl);
-  gap: var(--space-xl);
-}
 
-.stats-item {
-  border-right: 1px solid var(--border-color);
-  padding-right: var(--space-xl);
-}
 
-.stats-item:last-child {
-  border-right: none;
-  padding-right: 0;
-}
 
-@media (max-width: 768px) {
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-lg);
-    margin-top: var(--space-xl);
-    padding-top: var(--space-xl);
-  }
-  .stats-item {
-    border-right: none;
-    padding-right: 0;
-    padding-left: 0 !important;
-  }
-}
 
-@media (max-width: 480px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
-  }
-}
 
 /* Shared filter pills (projects categories, skills categories) */
 .filter-pills {
@@ -967,13 +932,7 @@ a:hover {
 
 /* ── Summary Stats Bar ─── */
 /* ── Responsive ─── */
-@media (max-width: 768px) {
 
-}
-
-@media (max-width: 480px) {
-
-}
 
 /* ========================================
    NOISE TEXTURE OVERLAY

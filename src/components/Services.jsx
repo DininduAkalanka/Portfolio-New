@@ -27,7 +27,7 @@ function ServiceCard({ service }) {
         <Icon size={26} strokeWidth={1.8} />
       </span>
       <h3 className="service-card__title">{service.title}</h3>
-      <p className="service-card__description">{service.description}</p>
+      {service.description && <p className="service-card__description">{service.description}</p>}
 
       {service.features?.length > 0 && (
         <ul className="service-card__features">

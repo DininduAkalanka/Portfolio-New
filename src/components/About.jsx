@@ -127,44 +127,6 @@ function About() {
               )}
             </motion.div>
           </div>
-
-          {/* Stats Strip — Moved here from Hero */}
-          {profile.stats && profile.stats.length > 0 && (
-            <motion.div
-              variants={fadeUp} custom={3}
-              className="stats-grid"
-              style={{ '--stats-count': profile.stats.length }}
-            >
-              {profile.stats.map((stat, i) => (
-                <div key={i} className="stats-item">
-                  <div style={{
-                    fontSize: 'var(--text-5xl)',
-                    fontWeight: 900,
-                    fontFamily: 'var(--font-heading)',
-                    letterSpacing: '-0.03em',
-                    lineHeight: 1,
-                    marginBottom: '6px',
-                    background: 'linear-gradient(135deg, #14b8a6 0%, #38bdf8 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}>
-                    {stat.value}
-                  </div>
-                  <div style={{
-                    fontSize: '11px',
-                    color: 'var(--text-tertiary)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px',
-                    fontWeight: 500,
-                    fontFamily: 'var(--font-mono)',
-                  }}>
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
         </motion.div>
       </div>
     </section>

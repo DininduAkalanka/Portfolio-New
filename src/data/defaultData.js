@@ -8,8 +8,8 @@ export const portfolioData = {
       "AI & LLM Systems Engineer",
       "Cloud & DevOps Engineer"
     ],
-    bio: "I'm a Computer Science undergraduate at the University of Jaffna, and most of what I know I learned by building things and putting them in front of real users.\n\nMy first projects were small: a Java ATM system, a Python calculator, a React to-do list. Each one since has asked a little more of me. A tour-booking website built with two teammates. A disaster-response tool that sorts incident reports and maps where help is needed most. A study app for fellow students. This year I led a five-person team building the system a textile retailer now runs on every day, from online orders and payments to the work on its production floor, and then deployed that same system to AWS from scratch to learn cloud infrastructure properly.\n\nAlongside university I take on freelance React and React Native work through Upwork, and I'm currently planning a product for YouTube creators. I enjoy work where the details matter: payments that have to add up, data that has to stay correct, and documentation the next developer can actually follow.",
-    shortBio: "I build software that people rely on, from the system a textile retailer runs on every day to tools for students and emergency responders. Computer Science undergraduate at the University of Jaffna.",
+    bio: "I'm a Computer Science undergraduate at the University of Jaffna, and I learn best by building things for real people.\n\nI started with small projects and kept taking on bigger ones: a tour-booking website, a disaster-response tool and a study app for fellow students. This year I led a five-person team building the system a textile retailer now runs on every day, then deployed it to AWS myself to learn the cloud side properly. I also take on freelance work through Upwork, and I enjoy projects where the details matter.",
+    shortBio: "I like building things that make everyday work simpler for the people who use them, whether that's a shop owner, a student or a team in the field. Currently studying Computer Science at the University of Jaffna.",
     avatar: profilePhoto,
     location: "Sri Lanka",
     email: "akalankada2018@gmail.com",
@@ -19,13 +19,7 @@ export const portfolioData = {
       linkedin: "https://www.linkedin.com/in/dinindu-akalanka-990610270/",
       hackerrank: "https://www.hackerrank.com/profile/dinindu_akalanka"
     },
-    certificationsUrl: "https://www.linkedin.com/in/dinindu-akalanka-990610270/details/certifications/",
-    stats: [
-      { label: "Projects built and documented", value: "10" },
-      { label: "Team projects, two as lead", value: "4" },
-      { label: "Verified certifications", value: "12" },
-      { label: "Freelancing on Upwork since", value: "2025" }
-    ]
+    certificationsUrl: "https://www.linkedin.com/in/dinindu-akalanka-990610270/details/certifications/"
   },
 
   // Only skills used in real projects and defendable in an interview.
@@ -43,6 +37,8 @@ export const portfolioData = {
     { id: "9", name: "React Native", category: "Frontend & Mobile", iconKey: "reactnative" },
     { id: "10", name: "Expo", category: "Frontend & Mobile", iconKey: "expo" },
     { id: "11", name: "Tailwind CSS", category: "Frontend & Mobile", iconKey: "tailwindcss" },
+    { id: "32", name: "HTML", category: "Frontend & Mobile", iconKey: "html5" },
+    { id: "33", name: "CSS", category: "Frontend & Mobile", iconKey: "css3" },
     // Backend & Data
     { id: "12", name: "Node.js", category: "Backend & Data", iconKey: "nodejs" },
     { id: "13", name: "NestJS", category: "Backend & Data", iconKey: "nestjs" },
@@ -379,29 +375,25 @@ export const portfolioData = {
       id: "1",
       icon: "code",
       title: "Web applications",
-      description: "Complete products rather than single pages: accounts, payments, admin dashboards and the database behind them. I've built booking sites, a multi-tenant SaaS and a retailer's whole back office.",
-      features: ["Front ends in React and Next.js", "APIs and databases that hold up in daily use", "Payments, sign-in and user roles", "Admin tools that non-technical staff can use"]
+      features: ["Full web apps, from interface to database", "Secure sign-in, payments and user roles", "Admin dashboards for day-to-day operations", "Responsive on every screen size"]
     },
     {
       id: "2",
       icon: "brain",
       title: "AI features",
-      description: "AI where it genuinely helps: assistants that answer from a business's own data, image classification and demand forecasting. I care more about the answers being right than about the demo.",
-      features: ["Assistants grounded in real data (RAG)", "Image classification with TensorFlow", "Forecasting and recommendations", "Sensible fallbacks when the AI is unavailable"]
+      features: ["Assistants that answer from your own data", "Image classification for real-world reports", "Demand forecasting and recommendations", "Reliable fallbacks when AI is unavailable"]
     },
     {
       id: "3",
       icon: "mobile",
       title: "Mobile apps",
-      description: "Cross-platform apps with React Native and Expo, from a study app for university students to freelance work for clients on Upwork.",
-      features: ["iOS and Android from one codebase", "Firebase sign-in and cloud data", "Figma designs turned into working screens"]
+      features: ["iOS and Android from one codebase", "Sign-in and cloud sync with Firebase", "Designs turned into polished, working screens"]
     },
     {
       id: "4",
       icon: "cloud",
       title: "Cloud and deployment",
-      description: "Getting software live and keeping it running: containers, automated pipelines and infrastructure written as code.",
-      features: ["Docker and GitHub Actions pipelines", "AWS infrastructure with Terraform", "Hosting on Vercel, Render and Neon", "Runbooks and documentation for hand-over"]
+      features: ["Automated build and release pipelines", "Cloud infrastructure on AWS", "Containerised apps with Docker", "Clear documentation for hand-over"]
     }
   ]
 };
