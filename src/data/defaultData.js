@@ -8,8 +8,8 @@ export const portfolioData = {
       "AI & LLM Systems Engineer",
       "Cloud & DevOps Engineer"
     ],
-    bio: "I'm a Computer Science undergraduate at the University of Jaffna, and I learn best by building things for real people.\n\nI started with small projects and kept taking on bigger ones: a tour-booking website, a disaster-response tool and a study app for fellow students. This year I led a five-person team building the system a textile retailer now runs on every day, then deployed it to AWS myself to learn the cloud side properly. I also take on freelance work through Upwork, and I enjoy projects where the details matter.",
-    shortBio: "I like building things that make everyday work simpler for the people who use them, whether that's a shop owner, a student or a team in the field. Currently studying Computer Science at the University of Jaffna.",
+    bio: "I'm pursuing a four-year BSc (Hons) in Computer Science at the University of Jaffna, and I learn best by building things that solve real-world problems.\n\nI started with small projects and kept taking on bigger ones: a tour-booking website, a disaster-response tool and a study app for fellow students. I then led a five-person team building the platform a textile retailer now runs on in live production, covering everything from online orders and payments to its production floor, and deployed the same system to AWS myself to strengthen my cloud skills.\n\nI'm most interested in using modern technology and AI to turn everyday work into simple, reliable digital platforms that make people's jobs easier.",
+    shortBio: "I use modern technology and AI to solve real-world problems, building digital platforms that make people's everyday work easier. Currently pursuing a four-year BSc (Hons) in Computer Science at the University of Jaffna.",
     avatar: profilePhoto,
     location: "Sri Lanka",
     email: "akalankada2018@gmail.com",
