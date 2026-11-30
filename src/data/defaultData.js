@@ -254,7 +254,7 @@ export const portfolioData = {
       companyUrl: "https://csc.jfn.ac.lk/",
       logo: "/logos/university-of-jaffna.webp",
       location: "Jaffna, Sri Lanka",
-      startDate: "2023-01",
+      startDate: "2023",
       endDate: "2027 (Expected)",
       description: "Pursuing a 4-year Special Degree Program in Computer Science (Direct Intake) with a strong focus on full-stack development, artificial intelligence, and software engineering. Building real-world projects that combine modern web technologies with AI/ML capabilities.",
       highlights: [
@@ -274,7 +274,7 @@ export const portfolioData = {
       companyUrl: "https://www.upwork.com",
       logo: "/logos/upwork.webp",
       location: "Remote",
-      startDate: "2023-01",
+      startDate: "2025",
       endDate: "Present",
       description: "Frontend Developer specializing in React.js, React Native, JavaScript, HTML, and CSS. Creating clean, responsive, and user-friendly interfaces for modern web and mobile applications with growing expertise in AI and Machine Learning integrations.",
       highlights: [

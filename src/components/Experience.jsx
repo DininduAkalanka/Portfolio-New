@@ -4,12 +4,11 @@ import { Github } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 import './Experience.css';
 
-/** "2023-01" -> "Jan 2023"; free text ("Present", "2027 (Expected)") passes through. */
+/** Years only: "2023-01" or "2023" -> "2023"; free text ("Present", "2027 (Expected)") passes through. */
 function formatDate(value) {
   if (!value) return '';
-  const match = /^(\d{4})-(\d{2})$/.exec(value);
-  if (!match) return value;
-  return new Date(Number(match[1]), Number(match[2]) - 1).toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const match = /^(\d{4})(-\d{2})?$/.exec(value);
+  return match ? match[1] : value;
 }
 
 /** "Label: detail" -> { label, text }; plain strings -> { text } */
@@ -25,7 +24,6 @@ const TYPE_META = {
 
 function ExperienceItem({ exp, index }) {
   const type = TYPE_META[exp.type] || TYPE_META.work;
-  const isCurrent = /present|expected/i.test(exp.endDate || '');
   const highlights = (exp.highlights || []).map(splitHighlight);
   const allLabelled = highlights.length > 0 && highlights.every((h) => h.label);
 
@@ -53,7 +51,6 @@ function ExperienceItem({ exp, index }) {
         {exp.location && (
           <span className="xp-location"><MapPin size={12} aria-hidden="true" /> {exp.location}</span>
         )}
-        {isCurrent && <span className="xp-status">{exp.type === 'education' ? 'In progress' : 'Current'}</span>}
       </div>
 
       <article className="xp-card">
