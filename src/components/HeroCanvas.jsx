@@ -25,7 +25,12 @@ const CFG = {
   MOBILE_LINK_DIST: 120,
   DRIFT: 9, // base drift speed, px/s (scaled by depth)
   MOUSE_RADIUS: 200,
-  MOUSE_PULL: 26, // gentle attraction towards the cursor, px/s²
+  // Cursor interaction (restrained, professional):
+  ATTRACT_PX: 22, // max distance a node eases towards the cursor (nearest layer)
+  SPRING_K: 36, // spring stiffness pulling a node back to its home position
+  PARALLAX_PX: 22, // max depth-parallax shift of the nearest layer, opposite the cursor
+  PARALLAX_EASE: 3.5, // how quickly the parallax follows the pointer (per second)
+  HOVER_FIRE_RATE: 0.8, // firings/s for neurons right next to the cursor
   PULSE_SPEED: 230, // signal speed along a link, px/s
   MAX_PULSES: 40,
   SPONTANEOUS_MS: 520, // mean gap between spontaneous firings
@@ -81,13 +86,19 @@ function createNode(W, H) {
   const z = 0.35 + Math.random() * 0.65; // depth: 0.35 (far) .. 1 (near)
   const angle = Math.random() * Math.PI * 2;
   const speed = CFG.DRIFT * (0.45 + z * 0.75);
+  const homeX = Math.random() * W;
+  const homeY = Math.random() * H;
   return {
-    x: Math.random() * W,
-    y: Math.random() * H,
+    homeX, // drifting rest position
+    homeY,
+    x: homeX, // rendered position = home + spring offset + depth parallax
+    y: homeY,
     bvx: Math.cos(angle) * speed, // base drift velocity
     bvy: Math.sin(angle) * speed,
-    px: 0, // transient push (cursor attraction), decays
-    py: 0,
+    ox: 0, // spring offset towards the cursor (critically damped)
+    oy: 0,
+    ovx: 0,
+    ovy: 0,
     z,
     r: 0.9 + z * 1.6,
     energy: 0,
@@ -113,6 +124,8 @@ function HeroCanvas() {
       nodes: [],
       pulses: [],
       mouse: { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, active: false },
+      // normalised pointer position (-1..1 from the hero centre), eased for parallax
+      parallax: { x: 0, y: 0, tx: 0, ty: 0 },
       lastT: 0,
       nextSpontaneous: 0,
       raf: null,
@@ -152,7 +165,12 @@ function HeroCanvas() {
 
       const target = Math.round(Math.min(CFG.MAX_NODES, Math.max(CFG.MIN_NODES, state.W * state.H * CFG.DENSITY)));
       // keep existing nodes (scaled to the new size) so resizing doesn't "pop"
-      state.nodes.forEach((n) => { n.x *= state.W / prevW; n.y *= state.H / prevH; });
+      state.nodes.forEach((n) => {
+        n.homeX *= state.W / prevW;
+        n.homeY *= state.H / prevH;
+        n.x *= state.W / prevW;
+        n.y *= state.H / prevH;
+      });
       while (state.nodes.length < target) state.nodes.push(createNode(state.W, state.H));
       if (state.nodes.length > target) state.nodes.length = target;
       state.pulses = [];
@@ -177,35 +195,59 @@ function HeroCanvas() {
       const linkDist = W < 600 ? CFG.MOBILE_LINK_DIST : CFG.LINK_DIST;
 
       // ── update ──────────────────────────────────────────────────────────
-      mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 10);
-      mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 10);
-      const damp = Math.exp(-2.2 * dt);
+      // eased pointer (cursor links / attraction) and eased parallax target
+      const follow = 1 - Math.exp(-14 * dt);
+      mouse.x += (mouse.tx - mouse.x) * follow;
+      mouse.y += (mouse.ty - mouse.y) * follow;
+      const par = state.parallax;
+      const parEase = 1 - Math.exp(-CFG.PARALLAX_EASE * dt);
+      par.x += (par.tx - par.x) * parEase;
+      par.y += (par.ty - par.y) * parEase;
+
+      // critically damped spring: smooth approach, no overshoot or wobble
+      const k = CFG.SPRING_K;
+      const c = 2 * Math.sqrt(k);
 
       for (const n of nodes) {
+        // 1) slow drift of the home position, wrapping at the edges
+        n.homeX += n.bvx * dt;
+        n.homeY += n.bvy * dt;
+        const m = 70; // > max parallax + attraction, so wrapping never pops on screen
+        if (n.homeX < -m) n.homeX += W + 2 * m;
+        else if (n.homeX > W + m) n.homeX -= W + 2 * m;
+        if (n.homeY < -m) n.homeY += H + 2 * m;
+        else if (n.homeY > H + m) n.homeY -= H + 2 * m;
+
+        // 2) depth parallax: nearer layers shift further, opposite the pointer
+        const baseX = n.homeX - par.x * CFG.PARALLAX_PX * n.z;
+        const baseY = n.homeY - par.y * CFG.PARALLAX_PX * n.z;
+
+        // 3) magnetic attraction: target offset towards the cursor, eased by a spring
+        let tx = 0;
+        let ty = 0;
         if (mouse.active) {
-          const dx = mouse.x - n.x;
-          const dy = mouse.y - n.y;
+          const dx = mouse.x - baseX;
+          const dy = mouse.y - baseY;
           const d = Math.hypot(dx, dy);
           if (d < CFG.MOUSE_RADIUS && d > 1) {
-            const k = (1 - d / CFG.MOUSE_RADIUS) * CFG.MOUSE_PULL * n.z;
-            n.px += (dx / d) * k * dt;
-            n.py += (dy / d) * k * dt;
-            // neurons close to the cursor get excited and fire
-            if (d < CFG.MOUSE_RADIUS * 0.45) {
-              n.energy = Math.max(n.energy, 0.55 * (1 - d / (CFG.MOUSE_RADIUS * 0.45)));
-              if (now - n.lastFire > CFG.REFRACTORY_MS * 1.6 && Math.random() < 1.6 * dt) fire(n, now);
+            const falloff = (1 - d / CFG.MOUSE_RADIUS) ** 2; // strongest close to the cursor
+            const pull = Math.min(d * 0.5, CFG.ATTRACT_PX * n.z * falloff);
+            tx = (dx / d) * pull;
+            ty = (dy / d) * pull;
+            // neurons right next to the cursor get excited and occasionally fire
+            if (d < CFG.MOUSE_RADIUS * 0.4) {
+              n.energy = Math.max(n.energy, 0.5 * (1 - d / (CFG.MOUSE_RADIUS * 0.4)));
+              if (now - n.lastFire > CFG.REFRACTORY_MS * 1.6 && Math.random() < CFG.HOVER_FIRE_RATE * dt) fire(n, now);
             }
           }
         }
-        n.px *= damp;
-        n.py *= damp;
-        n.x += (n.bvx + n.px) * dt;
-        n.y += (n.bvy + n.py) * dt;
-        const m = 30;
-        if (n.x < -m) n.x = W + m;
-        else if (n.x > W + m) n.x = -m;
-        if (n.y < -m) n.y = H + m;
-        else if (n.y > H + m) n.y = -m;
+        n.ovx += (k * (tx - n.ox) - c * n.ovx) * dt;
+        n.ovy += (k * (ty - n.oy) - c * n.ovy) * dt;
+        n.ox += n.ovx * dt;
+        n.oy += n.ovy * dt;
+
+        n.x = baseX + n.ox;
+        n.y = baseY + n.oy;
         n.energy = Math.max(0, n.energy - CFG.ENERGY_DECAY * dt);
         n.links.length = 0;
       }
@@ -347,7 +389,8 @@ function HeroCanvas() {
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    const setPointer = (clientX, clientY) => {
+    const clamp1 = (v) => Math.max(-1, Math.min(1, v));
+    const setPointer = (clientX, clientY, withParallax) => {
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;
@@ -356,10 +399,19 @@ function HeroCanvas() {
       state.mouse.ty = y;
       if (inside && !state.mouse.active) { state.mouse.x = x; state.mouse.y = y; }
       state.mouse.active = inside;
+      if (withParallax) {
+        state.parallax.tx = inside ? clamp1((x / rect.width - 0.5) * 2) : 0;
+        state.parallax.ty = inside ? clamp1((y / rect.height - 0.5) * 2) : 0;
+      }
     };
-    const onMove = (e) => setPointer(e.clientX, e.clientY);
-    const onTouch = (e) => { if (e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY); };
-    const onLeave = () => { state.mouse.active = false; };
+    // Parallax follows a mouse/pen only; on touch screens the network stays put while scrolling
+    const onMove = (e) => setPointer(e.clientX, e.clientY, e.pointerType !== 'touch');
+    const onTouch = (e) => { if (e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY, false); };
+    const onLeave = () => {
+      state.mouse.active = false;
+      state.parallax.tx = 0; // ease back to centre
+      state.parallax.ty = 0;
+    };
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('touchmove', onTouch, { passive: true });
     window.addEventListener('touchend', onLeave, { passive: true });
