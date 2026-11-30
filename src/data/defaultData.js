@@ -87,6 +87,22 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "5",
+      title: "Smart Textile Automation Platform — AI-Powered Commerce & Production",
+      description: "Led the engineering of a production platform that runs a textile, apparel and uniform retailer end to end: an online storefront with made-to-measure ordering, a back office for orders, payments and inventory, and a mobile worker portal for the production floor. Built as three services around PostgreSQL: a Next.js storefront and admin, a NestJS API that is the only writer, and a FastAPI AI service with read-only database access. Made-to-measure orders become production tasks (Cutting → Stitching → Finishing → Quality Check) that carry each customer's measurements to tailors' phones. Payments (PayHere cards, cash on delivery and instalments) are confirmed only by the gateway's signed server-to-server notification, and stock is an append-only ledger reserved inside locked transactions so concurrent buyers cannot oversell. Two grounded AI assistants help customers find products and help the owner understand the business: they can only recommend products retrieved from the live catalogue and every figure is checked against the data, alongside Holt-Winters demand forecasting and reorder suggestions. Tested with Jest, Pytest, Cypress, Playwright and k6, and deployed through GitHub Actions to Vercel, Render and Neon.",
+      shortDescription: "Live platform running a textile retailer end to end: storefront with made-to-measure ordering, payments, stock ledger, production-floor app and grounded AI assistants.",
+      image: "/projects/textile-automation-platform.webp",
+      imageFit: "contain", // device mockup on a dark backdrop — never crop
+      imageBg: "#080808",
+      tags: ["Next.js", "NestJS", "FastAPI", "PostgreSQL", "TypeScript", "RAG", "Python", "Playwright", "Docker"],
+      category: "AI/ML",
+      role: "Lead Full-Stack Developer",
+      team: "4 Members",
+      timeline: "4 Months",
+      liveUrl: "https://www.nandanatextile.lk",
+      githubUrl: "https://github.com/DininduAkalanka/textile-automation-platform"
+    },
+    {
       id: "0",
       title: "CommercePilot — Multi-Tenant SaaS Commerce Automation",
       description: "Designed and developed a multi-tenant SaaS platform that automates WhatsApp-based commerce for small businesses using AI-powered order processing. The platform leverages Retrieval-Augmented Generation (RAG), vector search, multilingual natural language understanding, confidence-based AI workflows, and human-in-the-loop approval to transform customer conversations into verified e-commerce orders. Built with a modular architecture, a secure multi-tenant design, real-time processing, automated testing and cloud-native deployment.",
@@ -162,20 +178,6 @@ export const portfolioData = {
       timeline: "2 Months",
       liveUrl: "https://ceylontour.infinityfreeapp.com/",
       githubUrl: "https://github.com/DininduAkalanka/Ceylon-Tour-Project"
-    },
-    {
-      id: "5",
-      title: "Smart Textile Business Management & E-Commerce",
-      description: "Integrated business management system for a textile and uniform manufacturing business combining customer-facing e-commerce with AI-powered predictive analytics for inventory and demand forecasting. Consulted with a 4-member team over 4 months, delivering automated decision support that reduced manual reporting time by an estimated 50%.",
-      shortDescription: "AI-powered e-commerce + business management system for a textile manufacturer — predictive analytics reducing manual reporting by ~50%.",
-      image: "",
-      tags: ["AI Intelligence", "E-Commerce", "Business Management"],
-      category: "Web",
-      role: "Consultant",
-      team: "4 Members",
-      timeline: "4 Months",
-      liveUrl: "",
-      githubUrl: ""
     },
     {
       id: "6",
