@@ -34,10 +34,7 @@ function ProjectCard({ project, number, onOpen, index }) {
 
       <div className="project-card__body">
         <div className="project-card__topline">
-          <span className="project-card__meta">
-            <span className="project-card__number">#{String(number).padStart(2, '0')}</span>
-            {project.status && <span className="status-pill">{project.status}</span>}
-          </span>
+          <span className="project-card__number">#{String(number).padStart(2, '0')}</span>
           <button
             type="button"
             className="project-card__details"

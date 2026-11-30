@@ -78,10 +78,7 @@ function ProjectModal({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="pm-header">
-          <span className="pm-header__tags">
-            <span className="pm-category">{project.category}</span>
-            {project.status && <span className="status-pill">{project.status}</span>}
-          </span>
+          <span className="pm-category">{project.category}</span>
           <button ref={closeRef} type="button" onClick={onClose} className="pm-close" aria-label="Close project details">
             <X size={18} />
           </button>
