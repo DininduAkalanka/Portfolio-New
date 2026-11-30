@@ -20,6 +20,9 @@ export function getTagIcon(tag) {
   if (t.includes('rag') || t.includes('vector')) return <Database size={14} color="#5A67D8" />;
   if (t.includes('commerce')) return <ShoppingCart size={14} color="#7f54b3" />;
   if (t.includes('vercel')) return getSkillIcon('vercel');
+  if (t === 'render' || t.includes('render.com')) return getSkillIcon('render');
+  if (t === 'neon' || t.includes('neon db')) return getSkillIcon('neon');
+  if (t.includes('github actions') || t.includes('ci/cd')) return getSkillIcon('cicd');
   if (t.includes('jest')) return getSkillIcon('jest');
   if (t.includes('playwright')) return getSkillIcon('playwright');
   if (t.includes('react native')) return getSkillIcon('reactnative');

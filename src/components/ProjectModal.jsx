@@ -78,7 +78,10 @@ function ProjectModal({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="pm-header">
-          <span className="pm-category">{project.category}</span>
+          <span className="pm-header__tags">
+            <span className="pm-category">{project.category}</span>
+            {project.status && <span className="status-pill">{project.status}</span>}
+          </span>
           <button ref={closeRef} type="button" onClick={onClose} className="pm-close" aria-label="Close project details">
             <X size={18} />
           </button>
@@ -105,7 +108,10 @@ function ProjectModal({ project, onClose }) {
               </div>
             </dl>
 
-            <p className="pm-description">{project.description || project.shortDescription}</p>
+            {/* Blank lines in the description start a new paragraph */}
+            {(project.description || project.shortDescription || '').split(/\n\s*\n/).map((para) => (
+              <p key={para.slice(0, 32)} className="pm-description">{para}</p>
+            ))}
 
             {project.tags?.length > 0 && (
               <>

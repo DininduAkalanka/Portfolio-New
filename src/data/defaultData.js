@@ -88,16 +88,17 @@ export const portfolioData = {
   projects: [
     {
       id: "5",
-      title: "Smart Textile Automation Platform — AI-Powered Commerce & Production",
-      description: "Led the engineering of a production platform that runs a textile, apparel and uniform retailer end to end: an online storefront with made-to-measure ordering, a back office for orders, payments and inventory, and a mobile worker portal for the production floor. Built as three services around PostgreSQL: a Next.js storefront and admin, a NestJS API that is the only writer, and a FastAPI AI service with read-only database access. Made-to-measure orders become production tasks (Cutting → Stitching → Finishing → Quality Check) that carry each customer's measurements to tailors' phones. Payments (PayHere cards, cash on delivery and instalments) are confirmed only by the gateway's signed server-to-server notification, and stock is an append-only ledger reserved inside locked transactions so concurrent buyers cannot oversell. Two grounded AI assistants help customers find products and help the owner understand the business: they can only recommend products retrieved from the live catalogue and every figure is checked against the data, alongside Holt-Winters demand forecasting and reorder suggestions. Tested with Jest, Pytest, Cypress, Playwright and k6, and deployed through GitHub Actions to Vercel, Render and Neon.",
-      shortDescription: "Live platform running a textile retailer end to end: storefront with made-to-measure ordering, payments, stock ledger, production-floor app and grounded AI assistants.",
+      title: "Smart Textile Automation Platform — AI‑Powered Retail & Manufacturing",
+      status: "Live in production",
+      description: "A production system that runs a textile, apparel and uniform retailer end to end, live at nandanatextile.lk: an online storefront with made-to-measure ordering, a back office for orders, payments and inventory, and a mobile worker portal for the production floor.\n\nAs full-stack lead on a five-person team, I owned the architecture and built the AI microservice (FastAPI). It powers a customer shopping assistant that may only recommend products retrieved from the live catalogue, with prices and stock read back from the database rather than the model; a business assistant that answers the owner's questions through whitelisted, parameterised tools and flags any figure it cannot verify; and Holt-Winters demand forecasting with reorder suggestions. It reads through a dedicated read-only database role, accepts calls only with an internal API key, limits inputs against prompt injection, and the shop falls back to plain catalogue search if it is unavailable.\n\nThe platform is three services around PostgreSQL: a Next.js storefront and admin, a NestJS API that is the only writer, and the AI microservice. Made-to-measure orders become production tasks (Cutting → Stitching → Finishing → Quality Check) that carry each customer's measurements to tailors' phones; payments (PayHere cards, cash on delivery, instalments) are confirmed only by the gateway's signed server-to-server notification; and stock is an append-only ledger reserved in locked transactions so concurrent buyers cannot oversell.\n\nIn production, the storefront runs on Vercel, the API and AI microservice run as Docker containers on Render, and PostgreSQL 16 runs on Neon. Every change goes through GitHub Actions CI/CD (unit, integration, Cypress and Playwright suites), with k6 load testing.",
+      shortDescription: "Live in production: a textile retailer's storefront, made-to-measure orders, payments, stock ledger and production-floor app, with an AI microservice for grounded assistants and demand forecasting.",
       image: "/projects/textile-automation-platform.webp",
       imageFit: "contain", // device mockup on a dark backdrop — never crop
       imageBg: "#080808",
-      tags: ["Next.js", "NestJS", "FastAPI", "PostgreSQL", "TypeScript", "RAG", "Python", "Playwright", "Docker"],
+      tags: ["FastAPI", "RAG", "Next.js", "NestJS", "PostgreSQL", "Docker", "TypeScript", "Python", "Vercel", "Render", "Neon", "GitHub Actions"],
       category: "AI/ML",
-      role: "Lead Full-Stack Developer",
-      team: "4 Members",
+      role: "Full-Stack Lead & AI Microservice",
+      team: "5 Members",
       timeline: "4 Months",
       liveUrl: "https://www.nandanatextile.lk",
       githubUrl: "https://github.com/DininduAkalanka/textile-automation-platform"
