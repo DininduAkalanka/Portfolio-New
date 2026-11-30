@@ -36,10 +36,10 @@ export const portfolioData = {
     { id: "3", name: "PHP", level: 85, category: "Languages", icon: "🐘", iconKey: "php" },
     { id: "4", name: "Python", level: 90, category: "Languages", icon: "🐍", iconKey: "python" },
     { id: "5", name: "Java", level: 85, category: "Languages", icon: "☕", iconKey: "java" },
-    { id: "6", name: "SQL", level: 85, category: "Languages", icon: "🗄️", iconKey: "mysql" },
+    { id: "6", name: "SQL", level: 85, category: "Languages", icon: "🗄️", iconKey: "sql" },
     // Frontend
     { id: "7", name: "React.js", level: 90, category: "Frontend", icon: "⚛️", iconKey: "react" },
-    { id: "8", name: "React Native", level: 85, category: "Frontend", icon: "📱", iconKey: "react" },
+    { id: "8", name: "React Native", level: 85, category: "Frontend", icon: "📱", iconKey: "reactnative" },
     { id: "9", name: "Expo", level: 80, category: "Frontend", icon: "🚀", iconKey: "expo" },
     { id: "10", name: "Tailwind CSS", level: 90, category: "Frontend", icon: "💨", iconKey: "tailwindcss" },
     { id: "11", name: "HTML5", level: 95, category: "Frontend", icon: "🌐", iconKey: "html5" },
@@ -80,7 +80,6 @@ export const portfolioData = {
     { id: "40", name: "CI/CD pipelines", level: 80, category: "DevOps & Tools", icon: "🔄", iconKey: "cicd" },
     // Backend additions
     { id: "44", name: "NestJS", level: 85, category: "Backend", icon: "🔺", iconKey: "nestjs" },
-    { id: "48", name: "PHP", level: 85, category: "Backend", icon: "🐘", iconKey: "php" },
     { id: "49", name: "MongoDB", level: 80, category: "Backend", icon: "🍃", iconKey: "mongodb" },
     { id: "50", name: "Firebase", level: 85, category: "Backend", icon: "🔥", iconKey: "firebase" },
     { id: "47", name: "Prisma ORM", level: 85, category: "Backend", icon: "🔷", iconKey: "prisma" }
@@ -90,7 +89,7 @@ export const portfolioData = {
     {
       id: "0",
       title: "CommercePilot — Multi-Tenant SaaS Commerce Automation",
-      description: "Designed and developed a robust multi-tenant SaaS platform that automates WhatsApp-based commerce for small businesses using AI-powered order processing. The platform leverages Retrieval-Augmented Generation (RAG), vector search, multilingual natural language understanding, confidence-based AI workflows, and human-in-the-loop approval to transform customer conversations into verified e-commerce orders. Built with a scalable modular architecture, secure multi-tenant design, real-time processing, comprehensive testing, and cloud-native deployment, the system demonstrates enterprise-level software engineering practices suitable for commercial SaaS products.",
+      description: "Designed and developed a multi-tenant SaaS platform that automates WhatsApp-based commerce for small businesses using AI-powered order processing. The platform leverages Retrieval-Augmented Generation (RAG), vector search, multilingual natural language understanding, confidence-based AI workflows, and human-in-the-loop approval to transform customer conversations into verified e-commerce orders. Built with a modular architecture, a secure multi-tenant design, real-time processing, automated testing and cloud-native deployment.",
       shortDescription: "Multi-tenant SaaS platform automating WhatsApp commerce via AI order processing, RAG vector search, multilingual NLP, and human-in-the-loop verification.",
       image: "/projects/commercepilot.webp",
       imageFit: "contain", // marketing composite — never crop
@@ -121,8 +120,8 @@ export const portfolioData = {
     {
       id: "2",
       title: "UniMatePro — AI-Powered University Companion",
-      description: "Developed an AI-powered cross-platform mobile application that enhances the university experience by combining intelligent study assistance, academic organization, and personalized productivity tools within a single platform. The application integrates multiple state-of-the-art AI models for conversational assistance, text summarization, and semantic search while leveraging Firebase cloud services, modern React Native architecture, and native mobile capabilities to deliver a scalable, responsive, and feature-rich student productivity ecosystem.",
-      shortDescription: "An AI-powered cross-platform mobile application that combines intelligent study assistance, academic organization, semantic search, and personalized productivity features using React Native, Firebase, and state-of-the-art language models to improve the university learning experience.",
+      description: "Developed an AI-powered cross-platform mobile application that enhances the university experience by combining intelligent study assistance, academic organization, and personalized productivity tools within a single platform. The application integrates multiple AI models (Llama 3.2, BART) for conversational assistance, text summarization, and semantic search while leveraging Firebase cloud services, modern React Native architecture, and native mobile capabilities to deliver a scalable, responsive, and feature-rich student productivity ecosystem.",
+      shortDescription: "Cross-platform React Native app combining an AI study assistant, academic organization and semantic search, powered by Firebase and Llama 3.2.",
       image: "/projects/unimatepro.webp",
       imageFit: "contain", // marketing composite — never crop
       imageBg: "#f5f1eb",
@@ -137,7 +136,7 @@ export const portfolioData = {
     {
       id: "3",
       title: "SeqSync — Sequence Alignment Visualizer",
-      description: "A professional bioinformatics tool implementing and visualizing Needleman-Wunsch and Smith-Waterman algorithms with real-time dynamic programming matrix rendering. Built solo with React 19 + Vite in under 2 weeks. Provides step-by-step traceback animation, custom scoring matrices, and side-by-side comparison — making complex algorithmic concepts visually intuitive for students.",
+      description: "A bioinformatics tool implementing and visualizing Needleman-Wunsch and Smith-Waterman algorithms with real-time dynamic programming matrix rendering. Built solo with React 19 + Vite in under 2 weeks. Provides step-by-step traceback animation, custom scoring matrices, and side-by-side comparison — making complex algorithmic concepts visually intuitive for students.",
       shortDescription: "Interactive bioinformatics visualizer for Needleman-Wunsch & Smith-Waterman algorithms — built solo with React 19 + Vite in under 2 weeks.",
       image: "/projects/seqsync.webp",
       imageFit: "contain", // marketing composite — never crop
@@ -224,25 +223,6 @@ export const portfolioData = {
 
   experience: [
     {
-      id: "1",
-      role: "Bachelor of Science Honours, Computer Science",
-      company: "University of Jaffna",
-      companyUrl: "https://csc.jfn.ac.lk/",
-      logo: "/logos/university-of-jaffna.webp",
-      location: "Jaffna, Sri Lanka",
-      startDate: "2023-01",
-      endDate: "2027 (Expected)",
-      description: "Pursuing a 4-year Special Degree Program in Computer Science (Direct Intake) with a strong focus on full-stack development, artificial intelligence, and software engineering. Building real-world projects that combine modern web technologies with AI/ML capabilities.",
-      highlights: [
-        "Core Foundations: Mathematics for Computer Science, Data Structures & Algorithms, and Relational Database Systems.",
-        "Advanced Modules: Software Engineering methodologies, Machine Learning, Artificial Intelligence, and Computer Networks.",
-        "Practical Application: Hands-on implementation of full-stack web applications, AI models, and algorithmic problem solving.",
-        "Specialized Track: Enrolled in the rigorous 4-year Special Degree Program designed for direct-intake computer science majors."
-      ],
-      liveUrl: "",
-      curriculumUrl: "https://csc.jfn.ac.lk/courses-direct-intake/"
-    },
-    {
       id: "2",
       role: "React Native & React.js Engineer",
       company: "Upwork",
@@ -260,6 +240,25 @@ export const portfolioData = {
       ],
       liveUrl: "",
       githubUrl: ""
+    },
+    {
+      id: "1",
+      role: "Bachelor of Science Honours, Computer Science",
+      company: "University of Jaffna",
+      companyUrl: "https://csc.jfn.ac.lk/",
+      logo: "/logos/university-of-jaffna.webp",
+      location: "Jaffna, Sri Lanka",
+      startDate: "2023-01",
+      endDate: "2027 (Expected)",
+      description: "Pursuing a 4-year Special Degree Program in Computer Science (Direct Intake) with a strong focus on full-stack development, artificial intelligence, and software engineering. Building real-world projects that combine modern web technologies with AI/ML capabilities.",
+      highlights: [
+        "Core Foundations: Mathematics for Computer Science, Data Structures & Algorithms, and Relational Database Systems.",
+        "Advanced Modules: Software Engineering methodologies, Machine Learning, Artificial Intelligence, and Computer Networks.",
+        "Practical Application: Hands-on implementation of full-stack web applications, AI models, and algorithmic problem solving.",
+        "Specialized Track: Enrolled in the rigorous 4-year Special Degree Program designed for direct-intake computer science majors."
+      ],
+      liveUrl: "",
+      curriculumUrl: "https://csc.jfn.ac.lk/courses-direct-intake/"
     }
   ],
 
@@ -370,8 +369,8 @@ export const portfolioData = {
 
   services: [
     { id: "1", icon: "code", title: "Full Stack Engineering", description: "Engineering high-performance web applications with clean modular architecture, scalable APIs, and robust database systems.", features: ["React, Next.js & TypeScript", "Node.js, NestJS & PHP Backends", "PostgreSQL, MySQL & MongoDB", "RESTful APIs & Microservices"] },
-    { id: "2", icon: "brain", title: "AI & Machine Learning", description: "Architecting production-ready AI solutions, RAG pipelines, vector similarity search engines, and intelligent automation platforms.", features: ["LLM Integration & RAG Systems", "Vector Search & Semantic Retrieval", "Computer Vision & Multilingual NLP", "Prompt Engineering & AI Pipelines"] },
-    { id: "3", icon: "palette", title: "UI/UX & Systems Architecture", description: "Designing sleek, modern digital experiences with vibrant aesthetics, dynamic micro-animations, and scalable design systems.", features: ["Modern Responsive Interfaces", "Framer Motion Micro-Animations", "Glassmorphism & Dark Mode Aesthetics", "Clean Architecture & Scalability"] },
+    { id: "2", icon: "brain", title: "AI & Machine Learning", description: "Building AI-powered applications: RAG pipelines, vector similarity search and intelligent automation workflows.", features: ["LLM Integration & RAG Systems", "Vector Search & Semantic Retrieval", "Computer Vision & Multilingual NLP", "Prompt Engineering & AI Pipelines"] },
+    { id: "3", icon: "palette", title: "UI/UX & Systems Architecture", description: "Designing sleek, modern digital experiences with vibrant aesthetics, dynamic micro-animations, and scalable design systems.", features: ["Modern Responsive Interfaces", "Framer Motion Micro-Animations", "Light/Dark Theming & Accessibility", "Clean Architecture & Scalability"] },
     { id: "4", icon: "lightbulb", title: "Cross-Platform Mobile Dev", description: "Developing responsive iOS & Android mobile applications featuring conversational AI assistants and real-time cloud services.", features: ["React Native & Expo Ecosystem", "Firebase Cloud & Auth Services", "Conversational AI Integration", "Native Performance Optimization"] }
   ]
 };

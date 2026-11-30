@@ -49,6 +49,7 @@ export const fallbackIcons = {
   postgresql:    <SiPostgresql color="#4169E1" size="24" />,
   mysql:         <SiMysql color="#4479A1" size="24" />,
   mongodb:       <SiMongodb color="#47A248" size="24" />,
+  sql:           <FaDatabase color="#0ea5e9" size="24" />,
   firebase:      <SiFirebase color="#FFCA28" size="24" />,
 
   // Mobile
