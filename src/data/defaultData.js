@@ -271,7 +271,6 @@ export const portfolioData = {
       issuer: "DeepLearning.AI / Coursera",
       date: "Jun 2026",
       image: "/certificates/deep-learning-specialization.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/specialization/certificate/LDXMZ5BHZ5JF"
     },
     {
@@ -280,7 +279,6 @@ export const portfolioData = {
       issuer: "Vanderbilt University / Coursera",
       date: "Jun 2026",
       image: "/certificates/prompt-engineering-specialization.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/specialization/6NK5MJGC01HS"
     },
     // AI & Deep Learning Courses
@@ -290,7 +288,6 @@ export const portfolioData = {
       issuer: "DeepLearning.AI / Coursera",
       date: "Jun 2026",
       image: "/certificates/neural-networks-and-deep-learning.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/Y83URI0HMOE5"
     },
     {
@@ -299,7 +296,6 @@ export const portfolioData = {
       issuer: "DeepLearning.AI / Coursera",
       date: "Jun 2026",
       image: "/certificates/convolutional-neural-networks.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/Y4DD3I8HIT3W"
     },
     {
@@ -308,7 +304,6 @@ export const portfolioData = {
       issuer: "Google Cloud / Coursera",
       date: "Jun 2026",
       image: "/certificates/intro-to-large-language-models.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/JXNJ7AHFR9NO"
     },
     {
@@ -317,7 +312,6 @@ export const portfolioData = {
       issuer: "IBM / Coursera",
       date: "Jun 2026",
       image: "/certificates/develop-generative-ai-applications.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/L24Q32YZFYE6"
     },
     {
@@ -326,7 +320,6 @@ export const portfolioData = {
       issuer: "IBM / Coursera",
       date: "Jun 2026",
       image: "/certificates/build-rag-applications.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg",
       credentialUrl: "https://www.coursera.org/account/accomplishments/verify/CEGDLYQXY7F3"
     },
     {
@@ -335,7 +328,6 @@ export const portfolioData = {
       issuer: "LinkedIn Learning",
       date: "2026",
       image: "/certificates/machine-learning-with-python.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
       credentialUrl: "https://www.linkedin.com/learning/certificates/29af197a94296e911f2847754ed9f96e5969af393a0ecaac5d0b184bcb3291db?trk=share_certificate"
     },
     // Web & Frontend Certifications
@@ -345,7 +337,6 @@ export const portfolioData = {
       issuer: "HackerRank",
       date: "2024",
       image: "/certificates/hackerrank-react.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png",
       credentialUrl: "https://www.hackerrank.com/certificates/iframe/43c7c6feeed7"
     },
     {
@@ -354,7 +345,6 @@ export const portfolioData = {
       issuer: "Frontend Masters",
       date: "2024",
       image: "/certificates/react-native-v3.webp",
-      issuerLogo: "",
       credentialUrl: "https://static.frontendmasters.com/ud/c/bf3eef5f85/YHzGPPlJYC/react-native-v3.pdf"
     },
     // DevOps & Other
@@ -364,7 +354,6 @@ export const portfolioData = {
       issuer: "LinkedIn Learning",
       date: "Feb 2026",
       image: "/certificates/devops-foundations.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
       credentialUrl: "https://www.linkedin.com/learning/certificates/2c5e793a4c6eaf0a7e2a3ad1a95e076f528c97edd0490fa3766a21a15db4f137?trk=share_certificate"
     },
     {
@@ -373,7 +362,6 @@ export const portfolioData = {
       issuer: "HackerRank",
       date: "2024",
       image: "/certificates/hackerrank-sql-intermediate.webp",
-      issuerLogo: "https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png",
       credentialUrl: "https://www.hackerrank.com/certificates/35f697abe301?test_finished=true"
     }
   ],
