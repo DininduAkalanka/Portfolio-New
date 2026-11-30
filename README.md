@@ -38,7 +38,6 @@ This portfolio is engineered as a component-driven React single-page application
 | Routing        | React Router DOM 7                               |
 | Animation      | Framer Motion 12                                 |
 | Icons          | Lucide React, React Icons, Font Awesome 6        |
-| Carousel       | Swiper 12                                        |
 | Typography     | Inter, Space Grotesk, Satoshi (Google Fonts / Fontshare) |
 
 ### Development and Quality Assurance
@@ -68,7 +67,7 @@ Application Layer
     ├── Skills (categorized grid with custom SVG skill icons)
     ├── Projects (filterable cards with modal detail views)
     ├── Experience (timeline with credential links)
-    ├── Certifications (carousel with issuer logos)
+    ├── Certifications (responsive credential grid)
     ├── Services (feature cards with hover interactions)
     ├── Contact (form with Web3Forms API integration)
     └── Footer (social links, back-to-top)
@@ -88,7 +87,7 @@ Application Layer
 ### Visual and Interaction Design
 
 - Dark and light theme toggle with system preference auto-detection and anti-FOUC (Flash of Unstyled Content) script
-- Glassmorphism card surfaces with backdrop blur effects
+- Respects the OS "reduce motion" setting (framer-motion `MotionConfig` + CSS); the hero canvas pauses when off-screen
 - Scroll-triggered entrance animations via Framer Motion with viewport intersection
 - Interactive neural network canvas with mouse-reactive particle physics
 - Animated typing effect for role titles in the hero section
@@ -96,12 +95,12 @@ Application Layer
 
 ### Content Sections
 
-- **Hero**: Animated role typewriter, neural canvas background, stat counters, social links, and call-to-action buttons
+- **Hero**: Animated role typewriter, neural canvas background, editor card generated from portfolio data, social links, and call-to-action buttons
 - **About**: Professional biography with downloadable resume integration
 - **Skills**: Categorized technology proficiency grid (Languages, Frontend, Backend, AI/ML, DevOps) with 50+ custom SVG icons
 - **Projects**: Filterable project showcase with category tabs (All, AI/ML, Web, Mobile, Desktop), expandable detail modals, live demo links, and GitHub repository links
 - **Experience**: Professional and academic timeline with institution logos and credential links
-- **Certifications**: Swiper-based carousel displaying verified credentials from Coursera, HackerRank, LinkedIn Learning, and Frontend Masters
+- **Certifications**: Responsive grid of verified credentials from Coursera, HackerRank, LinkedIn Learning, and Frontend Masters
 - **Services**: Four capability cards covering Full Stack Engineering, AI and Machine Learning, UI/UX and Systems Architecture, and Cross-Platform Mobile Development
 - **Contact**: Validated contact form with Web3Forms API integration for serverless email delivery
 
@@ -137,7 +136,7 @@ Application Layer
 │   │   ├── Projects.jsx           # Filterable project showcase
 │   │   ├── ProjectModal.jsx       # Project detail modal
 │   │   ├── Experience.jsx         # Professional timeline
-│   │   ├── Certifications.jsx     # Credential carousel
+│   │   ├── Certifications.jsx     # Credential grid
 │   │   ├── Services.jsx           # Capability cards
 │   │   ├── Contact.jsx            # Contact form with API submission
 │   │   ├── Footer.jsx             # Footer with social links
@@ -167,7 +166,7 @@ Application Layer
 
 ### Prerequisites
 
-- Node.js 18 or higher
+- Node.js 20.19+ or 22.12+ (required by Vite 8); CI runs Node 22
 - npm 9 or higher
 
 ### Installation
@@ -175,7 +174,8 @@ Application Layer
 ```bash
 git clone https://github.com/DininduAkalanka/Portfolio-New.git
 cd Portfolio-New
-npm install
+npm ci
+cp .env.example .env   # then add your Web3Forms key to enable the contact form
 ```
 
 ### Development Server
@@ -202,7 +202,8 @@ The optimized bundle is output to the `dist/` directory.
 The project includes a unit test suite covering core components using Vitest and React Testing Library.
 
 ```bash
-npm run test
+npm run lint   # ESLint (must pass in CI)
+npm run test   # Vitest + React Testing Library
 ```
 
 ### Test Coverage
@@ -230,12 +231,15 @@ The `vercel.json` file handles SPA client-side routing rewrites and static asset
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
 }
 ```
+
+Hashed files under `/assets/` are excluded from the SPA fallback so a missing bundle returns a real 404 instead of HTML. The full file also sets long-lived caching for `/assets/`, a 7-day cache for `/projects/` images, and baseline security headers.
+
+> **Custom domain:** the canonical URL in `index.html`, `public/robots.txt` and `public/sitemap.xml` points at the Vercel URL. Update all three if you add a custom domain.
 
 ### Deployment Steps
 
@@ -251,7 +255,7 @@ The `vercel.json` file handles SPA client-side routing rewrites and static asset
 The GitHub Actions workflow (`.github/workflows/ci-cd.yml`) runs on every push and pull request to the `main` branch:
 
 ```
-Checkout -> Setup Node.js 20 -> Install Dependencies -> Run Unit Tests -> Build Production Bundle
+Checkout -> Setup Node.js 22 -> Install Dependencies -> Lint -> Run Unit Tests -> Build Production Bundle
 ```
 
 The pipeline ensures that no code reaches production without passing the full test suite and completing a successful build.
