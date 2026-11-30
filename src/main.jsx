@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { PortfolioProvider } from './context/PortfolioContext';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
@@ -11,7 +12,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <PortfolioProvider>
         <ThemeProvider>
-          <App />
+          {/* Honour the OS 'reduce motion' setting for every framer-motion animation */}
+          <MotionConfig reducedMotion="user">
+            <App />
+          </MotionConfig>
         </ThemeProvider>
       </PortfolioProvider>
     </BrowserRouter>

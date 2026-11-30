@@ -45,7 +45,9 @@ function HeroCanvas() {
     dpr: 1,
   });
 
-  const draw = useCallback(() => {
+  // Draws a single frame. Scheduling is owned by the effect below so the loop
+  // can pause when the hero is off-screen or the tab is hidden.
+  const renderFrame = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -235,12 +237,13 @@ function HeroCanvas() {
     }
 
     ctx.restore();
-    stateRef.current.raf = requestAnimationFrame(draw);
   }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const state = stateRef.current;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const resize = () => {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -262,8 +265,12 @@ function HeroCanvas() {
     };
 
     resize();
+    if (reduceMotion) renderFrame();
 
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (reduceMotion) renderFrame();
+    });
     ro.observe(canvas.parentElement);
 
     const onMove = (e) => {
@@ -295,17 +302,40 @@ function HeroCanvas() {
     window.addEventListener('mouseleave', onLeave);
     window.addEventListener('touchmove', onTouch, { passive: true });
 
-    stateRef.current.raf = requestAnimationFrame(draw);
+    // ── Animation loop: only runs while visible and motion is allowed ──
+    let inView = true;
+    const loop = () => {
+      renderFrame();
+      state.raf = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (reduceMotion || state.raf || !inView || document.hidden) return;
+      state.raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      if (state.raf) cancelAnimationFrame(state.raf);
+      state.raf = null;
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) start(); else stop();
+    });
+    io.observe(canvas);
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener('visibilitychange', onVisibility);
+    start();
 
     return () => {
-      if (stateRef.current.raf) cancelAnimationFrame(stateRef.current.raf);
+      stop();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);
       window.removeEventListener('touchmove', onTouch);
     };
-  }, [draw]);
+  }, [renderFrame]);
 
   return (
     <canvas

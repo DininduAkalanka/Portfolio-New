@@ -1,224 +1,143 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useId, useMemo, useRef, useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 
+const TABS = [
+  { id: 'profile', name: 'profile.json', color: '#f3b372' },
+  { id: 'skills', name: 'skills.sh', color: '#67e8f9' },
+  { id: 'projects', name: 'projects.ts', color: '#fb7185' },
+];
+
+/** Renders a JSON object with simple key/value syntax colouring. */
+function JsonView({ value }) {
+  const lines = JSON.stringify(value, null, 2).split('\n');
+  return (
+    <pre className="console__pre">
+      {lines.map((line, idx) => {
+        const match = /^(\s*)("[^"]+")(:\s?)(.*)$/.exec(line);
+        if (!match) return <div key={idx} className="console__muted">{line}</div>;
+        return (
+          <div key={idx}>
+            {match[1]}
+            <span className="console__key">{match[2]}</span>
+            {match[3]}
+            <span className="console__value">{match[4]}</span>
+          </div>
+        );
+      })}
+    </pre>
+  );
+}
+
+/**
+ * Decorative "editor" in the hero. Every tab is generated from the real
+ * portfolio data (no simulated output), and the tab strip follows the WAI-ARIA
+ * tabs pattern (arrow keys move between tabs).
+ */
 function InteractiveConsole() {
-  const { profile, skills } = usePortfolio();
-  const [activeTab, setActiveTab] = useState('profile.json');
-  const [logs, setLogs] = useState([]);
+  const { profile, skills, projects } = usePortfolio();
+  const [active, setActive] = useState(TABS[0].id);
+  const tabRefs = useRef([]);
+  const baseId = useId();
 
-  // Generate simulated activity logs
-  useEffect(() => {
-    if (activeTab !== 'activity.log') return;
-    
-    const messages = [
-      'Initializing environment... OK',
-      'Loading portfolio modules... Success',
-      'Checking API configurations... Active',
-      'Running security checks... 100% Secure',
-      'Compiling responsive layouts... Complete',
-      'Coffee reserve status... 89% Available',
-      'AI systems integration... Operational',
-      'Optimizing page load metrics... LCP: 0.8s',
-      'Syncing local storage state... Complete',
-      'Git HEAD points to main branch',
-      'Listening on port 3000... Ready'
-    ];
-
-    const bootTimer = setTimeout(() => {
-      setLogs([
-        `[${new Date().toLocaleTimeString()}] System boot initialised.`,
-        `[${new Date().toLocaleTimeString()}] Fetching profile data for Dinindu...`
-      ]);
-    }, 0);
-
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i >= messages.length) {
-        clearInterval(interval);
-        return;
-      }
-      setLogs((prev) => [
-        ...prev,
-        `[${new Date().toLocaleTimeString()}] ${messages[i]}`
-      ]);
-      i++;
-    }, 1500);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(bootTimer);
-    };
-  }, [activeTab]);
-
-  const profileJson = JSON.stringify({
-    name: profile.name || 'Dinindu Akalanka',
-    roles: profile.roles || ['Full Stack Developer'],
-    location: profile.location || 'Sri Lanka',
-    status: 'open_to_work',
-    focus: 'Full-Stack Dev & Applied AI'
-  }, null, 2);
-
-  // Group skills by category for skills.sh
-  const skillsByCategory = skills.reduce((acc, curr) => {
-    if (!acc[curr.category]) acc[curr.category] = [];
-    acc[curr.category].push(curr.name);
+  const skillsByCategory = useMemo(() => skills.reduce((acc, s) => {
+    (acc[s.category] ||= []).push(s.name);
     return acc;
-  }, {});
+  }, {}), [skills]);
+
+  const featured = projects.slice(0, 4);
+
+  const onTabKeyDown = (e, index) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = (index + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length;
+    setActive(TABS[next].id);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
-    <div style={{
-      width: '100%',
-      background: 'var(--bg-glass)',
-      border: '1px solid var(--card-border)',
-      borderRadius: 'var(--radius-xl)',
-      boxShadow: 'var(--shadow-lg)',
-      backdropFilter: 'blur(16px)',
-      WebkitBackdropFilter: 'blur(16px)',
-      overflow: 'hidden',
-      fontFamily: 'var(--font-mono)',
-      fontSize: '12px',
-      height: '410px',
-      display: 'flex',
-      flexDirection: 'column',
-      position: 'relative'
-    }}>
-      {/* Title Bar */}
-      <div style={{
-        background: 'var(--bg-glass-strong)',
-        padding: '10px 16px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottom: '1px solid var(--card-border)'
-      }}>
-        {/* Window controls */}
-        <div style={{ display: 'flex', gap: '6px' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ff5f56' }} />
-          <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ffbd2e' }} />
-          <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#27c93f' }} />
+    <div className="console">
+      <div className="console__titlebar">
+        <div className="console__lights" aria-hidden="true">
+          <span style={{ background: '#ff5f56' }} />
+          <span style={{ background: '#ffbd2e' }} />
+          <span style={{ background: '#27c93f' }} />
         </div>
-        <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', fontWeight: 500 }}>
-          bash - {(profile.name || 'dinindu').split(' ')[0].toLowerCase()}@dev-machine
+        <div className="console__title">
+          ~/{(profile.name || 'dev').split(' ')[0].toLowerCase()}/portfolio
         </div>
-        <div style={{ width: '42px' }} /> {/* Spacer */}
+        <div className="console__spacer" />
       </div>
 
-      {/* Code Editor Tabs */}
-      <div style={{
-        display: 'flex',
-        background: 'var(--bg-glass-strong)',
-        borderBottom: '1px solid var(--card-border)',
-        overflowX: 'auto'
-      }}>
-        {[
-          { id: 'profile.json', name: 'profile.json', color: '#f3b372' },
-          { id: 'skills.sh', name: 'skills.sh', color: '#67e8f9' },
-          { id: 'activity.log', name: 'activity.log', color: '#fb7185' }
-        ].map((tab) => {
-          const isActive = activeTab === tab.id;
+      <div className="console__tabs" role="tablist" aria-label="Portfolio snapshot">
+        {TABS.map((tab, index) => {
+          const selected = active === tab.id;
           return (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              style={{
-                background: isActive ? 'var(--bg-glass)' : 'transparent',
-                color: isActive ? 'var(--text-primary)' : 'var(--text-tertiary)',
-                border: 'none',
-                borderRight: '1px solid var(--card-border)',
-                padding: '10px 16px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '11px',
-                fontWeight: isActive ? 600 : 400,
-                outline: 'none',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.2s ease'
-              }}
+              ref={(el) => { tabRefs.current[index] = el; }}
+              id={`${baseId}-tab-${tab.id}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls={`${baseId}-panel`}
+              tabIndex={selected ? 0 : -1}
+              className={`console__tab${selected ? ' console__tab--active' : ''}`}
+              onClick={() => setActive(tab.id)}
+              onKeyDown={(e) => onTabKeyDown(e, index)}
             >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: tab.color }} />
+              <span className="console__tab-dot" style={{ background: tab.color }} aria-hidden="true" />
               {tab.name}
             </button>
           );
         })}
       </div>
 
-      {/* Editor/Console Body */}
       <div
-        className="console-body"
-        style={{
-          flex: 1,
-          padding: '18px 20px 36px 20px',
-          overflowY: 'auto',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.7',
-          textAlign: 'left'
-        }}
+        id={`${baseId}-panel`}
+        role="tabpanel"
+        aria-labelledby={`${baseId}-tab-${active}`}
+        className="console__body console-body"
+        tabIndex={0}
       >
-        {activeTab === 'profile.json' && (
-          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit' }}>
-            {profileJson.split('\n').map((line, idx) => {
-              if (line.includes(':')) {
-                const parts = line.split(':');
-                const key = parts[0];
-                const val = parts.slice(1).join(':');
-                return (
-                  <div key={idx}>
-                    <span style={{ color: 'var(--accent-purple-light)' }}>{key}</span>:
-                    <span style={{ color: 'var(--accent-cyan)' }}>{val}</span>
-                  </div>
-                );
-              }
-              return <div key={idx} style={{ color: 'var(--text-tertiary)' }}>{line}</div>;
-            })}
-          </pre>
+        {active === 'profile' && (
+          <JsonView
+            value={{
+              name: profile.name,
+              roles: profile.roles,
+              location: profile.location,
+              status: 'open_to_work',
+              focus: 'Full-Stack Dev & Applied AI',
+            }}
+          />
         )}
 
-        {activeTab === 'skills.sh' && (
+        {active === 'skills' && (
           <div>
-            <div style={{ color: 'var(--text-tertiary)', marginBottom: '14px' }}>
-              $ cat skills.txt
-            </div>
-            {Object.keys(skillsByCategory).map((cat, idx) => (
-              <div key={idx} style={{ marginBottom: '18px' }}>
-                <span style={{ color: 'var(--accent-pink-light)', fontWeight: 600, fontSize: '11px' }}>{cat}:</span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
-                  {skillsByCategory[cat].map((sk, sIdx) => (
-                    <span
-                      key={sIdx}
-                      style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid var(--card-border)',
-                        padding: '3px 8px',
-                        borderRadius: '4px',
-                        fontSize: '11px',
-                        color: 'var(--text-primary)'
-                      }}
-                    >
-                      {sk}
-                    </span>
-                  ))}
+            <div className="console__muted console__prompt">$ cat skills.txt</div>
+            {Object.entries(skillsByCategory).map(([category, names]) => (
+              <div key={category} className="console__group">
+                <span className="console__group-label">{category}:</span>
+                <div className="console__chips">
+                  {names.map((name) => <span key={name} className="console__chip">{name}</span>)}
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {activeTab === 'activity.log' && (
-          <div>
-            {logs.map((log, idx) => (
-              <div key={idx} style={{ marginBottom: '6px', color: log.includes('OK') || log.includes('Success') || log.includes('Operational') ? 'var(--accent-green)' : 'var(--text-secondary)' }}>
-                {log}
-              </div>
+        {active === 'projects' && (
+          <pre className="console__pre">
+            <span className="console__keyword">export const</span> featured = [{'\n'}
+            {featured.map((p) => (
+              <span key={p.id}>
+                {'  { '}
+                <span className="console__key">name</span>: <span className="console__value">&quot;{p.title.split(' — ')[0]}&quot;</span>,{'\n'}
+                {'    '}
+                <span className="console__key">stack</span>: <span className="console__value">[{p.tags.slice(0, 3).map((t) => `"${t}"`).join(', ')}]</span>{' },\n'}
+              </span>
             ))}
-            <motion.span
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ repeat: Infinity, duration: 1 }}
-              style={{ display: 'inline-block', width: '8px', height: '13px', background: 'var(--text-primary)', verticalAlign: 'middle', marginLeft: '4px' }}
-            />
-          </div>
+            ];
+          </pre>
         )}
       </div>
     </div>

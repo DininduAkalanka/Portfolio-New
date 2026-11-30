@@ -1,61 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ArrowDown, Download } from 'lucide-react';
 import { Github, Linkedin, HackerRank } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 import InteractiveConsole from './InteractiveConsole';
 import HeroCanvas from './HeroCanvas';
-
-// Custom typewriter hook for smooth text generation effect
-function useTypewriter(words, typingSpeed = 70, deletingSpeed = 35, pauseDuration = 2200) {
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [blink, setBlink] = useState(true);
-
-  // Blinking cursor timer
-  useEffect(() => {
-    const timer = setInterval(() => setBlink((prev) => !prev), 530);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Character typing & deleting state machine
-  useEffect(() => {
-    if (!words || words.length === 0) return;
-
-    const currentWord = words[index % words.length];
-
-    if (isDeleting) {
-      if (subIndex === 0) {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % words.length);
-        return;
-      }
-      const timer = setTimeout(() => {
-        setSubIndex((prev) => prev - 1);
-      }, deletingSpeed);
-      return () => clearTimeout(timer);
-    } else {
-      if (subIndex === currentWord.length) {
-        const timer = setTimeout(() => {
-          setIsDeleting(true);
-        }, pauseDuration);
-        return () => clearTimeout(timer);
-      }
-      const timer = setTimeout(() => {
-        setSubIndex((prev) => prev + 1);
-      }, typingSpeed);
-      return () => clearTimeout(timer);
-    }
-  }, [subIndex, index, isDeleting, words, typingSpeed, deletingSpeed, pauseDuration]);
-
-  const text = words && words.length > 0 ? words[index % words.length].substring(0, subIndex) : '';
-  return { text, cursorVisible: blink };
-}
+import TypewriterRole from './TypewriterRole';
+import './Hero.css';
 
 function Hero() {
   const { profile } = usePortfolio();
-  const marqueeRef = useRef(null);
 
   // Dynamic roles list specializing in Full Stack, AI/LLM, and Automation Systems
   const roles = profile.roles && profile.roles.length > 0
@@ -66,12 +19,6 @@ function Hero() {
         "Automation Systems Developer",
         "AI/ML Engineer"
       ];
-
-  // Typewriter effect for role subtitle
-  const { text: typedRole, cursorVisible } = useTypewriter(roles);
-
-  // Marquee text — looping roles ribbon
-  const marqueeText = [...roles, ...roles, ...roles].join(' — ');
 
   const handleScroll = (e, id) => {
     e.preventDefault();
@@ -157,22 +104,7 @@ function Hero() {
                 minHeight: '2.4rem',
               }}
             >
-              <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
-                {typedRole}
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: '2.5px',
-                    height: '1.1em',
-                    backgroundColor: 'var(--accent-primary)',
-                    marginLeft: '4px',
-                    opacity: cursorVisible ? 1 : 0,
-                    transition: 'opacity 0.1s ease',
-                    boxShadow: '0 0 10px var(--accent-primary)',
-                    borderRadius: '1px',
-                  }}
-                />
-              </span>
+              <TypewriterRole roles={roles} />
             </motion.div>
 
             {/* Brief Bio */}
@@ -290,56 +222,12 @@ function Hero() {
         </motion.div>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════════════
-           MARQUEE — Full-bleed decorative transition into next section
-           ══════════════════════════════════════════════════════════════════ */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        style={{
-          width: '100%',
-          overflow: 'hidden',
-          borderTop: '1px solid var(--border-color)',
-          borderBottom: '1px solid var(--border-color)',
-          padding: '12px 0',
-          background: 'var(--bg-glass)',
-          marginTop: 'auto',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        <div
-          ref={marqueeRef}
-          style={{
-            display: 'flex',
-            whiteSpace: 'nowrap',
-            animation: 'marquee-scroll 30s linear infinite',
-            width: 'max-content',
-          }}
-        >
-          {[marqueeText, marqueeText].map((text, i) => (
-            <span
-              key={i}
-              style={{
-                fontSize: 'clamp(0.85rem, 2vw, var(--text-base))',
-                fontFamily: 'var(--font-heading)',
-                fontWeight: 500,
-                color: 'var(--text-tertiary)',
-                letterSpacing: '0.03em',
-                paddingRight: '2rem',
-              }}
-            >
-              {text}
-            </span>
-          ))}
-        </div>
-      </motion.div>
-
       {/* Scroll Indicator */}
       <a
         href="#about"
         onClick={(e) => handleScroll(e, '#about')}
+        aria-label="Scroll to About section"
+        className="hero-scroll-indicator"
         style={{
           position: 'absolute', bottom: '28px', left: '50%',
           transform: 'translateX(-50%)',
