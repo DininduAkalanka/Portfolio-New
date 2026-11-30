@@ -39,7 +39,7 @@ export const fallbackIcons = {
   nestjs:        <SiNestjs color="#E0234E" size="24" />,
   node:          <SiNodedotjs color="#339933" size="24" />,
   fastapi:       <SiFastapi color="#009688" size="24" />,
-  prisma:        <SiPrisma color="#2D3748" size="24" />,
+  prisma:        <SiPrisma color="currentColor" size="24" />,
   redis:         <SiRedis color="#DC382D" size="24" />,
   bullmq:        <FaServer color="#C5364F" size="24" />,
   jwt:           <SiJsonwebtokens color="var(--text-primary)" size="24" />,

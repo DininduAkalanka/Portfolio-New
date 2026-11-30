@@ -39,14 +39,6 @@ function ServiceCard({ service }) {
           ))}
         </ul>
       )}
-
-      {/* Evidence: where this capability has actually been shipped */}
-      {service.proof && (
-        <p className="service-card__proof">
-          <span className="service-card__proof-label">Applied in</span>
-          {service.proof}
-        </p>
-      )}
     </article>
   );
 }
@@ -113,7 +105,7 @@ function Services() {
             What I Do
           </h2>
           <p className="services-header__subtitle">
-            The four areas I deliver in, each backed by work I've shipped.
+            What I can take on, based on what I've already built.
           </p>
         </motion.div>
 

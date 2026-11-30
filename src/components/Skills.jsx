@@ -3,15 +3,14 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-mo
 import { usePortfolio } from '../context/PortfolioContext';
 import { getSkillIcon } from './SkillIcons';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { Code2, LayoutTemplate, Server, Brain, Cloud, ShieldCheck, CheckCircle } from 'lucide-react';
+import { Code2, LayoutTemplate, Server, Brain, Cloud, CheckCircle } from 'lucide-react';
 
 const categoryIcons = {
-  'AI & LLM Engineering': <Brain size={24} />,
-  'Backend & APIs': <Server size={24} />,
-  'Frontend & Mobile': <LayoutTemplate size={24} />,
-  'Cloud & DevOps': <Cloud size={24} />,
   'Languages': <Code2 size={24} />,
-  'Testing & Quality': <ShieldCheck size={24} />,
+  'Frontend & Mobile': <LayoutTemplate size={24} />,
+  'Backend & Data': <Server size={24} />,
+  'AI & Machine Learning': <Brain size={24} />,
+  'Cloud & DevOps': <Cloud size={24} />,
   'default': <CheckCircle size={24} />
 };
 
@@ -133,7 +132,7 @@ function Skills() {
             </div>
 
             <p className="skills-header__subtitle" style={{ marginTop: 'var(--space-md)' }}>
-              Grouped by discipline and ordered by how I work: every core skill here is applied in a project below.
+              The tools I've used in real projects and can talk through in detail.
             </p>
           </motion.div>
 
@@ -179,14 +178,13 @@ function Skills() {
               // Desktop Grid View
               <>
                 {categories.map((cat, index) => {
-                  // 12-column bento: wider cards for the larger groups
+                  // 12-column bento layout
                   const bentoSpans = {
-                    'AI & LLM Engineering': 'bento-span-7',
-                    'Backend & APIs': 'bento-span-5',
-                    'Frontend & Mobile': 'bento-span-5',
-                    'Cloud & DevOps': 'bento-span-7',
-                    'Languages': 'bento-span-6',
-                    'Testing & Quality': 'bento-span-6',
+                    'Languages': 'bento-span-5',
+                    'Frontend & Mobile': 'bento-span-7',
+                    'Backend & Data': 'bento-span-7',
+                    'AI & Machine Learning': 'bento-span-5',
+                    'Cloud & DevOps': 'bento-span-12',
                   };
                   return (
                     <BentoCard
