@@ -67,7 +67,7 @@ Application Layer
     ├── Skills (categorized grid with custom SVG skill icons)
     ├── Projects (filterable cards with modal detail views)
     ├── Experience (timeline with credential links)
-    ├── Certifications (accessible auto-rotating carousel)
+    ├── Certifications (continuous accessible carousel)
     ├── Services (feature cards with hover interactions)
     ├── Contact (form with Web3Forms API integration)
     └── Footer (social links, back-to-top)
@@ -100,7 +100,7 @@ Application Layer
 - **Skills**: Categorized technology proficiency grid (Languages, Frontend, Backend, AI/ML, DevOps) with 50+ custom SVG icons
 - **Projects**: Filterable project showcase with category tabs (All, AI/ML, Web, Mobile, Desktop), expandable detail modals, live demo links, and GitHub repository links
 - **Education & Experience**: Education-first timeline with a sticky date/type rail, highlighted degree card, labelled coursework tiles and tech chips
-- **Certifications**: Accessible auto-rotating Swiper carousel (visible play/pause, prev/next, keyboard support, pauses on hover/focus and off-screen, no autoplay for reduced-motion users) of credentials from Coursera, HackerRank, LinkedIn Learning, and Frontend Masters
+- **Certifications**: Continuously gliding Swiper carousel with a 'View All Certifications on LinkedIn' call to action; accessible (visible play/pause, prev/next, keyboard support, pauses on hover/focus and off-screen, no autoplay for reduced-motion users) of credentials from Coursera, HackerRank, LinkedIn Learning, and Frontend Masters
 - **Services**: Four capability cards in a responsive grid; on phones a swipeable carousel (no autoplay) with pagination and prev/next controls
 - **Contact**: Validated contact form with Web3Forms API integration for serverless email delivery
 

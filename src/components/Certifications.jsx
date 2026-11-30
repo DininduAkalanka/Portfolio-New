@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Award, ExternalLink, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, A11y, Keyboard } from 'swiper/modules';
+import { A11y, Keyboard } from 'swiper/modules';
 import 'swiper/css';
-import 'swiper/css/pagination';
 import { usePortfolio } from '../context/PortfolioContext';
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery';
 import './Certifications.css';
 
-const AUTOPLAY_DELAY_MS = 4500;
+// Continuous glide (same feel as the original site): no pause between cards,
+// each card takes MARQUEE_SPEED_MS to slide past with linear easing.
+const MARQUEE_SPEED_MS = 4000;
 
 function CertificationCard({ cert }) {
   return (
@@ -44,7 +45,7 @@ function CertificationCard({ cert }) {
 }
 
 /**
- * Accessible auto-rotating carousel (WAI-ARIA APG carousel pattern, WCAG 2.2.2):
+ * Continuously gliding certificate carousel, made accessible (WCAG 2.2.2):
  * - visible play/pause button whose label + icon reflect the state; once the
  *   visitor pauses, it stays paused until they press play again
  * - temporarily pauses on hover and while keyboard focus is inside
@@ -56,39 +57,45 @@ function Certifications() {
   const reduceMotion = usePrefersReducedMotion();
   const [swiper, setSwiper] = useState(null);
   const [playPreference, setPlayPreference] = useState(null); // null = default
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const sectionRef = useRef(null);
-  const inViewRef = useRef(false);
+  const runRef = useRef(false);
 
   const playing = playPreference ?? !reduceMotion;
+  // Glide only when the visitor allows it, the section is visible, and they
+  // aren't pointing at or keyboard-navigating inside the carousel.
+  const shouldRun = playing && inView && !hovered && !focused;
 
-  // Start/stop autoplay from: the visitor's choice + whether the section is on screen
+  // Track visibility (no motion while off-screen)
   useEffect(() => {
-    if (!swiper || !sectionRef.current) return undefined;
-    const sync = () => {
-      if (swiper.destroyed) return;
-      if (playing && inViewRef.current) swiper.autoplay.start();
-      else swiper.autoplay.stop();
-    };
-    const io = new IntersectionObserver(([entry]) => {
-      inViewRef.current = entry.isIntersecting;
-      sync();
-    }, { threshold: 0.2 });
+    if (!sectionRef.current) return undefined;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
     io.observe(sectionRef.current);
-    sync();
     return () => io.disconnect();
-  }, [swiper, playing]);
+  }, []);
+
+  // Motion engine: when one card finishes sliding, start the next — if still allowed.
+  // (Owning this loop avoids races with Swiper's Autoplay module, which could stall.)
+  useEffect(() => {
+    if (!swiper) return undefined;
+    const advance = () => {
+      if (runRef.current && !swiper.destroyed) swiper.slideNext(MARQUEE_SPEED_MS);
+    };
+    swiper.on('transitionEnd', advance);
+    return () => swiper.off('transitionEnd', advance);
+  }, [swiper]);
+
+  // Kick off (or let the current card finish and stop) whenever conditions change
+  useEffect(() => {
+    runRef.current = shouldRun;
+    if (shouldRun && swiper && !swiper.destroyed && !swiper.animating) {
+      swiper.slideNext(MARQUEE_SPEED_MS);
+    }
+  }, [shouldRun, swiper]);
 
   if (certifications.length === 0) return null;
-
-  // Pause while keyboard focus is inside; resume only if the visitor hasn't paused
-  const onFocusIn = () => {
-    if (swiper?.autoplay.running) swiper.autoplay.pause();
-  };
-  const onFocusOut = (e) => {
-    if (!e.currentTarget.contains(e.relatedTarget) && playing && swiper?.autoplay.running) {
-      swiper.autoplay.resume();
-    }
-  };
 
   return (
     <section
@@ -120,21 +127,21 @@ function Certifications() {
           role="region"
           aria-roledescription="carousel"
           aria-label="Certifications"
-          onFocus={onFocusIn}
-          onBlur={onFocusOut}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
         >
           <Swiper
-            className="cert-swiper"
-            modules={[Autoplay, Pagination, A11y, Keyboard]}
+            className="cert-swiper cert-swiper--marquee"
+            modules={[A11y, Keyboard]}
             onSwiper={setSwiper}
             loop={certifications.length > 4}
-            speed={reduceMotion ? 0 : 650}
+            speed={reduceMotion ? 300 : MARQUEE_SPEED_MS}
             spaceBetween={16}
             slidesPerView={1.12}
             grabCursor
             keyboard={{ enabled: true, onlyInViewport: true }}
-            autoplay={{ delay: AUTOPLAY_DELAY_MS, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            pagination={{ el: '.cert-swiper-pagination', type: 'fraction' }}
             a11y={{
               enabled: true,
               prevSlideMessage: 'Previous certificate',
@@ -164,11 +171,10 @@ function Certifications() {
             >
               {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
             </button>
-            <button type="button" className="carousel-btn" onClick={() => swiper?.slidePrev()} aria-label="Previous certificate">
+            <button type="button" className="carousel-btn" onClick={() => swiper?.slidePrev(450)} aria-label="Previous certificate">
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
-            <div className="cert-swiper-pagination carousel-fraction" aria-hidden="true" />
-            <button type="button" className="carousel-btn" onClick={() => swiper?.slideNext()} aria-label="Next certificate">
+            <button type="button" className="carousel-btn" onClick={() => swiper?.slideNext(450)} aria-label="Next certificate">
               <ChevronRight size={18} aria-hidden="true" />
             </button>
           </div>
@@ -176,8 +182,8 @@ function Certifications() {
 
         {profile.certificationsUrl && (
           <div className="cert-footer">
-            <a href={profile.certificationsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-portfolio-primary">
-              View all on LinkedIn <ExternalLink size={16} aria-hidden="true" />
+            <a href={profile.certificationsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-portfolio-primary cert-footer__cta">
+              View All Certifications on LinkedIn <ExternalLink size={18} aria-hidden="true" />
             </a>
           </div>
         )}
