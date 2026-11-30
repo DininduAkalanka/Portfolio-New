@@ -1316,3 +1316,89 @@ body::before {
 .skills-filter {
   margin-bottom: var(--space-lg);
 }
+
+/* ========================================
+   CAROUSEL CONTROLS (shared: certifications, services)
+   ======================================== */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: var(--space-lg);
+}
+
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-btn:hover {
+  border-color: var(--accent-primary-light);
+  color: var(--accent-primary-light);
+}
+
+.carousel-btn:focus-visible {
+  outline: 2px solid var(--accent-primary-light);
+  outline-offset: 2px;
+}
+
+/* Swiper pagination rendered outside the slider (custom el) */
+.carousel-pagination.swiper-pagination-horizontal,
+.carousel-pagination {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  transform: none;
+}
+
+.carousel-pagination .swiper-pagination-bullet {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  opacity: 1;
+  background: var(--border-color);
+  transition: width 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-pagination .swiper-pagination-bullet-active {
+  background: var(--accent-primary);
+}
+
+/* Few slides: active bullet stretches into a pill */
+.carousel-pagination:not(.swiper-pagination-bullets-dynamic) .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 4px;
+}
+
+/* Many slides: a '3 / 12' progress counter instead of a long row of dots
+   (aria-hidden: Swiper's A11y module already announces 'n of total') */
+.carousel-fraction.swiper-pagination-fraction,
+.carousel-fraction {
+  position: static;
+  width: auto;
+  min-width: 72px;
+  transform: none;
+  text-align: center;
+  font: 500 13px var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.carousel-fraction .swiper-pagination-current {
+  color: var(--text-primary);
+  font-weight: 600;
+}

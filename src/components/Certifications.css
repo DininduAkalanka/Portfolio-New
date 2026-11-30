@@ -1,5 +1,5 @@
 /* ========================================
-   CERTIFICATIONS — static responsive grid
+   CERTIFICATIONS — accessible carousel
    ======================================== */
 
 .cert-header {
@@ -15,18 +15,19 @@
   line-height: 1.6;
 }
 
-.cert-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 20px;
+/* room for the hover lift + shadow inside the clipped swiper viewport */
+.cert-swiper {
+  padding: 6px 2px 10px;
+}
+
+.cert-swiper .swiper-slide {
+  height: auto;
 }
 
 .cert-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
@@ -35,10 +36,14 @@
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.cert-card:hover {
-  transform: translateY(-3px);
+.cert-card:hover,
+.cert-card:focus-within {
   border-color: var(--accent-primary);
   box-shadow: var(--shadow-md);
+}
+
+.cert-card:hover {
+  transform: translateY(-3px);
 }
 
 .cert-card__image {
@@ -50,7 +55,7 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  background: var(--bg-tertiary);
+  background: #fff;
   color: var(--text-tertiary);
 }
 
@@ -59,6 +64,8 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .cert-card__body {
@@ -94,48 +101,5 @@
 .cert-footer {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: var(--space-2xl);
-}
-
-/* Phones: compact rows (thumbnail + text) and only 3 cards until expanded */
-@media (max-width: 640px) {
-  .cert-grid {
-    gap: 12px;
-  }
-  .cert-grid:not(.cert-grid--expanded) > .cert-card:nth-child(n + 4) {
-    display: none;
-  }
-  .cert-card {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: center;
-    padding: 12px;
-  }
-  .cert-card__image {
-    margin-bottom: 0;
-  }
-  .cert-card__title {
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-  .cert-card__issuer {
-    font-size: 13px;
-  }
-  .cert-card__date {
-    margin-bottom: 0;
-  }
-  .cert-card__verify {
-    grid-column: 1 / -1;
-    margin-top: 12px;
-    min-height: 40px;
-  }
-}
-
-@media (min-width: 641px) {
-  .cert-toggle--phone-only {
-    display: none;
-  }
+  margin-top: var(--space-xl);
 }

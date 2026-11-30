@@ -67,7 +67,7 @@ Application Layer
     ├── Skills (categorized grid with custom SVG skill icons)
     ├── Projects (filterable cards with modal detail views)
     ├── Experience (timeline with credential links)
-    ├── Certifications (responsive credential grid)
+    ├── Certifications (accessible auto-rotating carousel)
     ├── Services (feature cards with hover interactions)
     ├── Contact (form with Web3Forms API integration)
     └── Footer (social links, back-to-top)
@@ -99,9 +99,9 @@ Application Layer
 - **About**: Professional biography with downloadable resume integration
 - **Skills**: Categorized technology proficiency grid (Languages, Frontend, Backend, AI/ML, DevOps) with 50+ custom SVG icons
 - **Projects**: Filterable project showcase with category tabs (All, AI/ML, Web, Mobile, Desktop), expandable detail modals, live demo links, and GitHub repository links
-- **Experience**: Professional and academic timeline with institution logos and credential links
-- **Certifications**: Responsive grid of verified credentials from Coursera, HackerRank, LinkedIn Learning, and Frontend Masters
-- **Services**: Four capability cards covering Full Stack Engineering, AI and Machine Learning, UI/UX and Systems Architecture, and Cross-Platform Mobile Development
+- **Education & Experience**: Education-first timeline with a sticky date/type rail, highlighted degree card, labelled coursework tiles and tech chips
+- **Certifications**: Accessible auto-rotating Swiper carousel (visible play/pause, prev/next, keyboard support, pauses on hover/focus and off-screen, no autoplay for reduced-motion users) of credentials from Coursera, HackerRank, LinkedIn Learning, and Frontend Masters
+- **Services**: Four capability cards in a responsive grid; on phones a swipeable carousel (no autoplay) with pagination and prev/next controls
 - **Contact**: Validated contact form with Web3Forms API integration for serverless email delivery
 
 ### Technical
@@ -136,7 +136,7 @@ Application Layer
 │   │   ├── Projects.jsx           # Filterable project showcase
 │   │   ├── ProjectModal.jsx       # Project detail modal
 │   │   ├── Experience.jsx         # Professional timeline
-│   │   ├── Certifications.jsx     # Credential grid
+│   │   ├── Certifications.jsx     # Credential carousel
 │   │   ├── Services.jsx           # Capability cards
 │   │   ├── Contact.jsx            # Contact form with API submission
 │   │   ├── Footer.jsx             # Footer with social links

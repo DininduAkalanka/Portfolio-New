@@ -1,21 +1,9 @@
-import { useState, useRef, useMemo, useSyncExternalStore, memo } from 'react';
+import { useState, useRef, useMemo, memo } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
 import { getSkillIcon } from './SkillIcons';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { Code2, LayoutTemplate, Server, Brain, Cpu, Wrench, CheckCircle } from 'lucide-react';
-
-// Subscribes to a CSS media query without setState-in-effect (no extra render pass).
-function useMediaQuery(query) {
-  return useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia(query);
-      media.addEventListener('change', onChange);
-      return () => media.removeEventListener('change', onChange);
-    },
-    () => window.matchMedia(query).matches,
-    () => false
-  );
-}
 
 const categoryIcons = {
   'Languages': <Code2 size={24} />,

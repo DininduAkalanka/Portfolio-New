@@ -222,27 +222,10 @@ export const portfolioData = {
   ],
 
   experience: [
-    {
-      id: "2",
-      role: "React Native & React.js Engineer",
-      company: "Upwork",
-      companyUrl: "https://www.upwork.com",
-      logo: "/logos/upwork.webp",
-      location: "Remote",
-      startDate: "2023-01",
-      endDate: "Present",
-      description: "Frontend Developer specializing in React.js, React Native, JavaScript, HTML, and CSS. Creating clean, responsive, and user-friendly interfaces for modern web and mobile applications with growing expertise in AI and Machine Learning integrations.",
-      highlights: [
-        "Built dynamic, reusable UI components using React.js and Hooks, smoothly managing asynchronous data flows and REST APIs.",
-        "Converted Figma designs into pixel-perfect, responsive layouts utilizing Tailwind CSS, Styled-Components, and Bootstrap.",
-        "Explored and integrated AI-powered tools and simple ML models to enhance development workflows and automate intelligent UI behaviors.",
-        "Delivered scalable, maintainable code on-time with strong problem-solving skills, clear communication, and Git collaboration."
-      ],
-      liveUrl: "",
-      githubUrl: ""
-    },
+    // Education first: as a current student, the degree is the primary credential
     {
       id: "1",
+      type: "education",
       role: "Bachelor of Science Honours, Computer Science",
       company: "University of Jaffna",
       companyUrl: "https://csc.jfn.ac.lk/",
@@ -259,6 +242,27 @@ export const portfolioData = {
       ],
       liveUrl: "",
       curriculumUrl: "https://csc.jfn.ac.lk/courses-direct-intake/"
+    },
+    {
+      id: "2",
+      type: "work",
+      role: "React Native & React.js Engineer",
+      company: "Upwork",
+      companyUrl: "https://www.upwork.com",
+      logo: "/logos/upwork.webp",
+      location: "Remote",
+      startDate: "2023-01",
+      endDate: "Present",
+      description: "Frontend Developer specializing in React.js, React Native, JavaScript, HTML, and CSS. Creating clean, responsive, and user-friendly interfaces for modern web and mobile applications with growing expertise in AI and Machine Learning integrations.",
+      highlights: [
+        "Built dynamic, reusable UI components using React.js and Hooks, smoothly managing asynchronous data flows and REST APIs.",
+        "Converted Figma designs into pixel-perfect, responsive layouts utilizing Tailwind CSS, Styled-Components, and Bootstrap.",
+        "Explored and integrated AI-powered tools and simple ML models to enhance development workflows and automate intelligent UI behaviors.",
+        "Delivered scalable, maintainable code on-time with strong problem-solving skills, clear communication, and Git collaboration."
+      ],
+      skills: ["React.js", "React Native", "JavaScript", "Tailwind CSS", "Styled-Components", "Bootstrap", "REST APIs", "Git"],
+      liveUrl: "",
+      githubUrl: ""
     }
   ],
 
