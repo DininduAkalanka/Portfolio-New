@@ -90,22 +90,6 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "5",
-      title: "Smart Textile Automation Platform — AI‑Powered Retail & Manufacturing",
-      description: "A production system that runs a textile, apparel and uniform retailer end to end, live at nandanatextile.lk: an online storefront with made-to-measure ordering, a back office for orders, payments and inventory, and a mobile worker portal for the production floor.\n\nAs full-stack lead on a five-person team, I owned the architecture and built the AI microservice (FastAPI). It powers a customer shopping assistant that may only recommend products retrieved from the live catalogue, with prices and stock read back from the database rather than the model; a business assistant that answers the owner's questions through whitelisted, parameterised tools and flags any figure it cannot verify; and Holt-Winters demand forecasting with reorder suggestions. It reads through a dedicated read-only database role, accepts calls only with an internal API key, limits inputs against prompt injection, and the shop falls back to plain catalogue search if it is unavailable.\n\nThe platform is three services around PostgreSQL: a Next.js storefront and admin, a NestJS API that is the only writer, and the AI microservice. Made-to-measure orders become production tasks (Cutting → Stitching → Finishing → Quality Check) that carry each customer's measurements to tailors' phones; payments (PayHere cards, cash on delivery, instalments) are confirmed only by the gateway's signed server-to-server notification; and stock is an append-only ledger reserved in locked transactions so concurrent buyers cannot oversell.\n\nIn production, the storefront runs on Vercel, the API and AI microservice run as Docker containers on Render, and PostgreSQL 16 runs on Neon. Every change goes through GitHub Actions CI/CD (unit, integration, Cypress and Playwright suites), with k6 load testing.",
-      shortDescription: "Live in production: a textile retailer's storefront, made-to-measure orders, payments, stock ledger and production-floor app, with an AI microservice for grounded assistants and demand forecasting.",
-      image: "/projects/textile-automation-platform.webp",
-      imageFit: "contain", // device mockup on a dark backdrop — never crop
-      imageBg: "#080808",
-      tags: ["FastAPI", "RAG", "Next.js", "NestJS", "PostgreSQL", "Docker", "TypeScript", "Python", "Vercel", "Render", "Neon", "GitHub Actions"],
-      category: "AI/ML",
-      role: "Full-Stack Lead & AI Microservice",
-      team: "5 Members",
-      timeline: "4 Months",
-      liveUrl: "https://www.nandanatextile.lk",
-      githubUrl: "https://github.com/DininduAkalanka/textile-automation-platform"
-    },
-    {
       id: "10",
       title: "AWS Cloud Deployment & Multi‑Service CI/CD: Textile Automation Platform",
       description: "Designed and delivered an end-to-end AWS deployment of a three-service, AI-enabled web application (Next.js frontend, NestJS REST API, FastAPI RAG service) as a hands-on cloud engineering and DevOps project: architecture, infrastructure as code, automated releases and operational documentation, built solo.\n\nInfrastructure as Code: Terraform (with S3 remote state) provisions a two-Availability-Zone VPC with six subnets across public, application and database tiers; an internet-facing Application Load Balancer with path-based routing; three Amazon ECS services on AWS Fargate; Amazon RDS for PostgreSQL in private database subnets; private Amazon ECR repositories with immutable tags; AWS Cloud Map private DNS for service discovery; and CloudWatch logs and metrics. Secrets live in AWS Secrets Manager and are injected when tasks start; security groups restrict every hop, and the database is reachable only on TCP 5432 from approved services.\n\nKeyless CI/CD with GitHub Actions: three path-filtered workflows release each service independently. Each run authenticates to AWS through GitHub OIDC and AWS STS (no stored AWS access keys; trust scoped to this repository and branch), builds a Docker image tagged with the commit SHA and run ID, pushes it to ECR, registers a new ECS task-definition revision, updates the service and verifies that the new revision reaches a steady state. Recorded deployments complete in about 4-12 minutes. Terraform owns the infrastructure while the pipeline owns the running release, so infrastructure changes never roll back a deployment.\n\nOperated like a real system: seven Architecture Decision Records (ECS Fargate, no NAT Gateway, OIDC, Cloud Map, immutable images, migration tasks), an AWS Well-Architected review across all six pillars with a prioritised gap analysis (HTTPS via ACM, private subnets, Multi-AZ, alarms), a runbook, troubleshooting playbooks, cost management (no NAT Gateway, Graviton db.t4g.micro, Cloud Map instead of internal load balancers) and teardown and recovery procedures. Verified in AWS: all services at steady state, healthy load-balancer targets, RDS connected, service discovery and service-to-service API-key authentication working.",
@@ -122,6 +106,22 @@ export const portfolioData = {
       timeline: "14 Build Phases",
       liveUrl: "",
       githubUrl: "https://github.com/DininduAkalanka/textile-automation-aws-deployment"
+    },
+    {
+      id: "5",
+      title: "Smart Textile Automation Platform — AI‑Powered Retail & Manufacturing",
+      description: "A production system that runs a textile, apparel and uniform retailer end to end, live at nandanatextile.lk: an online storefront with made-to-measure ordering, a back office for orders, payments and inventory, and a mobile worker portal for the production floor.\n\nAs full-stack lead on a five-person team, I owned the architecture and built the AI microservice (FastAPI). It powers a customer shopping assistant that may only recommend products retrieved from the live catalogue, with prices and stock read back from the database rather than the model; a business assistant that answers the owner's questions through whitelisted, parameterised tools and flags any figure it cannot verify; and Holt-Winters demand forecasting with reorder suggestions. It reads through a dedicated read-only database role, accepts calls only with an internal API key, limits inputs against prompt injection, and the shop falls back to plain catalogue search if it is unavailable.\n\nThe platform is three services around PostgreSQL: a Next.js storefront and admin, a NestJS API that is the only writer, and the AI microservice. Made-to-measure orders become production tasks (Cutting → Stitching → Finishing → Quality Check) that carry each customer's measurements to tailors' phones; payments (PayHere cards, cash on delivery, instalments) are confirmed only by the gateway's signed server-to-server notification; and stock is an append-only ledger reserved in locked transactions so concurrent buyers cannot oversell.\n\nIn production, the storefront runs on Vercel, the API and AI microservice run as Docker containers on Render, and PostgreSQL 16 runs on Neon. Every change goes through GitHub Actions CI/CD (unit, integration, Cypress and Playwright suites), with k6 load testing.",
+      shortDescription: "Live in production: a textile retailer's storefront, made-to-measure orders, payments, stock ledger and production-floor app, with an AI microservice for grounded assistants and demand forecasting.",
+      image: "/projects/textile-automation-platform.webp",
+      imageFit: "contain", // device mockup on a dark backdrop — never crop
+      imageBg: "#080808",
+      tags: ["FastAPI", "RAG", "Next.js", "NestJS", "PostgreSQL", "Docker", "TypeScript", "Python", "Vercel", "Render", "Neon", "GitHub Actions"],
+      category: "AI/ML",
+      role: "Full-Stack Lead & AI Microservice",
+      team: "5 Members",
+      timeline: "4 Months",
+      liveUrl: "https://www.nandanatextile.lk",
+      githubUrl: "https://github.com/DininduAkalanka/textile-automation-platform"
     },
     {
       id: "0",
