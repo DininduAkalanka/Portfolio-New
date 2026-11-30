@@ -65,4 +65,27 @@ describe('Projects Component', () => {
       expect(screen.queryByText('FinTrack Pro')).not.toBeInTheDocument();
     });
   });
+
+  it('keeps project numbers stable when filtering', () => {
+    renderProjects();
+    fireEvent.click(screen.getByRole('button', { name: 'Mobile' }));
+    // FinTrack Pro is the 2nd project overall, so it stays #02 under any filter
+    expect(screen.getByText('#02')).toBeInTheDocument();
+  });
+
+  it('opens an accessible details dialog and closes it with Escape', async () => {
+    renderProjects();
+    fireEvent.click(screen.getByRole('button', { name: 'View details for EcoCommerce' }));
+
+    const dialog = screen.getByRole('dialog', { name: 'EcoCommerce' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('button', { name: 'Close project details' })).toHaveFocus();
+    expect(document.body.style.overflow).toBe('hidden');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    expect(document.body.style.overflow).toBe('');
+  });
 });

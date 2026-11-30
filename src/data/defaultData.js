@@ -93,6 +93,8 @@ export const portfolioData = {
       description: "Designed and developed a robust multi-tenant SaaS platform that automates WhatsApp-based commerce for small businesses using AI-powered order processing. The platform leverages Retrieval-Augmented Generation (RAG), vector search, multilingual natural language understanding, confidence-based AI workflows, and human-in-the-loop approval to transform customer conversations into verified e-commerce orders. Built with a scalable modular architecture, secure multi-tenant design, real-time processing, comprehensive testing, and cloud-native deployment, the system demonstrates enterprise-level software engineering practices suitable for commercial SaaS products.",
       shortDescription: "Multi-tenant SaaS platform automating WhatsApp commerce via AI order processing, RAG vector search, multilingual NLP, and human-in-the-loop verification.",
       image: "/projects/commercepilot.webp",
+      imageFit: "contain", // marketing composite — never crop
+      imageBg: "#f2f0eb",
       tags: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "pgvector", "RAG", "WhatsApp API", "Docker"],
       category: "AI/ML",
       role: "Full Stack Architect",
@@ -122,6 +124,8 @@ export const portfolioData = {
       description: "Developed an AI-powered cross-platform mobile application that enhances the university experience by combining intelligent study assistance, academic organization, and personalized productivity tools within a single platform. The application integrates multiple state-of-the-art AI models for conversational assistance, text summarization, and semantic search while leveraging Firebase cloud services, modern React Native architecture, and native mobile capabilities to deliver a scalable, responsive, and feature-rich student productivity ecosystem.",
       shortDescription: "An AI-powered cross-platform mobile application that combines intelligent study assistance, academic organization, semantic search, and personalized productivity features using React Native, Firebase, and state-of-the-art language models to improve the university learning experience.",
       image: "/projects/unimatepro.webp",
+      imageFit: "contain", // marketing composite — never crop
+      imageBg: "#f5f1eb",
       tags: ["React Native", "Expo", "TypeScript", "Firebase", "Llama 3.2", "BART", "Semantic Search", "Mobile"],
       category: "AI/ML",
       role: "Mobile Developer",
@@ -136,6 +140,8 @@ export const portfolioData = {
       description: "A professional bioinformatics tool implementing and visualizing Needleman-Wunsch and Smith-Waterman algorithms with real-time dynamic programming matrix rendering. Built solo with React 19 + Vite in under 2 weeks. Provides step-by-step traceback animation, custom scoring matrices, and side-by-side comparison — making complex algorithmic concepts visually intuitive for students.",
       shortDescription: "Interactive bioinformatics visualizer for Needleman-Wunsch & Smith-Waterman algorithms — built solo with React 19 + Vite in under 2 weeks.",
       image: "/projects/seqsync.webp",
+      imageFit: "contain", // marketing composite — never crop
+      imageBg: "#f4ece5",
       tags: ["React 19", "Vite", "JavaScript", "Bioinformatics", "Algorithms"],
       category: "Web",
       role: "Full Stack Dev",

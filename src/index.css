@@ -883,24 +883,6 @@ button:focus-visible,
 }
 
 /* ========================================
-   PROJECT & MODAL ENHANCEMENTS
-   ======================================== */
-
-.project-modal-backdrop {
-  background: rgba(5, 5, 8, 0.75);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: var(--z-modal-backdrop);
-}
-
-.project-modal-card {
-  box-shadow: var(--shadow-xl);
-  border: 1px solid var(--card-border);
-}
-
-/* ========================================
    RESPONSIVE LAYOUT UTILITIES
    ======================================== */
 
@@ -1166,34 +1148,47 @@ button:focus-visible,
   }
 }
 
-/* Projects Featured Card & Filters */
-.project-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch; /* image column stretches to match content column height */
-  border: 1px solid var(--card-border);
+/* Shared filter pills (projects categories, skills categories) */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
-  overflow: hidden;
+  background: var(--bg-glass);
+}
+
+.filter-pill {
+  min-height: 40px;
+  padding: 8px 18px;
+  font: 500 13px var(--font-body);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
   cursor: pointer;
-  background: var(--bg-secondary);
-  transition: all 0.5s var(--ease-out-expo);
-  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.project-card:hover {
-  border-color: var(--accent-primary-light) !important;
-  box-shadow: var(--shadow-glow);
-  transform: translateY(-2px);
+.filter-pill:hover {
+  color: var(--text-primary);
 }
 
-.project-card--featured {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+.filter-pill--active,
+.filter-pill--active:hover {
+  background: var(--accent-primary);
+  color: #fff;
 }
 
-@media (max-width: 768px) {
-  .project-card--featured {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.filter-pill:focus-visible {
+  outline: 2px solid var(--accent-primary-light);
+  outline-offset: 2px;
+}
+
+.project-specs dt,
+.project-specs dd {
+  margin: 0;
 }
 
 .project-filters {
