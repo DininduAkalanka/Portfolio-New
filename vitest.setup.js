@@ -20,7 +20,7 @@ function createMemoryStorage() {
 }
 
 for (const name of ['localStorage', 'sessionStorage']) {
-  let usable = false;
+  let usable;
   try {
     const s = globalThis[name];
     s.setItem('__probe__', '1');

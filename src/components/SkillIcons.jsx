@@ -1,3 +1,4 @@
+import { SiDocker } from 'react-icons/si';
 // Professional SVG skill icons — official colored logos
 // Matching original portfolio's iconify-style icons
 
@@ -33,7 +34,7 @@ export const skillIcons = {
   ),
 
   docker: (
-    <i className="fa-brands fa-docker" style={{ color: '#2496ED', fontSize: '1em', lineHeight: 1, display: 'inline-flex', alignItems: 'center' }} />
+    <SiDocker color="#2496ED" style={{ width: '1em', height: '1em' }} aria-hidden="true" />
   ),
 
   html5: (

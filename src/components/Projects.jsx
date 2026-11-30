@@ -60,7 +60,7 @@ function getTagIcon(tag) {
   if (t.includes('git') && !t.includes('github')) return getSkillIcon('git');
   if (t.includes('next')) return getSkillIcon('nextjs');
   if (t.includes('redux')) return getSkillIcon('redux');
-  if (t.includes('docker')) return <i className="fa-brands fa-docker" style={{ color: '#2496ED', fontSize: '14px' }}></i>;
+  if (t.includes('docker')) return getSkillIcon('docker');
   if (t.includes('kubernetes')) return getSkillIcon('kubernetes');
   if (t.includes('graphql')) return getSkillIcon('graphql');
   if (t.includes('jest')) return getSkillIcon('jest');
