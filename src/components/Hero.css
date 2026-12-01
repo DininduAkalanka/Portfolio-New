@@ -129,34 +129,24 @@
   color: var(--text-tertiary);
 }
 
-.console__prompt {
-  margin-bottom: 14px;
+/* Typing effect: untyped characters keep their space (no layout shift) */
+.console__ghost {
+  visibility: hidden;
 }
 
-.console__group {
-  margin-bottom: 16px;
+.console__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin: 0 1px -0.2em;
+  border-radius: 1px;
+  background: var(--accent-primary-light);
+  opacity: 0.85;
+  animation: caret-blink 1.06s steps(1) infinite;
 }
 
-.console__group-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--accent-pink-light);
-}
-
-.console__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-.console__chip {
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--card-border);
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 11px;
-  color: var(--text-primary);
+.console__body {
+  cursor: default;
 }
 
 /* Phones: size to content instead of a fixed box with empty space */
