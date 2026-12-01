@@ -43,7 +43,15 @@ function About() {
                   position: 'relative',
                 }}>
                   {profile.avatar ? (
-                    <img src={profile.avatar} alt={profile.name || 'Avatar'} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img
+                      src={profile.avatar}
+                      alt={`Portrait of ${profile.name || 'Dinindu Akalanka'}`}
+                      width={675}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%', display: 'block' }}
+                    />
                   ) : (
                     <div className="gradient-mesh-bg" style={{
                       width: '100%', height: '100%',
