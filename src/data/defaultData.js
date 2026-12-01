@@ -131,8 +131,8 @@ export const portfolioData = {
       image: "/projects/crisisflow.webp",
       tags: ["React", "FastAPI", "Python", "PostgreSQL", "TensorFlow", "Docker"],
       category: "AI/ML",
-      role: "Team Lead",
-      team: "3 Engineers",
+      role: "Full-Stack Engineering",
+      team: "Solo Project",
       timeline: "3 Months",
       liveUrl: "",
       githubUrl: "https://github.com/DininduAkalanka/CrisisFlow-AI-Powered-Disaster-Response-Platform"
