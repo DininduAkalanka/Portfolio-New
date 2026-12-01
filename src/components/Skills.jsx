@@ -182,8 +182,8 @@ function Skills() {
                   const bentoSpans = {
                     'Languages': 'bento-span-5',
                     'Frontend & Mobile': 'bento-span-7',
-                    'Backend & Data': 'bento-span-7',
-                    'AI & Machine Learning': 'bento-span-5',
+                    'Backend & Data': 'bento-span-5',
+                    'AI & Machine Learning': 'bento-span-7',
                     'Cloud & DevOps': 'bento-span-12',
                   };
                   return (

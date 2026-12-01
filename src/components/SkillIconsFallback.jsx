@@ -6,12 +6,12 @@ import {
   SiPhp, SiHtml5, SiCss, SiBootstrap, SiJavascript, SiGit, SiGithub,
   SiFlutter, SiKubernetes, SiVercel, SiVite, SiTailwindcss,
   SiGraphql, SiRedux, SiWebpack, SiJest, SiLinux, SiNpm,
-  SiRender, SiUpstash, SiTerraform, SiPytest, SiCypress, SiK6
+  SiRender, SiUpstash, SiTerraform, SiPytest, SiCypress, SiK6, SiScikitlearn
 } from 'react-icons/si';
 import { 
   FaJava, FaNetworkWired, FaDatabase, 
   FaRobot, FaMobileAlt, FaCodeBranch, FaEye, FaCogs, FaMagic, FaChartLine,
-  FaServer, FaBrain, FaMicrochip, FaVial, FaAws
+  FaServer, FaBrain, FaMicrochip, FaVial, FaAws, FaLanguage, FaShieldAlt
 } from 'react-icons/fa';
 import { VscVscode } from 'react-icons/vsc';
 
@@ -96,6 +96,9 @@ export const fallbackIcons = {
   workflows:     <FaCogs color="#A0AEC0" size="24" />,
   genai:         <FaMagic color="#ED64A6" size="24" />,
   optimization:  <FaChartLine color="#38B2AC" size="24" />,
+  nlp:           <FaLanguage color="#4FD1C5" size="24" />,
+  guardrails:    <FaShieldAlt color="#68D391" size="24" />,
+  scikitlearn:   <SiScikitlearn color="#F7931E" size="24" />,
 
   // Misc
   angular:       <SiAngular color="#DD0031" size="24" />,
