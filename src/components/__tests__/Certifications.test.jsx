@@ -30,9 +30,11 @@ describe('Certifications carousel', () => {
     expect(screen.getByRole('button', { name: 'Start automatic slide show' })).toBeInTheDocument();
   });
 
-  it('has previous/next buttons', () => {
-    render(<Certifications />);
-    expect(screen.getByRole('button', { name: 'Previous certificate' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next certificate' })).toBeInTheDocument();
+  it('shows the original card layout: issuer and date on one line, Verify Credential link', () => {
+    const { container } = render(<Certifications />);
+    const meta = container.querySelector('.cert-card__meta');
+    expect(meta).toHaveTextContent('Issuer');
+    expect(meta).toHaveTextContent('2026');
+    expect(screen.getAllByText('Verify Credential').length).toBeGreaterThan(0);
   });
 });
