@@ -58,7 +58,7 @@ function CertificationCard({ cert }) {
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-portfolio-secondary cert-card__verify"
-            aria-label={`Verify ${cert.title} credential (opens in a new tab)`}
+            aria-label={`Verify Credential: ${cert.title} (opens in a new tab)`}
           >
             Verify Credential <ExternalLink size={14} aria-hidden="true" />
           </a>

@@ -75,7 +75,7 @@
 .xp-item--education .xp-node {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
-  color: #fff;
+  color: var(--on-accent);
   box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.15);
 }
 

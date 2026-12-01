@@ -20,7 +20,7 @@ describe('Certifications carousel', () => {
   it('renders every certificate with a verify link', () => {
     render(<Certifications />);
     expect(screen.getAllByText('Certificate 1').length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /Verify Certificate 6 credential/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /^Verify Credential: Certificate 6/i }).length).toBeGreaterThan(0);
   });
 
   it('exposes a play/pause control whose label reflects the state (WCAG 2.2.2)', () => {

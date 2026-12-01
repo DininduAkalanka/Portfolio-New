@@ -15,12 +15,13 @@
   /* Text */
   --text-primary: #0F172A;
   --text-secondary: #475569;
-  --text-tertiary: #94A3B8;
+  --text-tertiary: #5F6F86; /* 4.6:1+ on every light surface (WCAG AA) */
   --text-accent: #0D9488;
 
   /* Accent — Teal/Blue */
-  --accent-primary: #0D9488;
-  --accent-primary-light: #14B8A6;
+  --accent-primary: #0F766E; /* white text on it: 5.5:1 */
+  --accent-primary-light: #0E7C73; /* used as text too: 4.6:1+ */
+  --on-accent: #FFFFFF; /* text/icons on accent fills */
   --accent-secondary: #2563EB;
   --accent-secondary-light: #3B82F6;
   --accent-warm: #EA580C;
@@ -30,8 +31,8 @@
   --accent-green: #059669;
   --accent-red: #DC2626;
   --accent-purple: #4F46E5;
-  --accent-purple-light: #6366F1;
-  --accent-cyan: #0891B2;
+  --accent-purple-light: #4F46E5;
+  --accent-cyan: #0E7490;
   --accent-cyan-light: #06B6D4;
   --accent-pink-light: #DB2777;
 
@@ -144,11 +145,12 @@
 
   --text-primary: #F8F9FA;
   --text-secondary: #94A3B8;
-  --text-tertiary: #64748B;
+  --text-tertiary: #8794A9; /* 4.7:1+ on every dark surface (WCAG AA) */
   --text-accent: #2DD4BF;
 
   --accent-primary: #14B8A6;
   --accent-primary-light: #2DD4BF;
+  --on-accent: #042F2E; /* bright teal needs dark text: 5.8:1+ */
   --accent-secondary: #3B82F6;
   --accent-secondary-light: #60A5FA;
   --accent-warm: #F97316;
@@ -432,7 +434,7 @@ a:hover {
 .btn-primary:hover {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
-  color: #fff;
+  color: var(--on-accent);
   transform: translateY(-1px);
 }
 
@@ -454,7 +456,7 @@ a:hover {
 [data-theme="dark"] .btn-primary:hover {
   background: var(--accent-primary-light);
   border-color: var(--accent-primary-light);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* ────────────────────────────────────────
@@ -534,7 +536,7 @@ a:hover {
   padding: 9px 18px;
   border-radius: 5px;
   background: var(--accent-primary);
-  color: #fff !important;
+  color: var(--on-accent) !important;
   border: 1.5px solid var(--accent-primary);
   font-weight: 600;
   font-size: 12px;
@@ -870,7 +872,7 @@ a:hover {
 .filter-pill--active,
 .filter-pill--active:hover {
   background: var(--accent-primary);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .filter-pill:focus-visible {
@@ -1339,22 +1341,31 @@ span.tech-concept > svg {
   transform: none;
 }
 
+/* 8px dot drawn inside a 24px tap target (WCAG 2.2 target size): padding + content-box background */
 .carousel-pagination .swiper-pagination-bullet {
   flex-shrink: 0;
+  box-sizing: content-box;
   width: 8px;
   height: 8px;
-  margin: 0 4px;
+  padding: 8px;
+  margin: 0;
+  border-radius: 12px;
   opacity: 1;
-  background: var(--border-color);
+  background-color: var(--border-color);
+  background-clip: content-box;
   transition: width 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 }
 
 .carousel-pagination .swiper-pagination-bullet-active {
-  background: var(--accent-primary);
+  background-color: var(--accent-primary);
 }
 
 /* Few slides: active bullet stretches into a pill */
 .carousel-pagination:not(.swiper-pagination-bullets-dynamic) .swiper-pagination-bullet-active {
   width: 22px;
-  border-radius: 4px;
+}
+
+/* Skip-link target: receives focus programmatically, no outline on the whole page */
+#main-content:focus {
+  outline: none;
 }

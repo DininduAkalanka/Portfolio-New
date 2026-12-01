@@ -17,17 +17,36 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClick, toggleTheme, theme, profile }) {
-  const closeRef = useRef(null);
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-  // Focus the close button on open; Escape closes the menu
+function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClick, toggleTheme, theme, profile, returnFocusRef }) {
+  const closeRef = useRef(null);
+  const drawerRef = useRef(null);
+
+  // Modal behaviour: focus the close button on open, keep Tab inside the drawer,
+  // Escape closes, and focus goes back to the menu button afterwards.
   useEffect(() => {
     if (!isOpen) return undefined;
+    const returnTo = returnFocusRef?.current;
     closeRef.current?.focus();
-    const onKeyDown = (e) => { if (e.key === 'Escape') onClose(); };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') { onClose(); return; }
+      const drawer = drawerRef.current;
+      if (e.key !== 'Tab' || !drawer) return;
+      const items = [...drawer.querySelectorAll(FOCUSABLE)];
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      returnTo?.focus({ preventScroll: true });
+    };
+  }, [isOpen, onClose, returnFocusRef]);
 
   const social = [
     profile.social?.github && { href: profile.social.github, label: 'GitHub', Icon: Github },
@@ -63,6 +82,7 @@ function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClic
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32, mass: 0.9 }}
+            ref={drawerRef}
             className="navbar__mobile-menu"
             id="mobile-menu"
             role="dialog"
@@ -146,6 +166,7 @@ function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -257,6 +278,7 @@ function Navbar() {
 
             {/* Mobile Hamburger */}
             <button
+              ref={menuButtonRef}
               className="navbar__mobile-toggle"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -303,6 +325,7 @@ function Navbar() {
         toggleTheme={toggleTheme}
         theme={theme}
         profile={profile}
+        returnFocusRef={menuButtonRef}
       />
     </>
   );

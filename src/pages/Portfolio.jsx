@@ -15,7 +15,7 @@ function Portfolio() {
   return (
     <>
       <ErrorBoundary><Navbar /></ErrorBoundary>
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <ErrorBoundary><Hero /></ErrorBoundary>
         <hr className="section-divider" />
         <ErrorBoundary><About /></ErrorBoundary>
