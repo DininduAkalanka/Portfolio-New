@@ -77,4 +77,47 @@ describe('Contact Component', () => {
     // Restore
     import.meta.env.VITE_WEB3FORMS_KEY = originalEnv;
   });
+
+  // Failure paths: the visitor sees a clear error with a fallback email and keeps their text.
+  const fillValid = () => {
+    fireEvent.change(screen.getByPlaceholderText('Your name'), { target: { value: 'Jane Doe' } });
+    fireEvent.change(screen.getByPlaceholderText('you@email.com'), { target: { value: 'jane@example.com' } });
+    fireEvent.change(screen.getByPlaceholderText('Tell me about your project...'), { target: { value: 'Keep this text.' } });
+  };
+
+  it.each([
+    ['the service rejects the message', () => vi.fn().mockResolvedValue({ json: async () => ({ success: false, message: 'Invalid access key' }) })],
+    ['the network is down', () => vi.fn().mockRejectedValue(new TypeError('Failed to fetch'))],
+  ])('shows an error and keeps the message when %s', async (_, makeFetch) => {
+    const originalEnv = import.meta.env.VITE_WEB3FORMS_KEY;
+    import.meta.env.VITE_WEB3FORMS_KEY = 'test-access-key-for-ci';
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    globalThis.fetch = makeFetch();
+
+    renderContact();
+    fillValid();
+    fireEvent.submit(screen.getByRole('button', { name: /Send Message/i }).closest('form'));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Failed to send message/i)).toBeInTheDocument();
+    });
+    expect(screen.getByPlaceholderText('Tell me about your project...').value).toBe('Keep this text.');
+
+    errorSpy.mockRestore();
+    import.meta.env.VITE_WEB3FORMS_KEY = originalEnv;
+  });
+
+  it('never sends when the hidden honeypot field is ticked (spam bots)', () => {
+    const originalEnv = import.meta.env.VITE_WEB3FORMS_KEY;
+    import.meta.env.VITE_WEB3FORMS_KEY = 'test-access-key-for-ci';
+    globalThis.fetch = vi.fn();
+
+    const { container } = renderContact();
+    fillValid();
+    fireEvent.click(container.querySelector('input[name="botcheck"]'));
+    fireEvent.submit(screen.getByRole('button', { name: /Send Message/i }).closest('form'));
+
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+    import.meta.env.VITE_WEB3FORMS_KEY = originalEnv;
+  });
 });
