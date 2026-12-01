@@ -1,6 +1,7 @@
 import {
-  Bot, BrainCircuit, Database, FileSearch, GitMerge, Languages,
-  ScanEye, ShieldCheck, Sparkles, TrendingUp, Waypoints, Workflow,
+  Bot, Boxes, Braces, BrainCircuit, Briefcase, CloudSun, Database, Dna, FileSearch,
+  GitMerge, Languages, LayoutTemplate, Network, ScanEye, Search, ShieldCheck,
+  ShoppingCart, Smartphone, Sparkles, TrendingUp, Waypoints, Workflow, Zap,
 } from 'lucide-react';
 import { fallbackIcons } from './SkillIconsFallback';
 import { ConceptTile, TechLogo } from './TechIcon';
@@ -38,6 +39,18 @@ const CONCEPTS = {
   vision:       { icon: ScanEye,      from: '#F43F5E', to: '#BE123C' },
   optimization: { icon: TrendingUp,   from: '#06B6D4', to: '#0E7490' },
   cicd:         { icon: GitMerge,     from: '#64748B', to: '#334155' },
+  // Project-tag concepts
+  search:         { icon: Search,         from: '#8B5CF6', to: '#5B21B6' },
+  queue:          { icon: Zap,            from: '#E11D48', to: '#9F1239' },
+  commerce:       { icon: ShoppingCart,   from: '#A855F7', to: '#7E22CE' },
+  mobile:         { icon: Smartphone,     from: '#F43F5E', to: '#BE123C' },
+  bioinformatics: { icon: Dna,            from: '#14B8A6', to: '#0F766E' },
+  algorithms:     { icon: Network,        from: '#F59E0B', to: '#B45309' },
+  business:       { icon: Briefcase,      from: '#64748B', to: '#334155' },
+  weather:        { icon: CloudSun,       from: '#EAB308', to: '#CA8A04' },
+  oop:            { icon: Boxes,          from: '#EF4444', to: '#B91C1C' },
+  design:         { icon: LayoutTemplate, from: '#D946EF', to: '#A21CAF' },
+  api:            { icon: Braces,         from: '#06B6D4', to: '#0E7490' },
 };
 
 /** Returns the icon element for a skill/technology key, or null if there is none. */
