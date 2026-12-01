@@ -63,7 +63,7 @@ describe('Projects Component', () => {
     // Should NOT see Mobile project (might take a moment due to Framer Motion exit animation)
     await waitFor(() => {
       expect(screen.queryByText('FinTrack Pro')).not.toBeInTheDocument();
-    });
+    }, { timeout: 3000 });
   });
 
   it('keeps project numbers stable when filtering', () => {

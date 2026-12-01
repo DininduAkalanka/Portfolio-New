@@ -1087,6 +1087,45 @@ body::before {
   height: 100%;
 }
 
+/* Brand logos (SVG files) and concept tiles share one size: their container's */
+.tech-logo,
+.tech-concept {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.tech-logo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The brand's white version replaces near-black logos on the dark theme */
+.tech-logo__img--dark,
+[data-theme="dark"] .tech-logo__img--light {
+  display: none;
+}
+
+[data-theme="dark"] .tech-logo__img--dark {
+  display: block;
+}
+
+.tech-concept {
+  border-radius: 24%;
+  background: linear-gradient(135deg, var(--tile-from), var(--tile-to));
+  color: #fff;
+}
+
+span.tech-concept > svg {
+  width: 68%;
+  height: 68%;
+}
+
 /* Bento Span Classes */
 .bento-span-5 {
   grid-column: span 5;
