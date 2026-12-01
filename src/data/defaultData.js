@@ -3,15 +3,21 @@ import profilePhoto from '../assets/profile-photo.webp';
 export const portfolioData = {
   profile: {
     name: "Dinindu Akalanka",
-    // Honest titles for a student (shown in the hero editor)
+    // What I do (shown in the hero code card); fields backed by projects, not inflated job titles
     roles: [
-      "Computer Science Undergraduate",
-      "Full-Stack Developer"
+      "Full-Stack Developer",
+      "AI & Machine Learning Engineering",
+      "Cloud & DevOps Engineering",
+      "Automation Systems Engineering"
     ],
-    // Rotating hero line: the roles plus availability for recruiters
+    degree: "BSc (Hons) Computer Science",
+    // Rotating hero line: education, the fields above and availability for recruiters
     headlines: [
       "Computer Science Undergraduate",
       "Full-Stack Developer",
+      "AI & Machine Learning Engineering",
+      "Cloud & DevOps Engineering",
+      "Automation Systems Engineering",
       "Open to internships & entry-level roles"
     ],
     bio: "I'm pursuing a four-year BSc (Hons) in Computer Science at the University of Jaffna, and I learn best by building things that solve real-world problems.\n\nI started with small projects and kept taking on bigger ones: a tour-booking website, a disaster-response tool and a study app for fellow students. I then led a five-person team building the platform a textile retailer now runs on in live production, covering everything from online orders and payments to its production floor, and deployed the same system to AWS myself to strengthen my cloud skills.\n\nI'm most interested in using modern technology and AI to turn everyday work into simple, reliable digital platforms that make people's jobs easier.",
