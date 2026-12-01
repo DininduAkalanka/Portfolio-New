@@ -1081,6 +1081,7 @@ body::before {
   justify-content: center;
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
 }
 .skill-chip__icon svg {
   width: 100%;
@@ -1271,8 +1272,17 @@ span.tech-concept > svg {
 }
 
 /* Skills: category pills on phones */
-.skills-filter {
-  margin-bottom: var(--space-lg);
+/* Skills on phones: swipeable category cards, controls above so they never move */
+.skills-carousel__controls {
+  margin: 0 0 var(--space-md);
+}
+
+.skills-swiper {
+  padding: 2px 2px 6px;
+}
+
+.skills-swiper .swiper-wrapper {
+  align-items: flex-start;
 }
 
 /* ========================================
@@ -1309,6 +1319,13 @@ span.tech-concept > svg {
 .carousel-btn:focus-visible {
   outline: 2px solid var(--accent-primary-light);
   outline-offset: 2px;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 /* Swiper pagination rendered outside the slider (custom el) */
