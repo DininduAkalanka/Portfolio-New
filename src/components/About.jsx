@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Download } from 'lucide-react';
+import { Mail, MapPin, Phone, Download } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 const fadeUp = {
@@ -117,6 +117,19 @@ function About() {
                     {profile.email || 'akalankada2018@gmail.com'}
                   </span>
                 </a>
+                {profile.phone && (
+                  <a
+                    href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}
+                    aria-label={`Call ${profile.phone}`}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: '8px',
+                      color: 'var(--text-secondary)', textDecoration: 'none',
+                    }}
+                  >
+                    <Phone size={15} style={{ color: 'var(--accent-primary-light)' }} aria-hidden="true" />
+                    <span style={{ fontSize: '14px' }}>{profile.phone}</span>
+                  </a>
+                )}
               </div>
 
               {/* Resume */}

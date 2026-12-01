@@ -22,6 +22,13 @@ describe('Contact Component', () => {
     expect(screen.getByPlaceholderText('Tell me about your project...')).toBeInTheDocument();
   });
 
+  it('shows the phone number as a tap-to-call link', () => {
+    renderContact();
+    const call = screen.getByRole('link', { name: 'Call +94 71 533 6122' });
+    expect(call).toHaveAttribute('href', 'tel:+94715336122');
+    expect(call).toHaveTextContent('+94 71 533 6122');
+  });
+
   it('updates form fields on change', () => {
     renderContact();
     const nameInput = screen.getByPlaceholderText('Your name');
