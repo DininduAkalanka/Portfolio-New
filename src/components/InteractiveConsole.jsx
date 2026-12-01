@@ -9,8 +9,8 @@ const TABS = [
 ];
 
 // Typing rhythm (ms per character), with short pauses where a person would pause
-const CHAR_MS = 13;
-const PAUSE_MS = { '\n': 110, ',': 35, ':': 25, '{': 45, '[': 45 };
+const CHAR_MS = 24;
+const PAUSE_MS = { '\n': 170, ',': 55, ':': 40, '{': 80, '[': 80 };
 
 /* ── Content as coloured tokens: [{ t: text, c: className }] ─────────────── */
 
