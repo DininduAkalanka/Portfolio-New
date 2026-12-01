@@ -489,14 +489,16 @@ function HeroCanvas() {
     window.addEventListener('touchend', onLeave, { passive: true });
     document.addEventListener('mouseleave', onLeave);
 
-    // animation loop: only while visible and motion is allowed
+    // animation loop: only while visible and motion is allowed, and only once the
+    // page has loaded and the browser is idle (keeps the first render fast on phones)
     let inView = true;
+    let ready = false;
     const loop = (t) => {
       render(t);
       state.raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (reduceMotion || state.raf || !inView || document.hidden) return;
+      if (!ready || reduceMotion || state.raf || !inView || document.hidden) return;
       state.lastT = 0; // avoid a large dt jump after a pause
       state.raf = requestAnimationFrame(loop);
     };
@@ -511,10 +513,21 @@ function HeroCanvas() {
     io.observe(canvas);
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener('visibilitychange', onVisibility);
-    start();
+    let idleId = null;
+    let idleTimer = null;
+    const begin = () => { ready = true; start(); };
+    const scheduleStart = () => {
+      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(begin, { timeout: 1500 });
+      else idleTimer = setTimeout(begin, 300);
+    };
+    if (document.readyState === 'complete') scheduleStart();
+    else window.addEventListener('load', scheduleStart, { once: true });
 
     return () => {
       stop();
+      window.removeEventListener('load', scheduleStart);
+      if (idleId !== null) window.cancelIdleCallback?.(idleId);
+      clearTimeout(idleTimer);
       io.disconnect();
       ro.disconnect();
       mo.disconnect();

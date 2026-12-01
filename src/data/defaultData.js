@@ -353,7 +353,7 @@ export const portfolioData = {
       issuer: "HackerRank",
       date: "2024",
       image: "/certificates/hackerrank-react.webp",
-      credentialUrl: "https://www.hackerrank.com/certificates/iframe/43c7c6feeed7"
+      credentialUrl: "https://www.hackerrank.com/certificates/43c7c6feeed7"
     },
     {
       id: "10",
