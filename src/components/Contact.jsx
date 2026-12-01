@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mail, MapPin, ArrowUpRight, CheckCircle, AlertCircle } from 'lucide-react';
+import { Send, Mail, MapPin, ArrowUpRight, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Github, Linkedin } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 
 // ─────────────────────────────────────────────────────────────────
@@ -15,6 +16,7 @@ function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [errorMsg, setErrorMsg] = useState('');
+  const [botcheck, setBotcheck] = useState(false); // honeypot: real users never see this field
 
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
@@ -26,6 +28,12 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Honeypot filled in => almost certainly a bot. Pretend success, send nothing.
+    if (botcheck) {
+      setStatus('sent');
+      return;
+    }
 
     // Client-side validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
@@ -63,6 +71,7 @@ function Contact() {
           message: formData.message.trim(),
           from_name: 'Portfolio Contact Form',
           replyto: formData.email.trim(),
+          botcheck: false,
         }),
       });
 
@@ -108,8 +117,8 @@ function Contact() {
                 lineHeight: 1.1,
                 marginBottom: 'var(--space-2xl)',
               }}>
-                Let's build<br />
-                something<br />
+                Let's build{' '}<br />
+                something{' '}<br />
                 <span className="gradient-text">great.</span>
               </h2>
 
@@ -144,8 +153,21 @@ function Contact() {
                   display: 'inline-flex', alignItems: 'center', gap: '12px',
                   color: 'var(--text-secondary)', fontSize: '15px',
                 }}>
-                  <MapPin size={16} style={{ color: 'var(--accent-secondary)' }} />
+                  <MapPin size={16} style={{ color: 'var(--accent-secondary)' }} aria-hidden="true" />
                   {profile.location || 'Sri Lanka'}
+                </div>
+
+                <div className="contact-social">
+                  {profile.social?.linkedin && (
+                    <a href={profile.social.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                      <Linkedin size={14} aria-hidden="true" /> LinkedIn
+                    </a>
+                  )}
+                  {profile.social?.github && (
+                    <a href={profile.social.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                      <Github size={14} aria-hidden="true" /> GitHub
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -153,6 +175,17 @@ function Contact() {
             {/* Right — Form with underline inputs */}
             <div>
               <form onSubmit={handleSubmit}>
+                {/* Honeypot (Web3Forms 'botcheck'): hidden from people and assistive tech */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="sr-only"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                />
                 <div className="contact-form-row">
                   <div>
                     <label htmlFor="name" style={{
@@ -224,11 +257,12 @@ function Contact() {
                     transition: 'opacity 0.2s ease',
                   }}
                 >
-                  {status === 'sending' && <>Sending… <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}>⏳</span></>}
+                  {status === 'sending' && <>Sending… <Loader2 size={16} className="spin" aria-hidden="true" /></>}
                   {status === 'sent' && <><CheckCircle size={16} /> Message Sent!</>}
                   {(status === 'idle' || status === 'error') && <>Send Message <Send size={16} /></>}
                 </button>
 
+                <div role="status" aria-live="polite">
                 {status === 'sent' && (
                   <p style={{ fontSize: '13px', color: 'var(--accent-green)', marginTop: '12px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                     <CheckCircle size={14} /> Your message is on its way — I'll reply shortly!
@@ -240,6 +274,7 @@ function Contact() {
                     <AlertCircle size={14} /> {errorMsg}
                   </p>
                 )}
+                </div>
 
               </form>
             </div>

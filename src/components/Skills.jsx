@@ -1,28 +1,20 @@
-import { useState, useRef, useEffect, useMemo, memo } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
+import { useState, useRef, useMemo, memo } from 'react';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y, Keyboard, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
 import { usePortfolio } from '../context/PortfolioContext';
 import { getSkillIcon } from './SkillIcons';
-import { Code2, LayoutTemplate, Server, Brain, Cpu, Wrench, CheckCircle } from 'lucide-react';
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    setMatches(media.matches);
-    const listener = () => setMatches(media.matches);
-    media.addEventListener('change', listener);
-    return () => media.removeEventListener('change', listener);
-  }, [query]); // Fix: removed 'matches' from deps to prevent infinite re-render loop
-  return matches;
-}
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { Code2, LayoutTemplate, Server, Brain, Cloud, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const categoryIcons = {
   'Languages': <Code2 size={24} />,
-  'Frontend': <LayoutTemplate size={24} />,
-  'Backend': <Server size={24} />,
-  'AI & ML': <Brain size={24} />,
-  'Deep Learning': <Cpu size={24} />,
-  'DevOps & Tools': <Wrench size={24} />,
+  'Frontend & Mobile': <LayoutTemplate size={24} />,
+  'Backend & Data': <Server size={24} />,
+  'AI & Machine Learning': <Brain size={24} />,
+  'Cloud & DevOps': <Cloud size={24} />,
   'default': <CheckCircle size={24} />
 };
 
@@ -41,7 +33,7 @@ const SkillChip = memo(function SkillChip({ skill }) {
   );
 });
 
-const BentoCard = memo(function BentoCard({ category, skills, index, className }) {
+const BentoCard = memo(function BentoCard({ category, skills, index, className, animateIn = true }) {
   const icon = categoryIcons[category] || categoryIcons['default'];
 
   const [hovered, setHovered] = useState(false);
@@ -68,7 +60,7 @@ const BentoCard = memo(function BentoCard({ category, skills, index, className }
   return (
     <motion.div
       ref={cardRef}
-      initial={{ opacity: 0, y: 20 }}
+      initial={animateIn ? { opacity: 0, y: 20 } : false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -101,10 +93,70 @@ const BentoCard = memo(function BentoCard({ category, skills, index, className }
   );
 })
 
+/**
+ * Phones and small tablets: one category per card, swiped sideways.
+ * Arrows and dots sit above the cards so they stay put whatever each card's height.
+ */
+function SkillsCarousel({ categories, groupedSkills }) {
+  const [swiper, setSwiper] = useState(null);
+  const [active, setActive] = useState(0);
+  const last = categories.length - 1;
+
+  return (
+    <div className="skills-carousel" role="region" aria-roledescription="carousel" aria-label="Skills by category">
+      <div className="carousel-controls skills-carousel__controls">
+        <button
+          type="button"
+          className="carousel-btn"
+          onClick={() => swiper?.slidePrev()}
+          disabled={active === 0}
+          aria-label="Previous category"
+        >
+          <ChevronLeft size={18} aria-hidden="true" />
+        </button>
+        <div className="skills-swiper-pagination carousel-pagination" />
+        <button
+          type="button"
+          className="carousel-btn"
+          onClick={() => swiper?.slideNext()}
+          disabled={active === last}
+          aria-label="Next category"
+        >
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      <Swiper
+        className="skills-swiper"
+        modules={[A11y, Keyboard, Pagination]}
+        onSwiper={setSwiper}
+        onSlideChange={(s) => setActive(s.activeIndex)}
+        slidesPerView={1.08}
+        spaceBetween={14}
+        autoHeight
+        grabCursor
+        keyboard={{ enabled: true, onlyInViewport: true }}
+        pagination={{ el: '.skills-swiper-pagination', clickable: true }}
+        a11y={{
+          enabled: true,
+          paginationBulletMessage: 'Show skill category {{index}}',
+          slideLabelMessage: '{{index}} of {{slidesLength}}',
+        }}
+        breakpoints={{ 560: { slidesPerView: 1.5 } }}
+      >
+        {categories.map((cat) => (
+          <SwiperSlide key={cat}>
+            <BentoCard category={cat} skills={groupedSkills[cat]} index={0} animateIn={false} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  );
+}
+
 function Skills() {
-  const { skills, projects } = usePortfolio();
+  const { skills } = usePortfolio();
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const [activeCategory, setActiveCategory] = useState('');
 
   // Group skills by category — memoized to avoid recalculating on every render
   const groupedSkills = useMemo(() => skills.reduce((acc, skill) => {
@@ -116,12 +168,6 @@ function Skills() {
   }, {}), [skills]);
 
   const categories = Object.keys(groupedSkills);
-
-  useEffect(() => {
-    if (categories.length > 0 && !activeCategory) {
-      setActiveCategory(categories[0]);
-    }
-  }, [categories, activeCategory]);
 
   return (
     <section id="skills" className="section section--dot-pattern">
@@ -148,75 +194,25 @@ function Skills() {
             </div>
 
             <p className="skills-header__subtitle" style={{ marginTop: 'var(--space-md)' }}>
-              Technologies I work with daily to build modern, scalable solutions.
+              The tools I've used in real projects and can talk through in detail.
             </p>
           </motion.div>
-
-          {/* ── Mobile Category Selector ─── */}
-          {isMobile && categories.length > 0 && (
-            <div className="project-filters" style={{
-              display: 'flex', flexWrap: 'nowrap', gap: '4px',
-              background: 'var(--bg-glass)', border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-xl)', padding: '6px', backdropFilter: 'blur(10px)',
-              marginBottom: 'var(--space-xl)', overflowX: 'auto',
-              WebkitOverflowScrolling: 'touch', width: '100%',
-              msOverflowStyle: 'none', scrollbarWidth: 'none',
-            }}>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  style={{
-                    padding: '8px 18px',
-                    fontSize: '12px',
-                    fontWeight: 500,
-                    fontFamily: 'var(--font-body)',
-                    cursor: 'pointer',
-                    background: activeCategory === cat ? 'var(--accent-primary)' : 'transparent',
-                    color: activeCategory === cat ? '#fff' : 'var(--text-tertiary)',
-                    border: 'none',
-                    borderRadius: 'var(--radius-full)',
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    flexShrink: 0,
-                  }}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          )}
 
           {/* ── Bento Grid / Filtered List ─── */}
           <div className="bento-container" style={{ marginTop: isMobile ? '0' : 'var(--space-xl)', width: '100%' }}>
             {isMobile ? (
-              <AnimatePresence mode="wait">
-                {activeCategory && groupedSkills[activeCategory] && (
-                  <motion.div
-                    key={activeCategory}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ width: '100%' }}
-                  >
-                    <BentoCard
-                      category={activeCategory}
-                      skills={groupedSkills[activeCategory]}
-                      index={0}
-                    />
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              categories.length > 0 && <SkillsCarousel categories={categories} groupedSkills={groupedSkills} />
             ) : (
               // Desktop Grid View
               <>
                 {categories.map((cat, index) => {
+                  // 12-column bento layout
                   const bentoSpans = {
                     'Languages': 'bento-span-5',
-                    'Frontend': 'bento-span-7',
-                    'Backend': 'bento-span-7',
-                    'AI & ML': 'bento-span-5',
-                    'DevOps & Tools': 'bento-span-12'
+                    'Frontend & Mobile': 'bento-span-7',
+                    'Backend & Data': 'bento-span-5',
+                    'AI & Machine Learning': 'bento-span-7',
+                    'Cloud & DevOps': 'bento-span-12',
                   };
                   return (
                     <BentoCard
@@ -232,28 +228,6 @@ function Skills() {
             )}
           </div>
 
-          {/* ── Summary Stats Bar ─── */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="skills-stats"
-            style={{ marginTop: 'var(--space-3xl)' }}
-          >
-            {[
-              { label: 'Total Technologies', value: skills.length, suffix: '+' },
-              { label: 'Core Categories', value: categories.length },
-              { label: 'Projects Built', value: projects.length, suffix: '+' },
-            ].map((stat, i) => (
-              <div key={i} className="skills-stat">
-                <span className="skills-stat__value">
-                  {stat.value}{stat.suffix || ''}
-                </span>
-                <span className="skills-stat__label">{stat.label}</span>
-              </div>
-            ))}
-          </motion.div>
         </motion.div>
       </div>
     </section>

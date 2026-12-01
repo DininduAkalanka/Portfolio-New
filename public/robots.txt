@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-new-mu-eight.vercel.app/sitemap.xml

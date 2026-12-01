@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, Download } from 'lucide-react';
+import { Github, Linkedin, HackerRank } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
@@ -16,7 +17,43 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClick, toggleTheme, theme }) {
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClick, toggleTheme, theme, profile, returnFocusRef }) {
+  const closeRef = useRef(null);
+  const drawerRef = useRef(null);
+
+  // Modal behaviour: focus the close button on open, keep Tab inside the drawer,
+  // Escape closes, and focus goes back to the menu button afterwards.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const returnTo = returnFocusRef?.current;
+    closeRef.current?.focus();
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') { onClose(); return; }
+      const drawer = drawerRef.current;
+      if (e.key !== 'Tab' || !drawer) return;
+      const items = [...drawer.querySelectorAll(FOCUSABLE)];
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      returnTo?.focus({ preventScroll: true });
+    };
+  }, [isOpen, onClose, returnFocusRef]);
+
+  const social = [
+    profile.social?.github && { href: profile.social.github, label: 'GitHub', Icon: Github },
+    profile.social?.linkedin && { href: profile.social.linkedin, label: 'LinkedIn', Icon: Linkedin },
+    profile.social?.hackerrank && { href: profile.social.hackerrank, label: 'HackerRank', Icon: HackerRank },
+  ].filter(Boolean);
+
   return createPortal(
     <AnimatePresence>
       {isOpen && (
@@ -45,13 +82,19 @@ function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClic
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32, mass: 0.9 }}
+            ref={drawerRef}
             className="navbar__mobile-menu"
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
             style={{ zIndex: 10002 }}
           >
             {/* Header */}
             <div className="navbar__mobile-header">
               <span className="navbar__mobile-title">Menu</span>
               <button
+                ref={closeRef}
                 className="navbar__mobile-close"
                 onClick={onClose}
                 aria-label="Close menu"
@@ -76,6 +119,24 @@ function MobileMenuPortal({ isOpen, onClose, navLinks, activeSection, handleClic
                 </motion.a>
               ))}
             </nav>
+
+            {/* Resume + social links */}
+            <div className="navbar__mobile-cta">
+              {profile.resumeUrl && (
+                <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary navbar__mobile-resume">
+                  <Download size={16} aria-hidden="true" /> Download Resume
+                </a>
+              )}
+              {social.length > 0 && (
+                <div className="navbar__mobile-social">
+                  {social.map(({ href, label, Icon }) => (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-icon" aria-label={label}>
+                      <Icon size={18} />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Theme Toggle */}
             <motion.button
@@ -105,6 +166,7 @@ function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
@@ -150,10 +212,10 @@ function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  const closeMobileMenu = () => {
+  const closeMobileMenu = useCallback(() => {
     setMobileOpen(false);
     document.body.style.overflow = '';
-  };
+  }, []);
 
   const handleClick = (e, href) => {
     e.preventDefault();
@@ -216,10 +278,12 @@ function Navbar() {
 
             {/* Mobile Hamburger */}
             <button
+              ref={menuButtonRef}
               className="navbar__mobile-toggle"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {mobileOpen ? (
@@ -260,6 +324,8 @@ function Navbar() {
         handleClick={handleClick}
         toggleTheme={toggleTheme}
         theme={theme}
+        profile={profile}
+        returnFocusRef={menuButtonRef}
       />
     </>
   );

@@ -1,4 +1,5 @@
-// Simple SVG social icons to avoid dependency on extra packages
+// Brand icons rendered as inline SVG (no icon-font/CDN dependency)
+import { SiHackerrank } from 'react-icons/si';
 
 export function Github({ size = 20, ...props }) {
   return (
@@ -25,19 +26,5 @@ export function Twitter({ size = 20, ...props }) {
 }
 
 export function HackerRank({ size = 20, ...props }) {
-  return (
-    <i
-      className="fa-brands fa-hackerrank"
-      style={{
-        fontSize: `${size}px`,
-        lineHeight: 1,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: `${size}px`,
-        height: `${size}px`,
-      }}
-      {...props}
-    />
-  );
+  return <SiHackerrank size={size} aria-hidden="true" focusable="false" {...props} />;
 }

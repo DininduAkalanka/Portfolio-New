@@ -58,6 +58,11 @@ describe('Hero Component', () => {
     expect(downloadResume).toBeInTheDocument();
   });
 
+  it('exposes the full role list to screen readers (not the half-typed text)', () => {
+    renderHero();
+    expect(screen.getByText('Full Stack Developer')).toHaveClass('sr-only');
+  });
+
   it('renders the interactive console mock', () => {
     renderHero();
     const consoleMock = screen.getByTestId('interactive-console-mock');

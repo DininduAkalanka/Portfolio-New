@@ -87,4 +87,26 @@ describe('Navbar Component', () => {
     expect(aboutLink).toHaveClass('navbar__link--active');
     expect(homeLink).not.toHaveClass('navbar__link--active');
   });
+
+  it('mobile menu keeps Tab focus inside the drawer and returns focus to the menu button on Escape', () => {
+    renderNavbar();
+    const menuButton = screen.getByRole('button', { name: 'Open menu' });
+    fireEvent.click(menuButton);
+
+    const drawer = screen.getByRole('dialog', { name: 'Site menu' });
+    const focusables = drawer.querySelectorAll('a[href], button:not([disabled])');
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    expect(document.activeElement).toBe(first); // close button
+
+    // Tab from the last item wraps to the first; Shift+Tab from the first wraps to the last
+    last.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(last);
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(document.activeElement).toBe(menuButton);
+  });
 });

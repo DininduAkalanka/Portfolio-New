@@ -1,0 +1,160 @@
+/* ========================================
+   HERO — editor card
+   ======================================== */
+
+.console {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* fixed height on desktop so switching tabs never shifts the layout */
+  height: 380px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font: 12px var(--font-mono);
+}
+
+.console__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-glass-strong);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.console__lights {
+  display: flex;
+  gap: 6px;
+}
+
+.console__lights span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.console__title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.console__spacer {
+  width: 42px;
+}
+
+.console__tabs {
+  display: flex;
+  overflow-x: auto;
+  background: var(--bg-glass-strong);
+  border-bottom: 1px solid var(--card-border);
+  scrollbar-width: none;
+}
+
+.console__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.console__tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 40px;
+  border: 0;
+  border-right: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-tertiary);
+  font: 400 11px var(--font-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.console__tab:hover {
+  color: var(--text-primary);
+}
+
+.console__tab--active {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.console__tab:focus-visible,
+.console__body:focus-visible {
+  outline: 2px solid var(--accent-primary-light);
+  outline-offset: -2px;
+}
+
+.console__tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.console__body {
+  flex: 1;
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.console__pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+}
+
+.console__key {
+  color: var(--accent-purple-light);
+}
+
+.console__value {
+  color: var(--accent-cyan);
+}
+
+.console__keyword {
+  color: var(--accent-pink-light);
+}
+
+.console__muted {
+  color: var(--text-tertiary);
+}
+
+/* Typing effect: untyped characters keep their space (no layout shift) */
+.console__ghost {
+  visibility: hidden;
+}
+
+.console__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin: 0 1px -0.2em;
+  border-radius: 1px;
+  background: var(--accent-primary-light);
+  opacity: 0.85;
+  animation: caret-blink 1.06s steps(1) infinite;
+}
+
+.console__body {
+  cursor: default;
+}
+
+/* Phones: size to content instead of a fixed box with empty space */
+@media (max-width: 900px) {
+  .console {
+    height: auto;
+  }
+  .console__body {
+    max-height: 320px;
+  }
+}

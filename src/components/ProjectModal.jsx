@@ -1,97 +1,152 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
-import { X, ExternalLink } from 'lucide-react';
+import { X, ExternalLink, Maximize2 } from 'lucide-react';
 import { Github } from './Icons';
+import TechTag from './TechTag';
+import ProjectMedia from './ProjectMedia';
 
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Accessible project details dialog.
+ * - role="dialog" + aria-modal, labelled by the project title
+ * - moves focus into the dialog, traps Tab, restores focus on close
+ * - Escape / backdrop click close it; background scroll is locked
+ */
 function ProjectModal({ project, onClose }) {
-  if (!project) return null;
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
 
-  // Close on Escape key press
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+    const previouslyFocused = document.activeElement;
+    closeRef.current?.focus();
+
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = dialogRef.current.querySelectorAll(FOCUSABLE);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = overflow;
+      previouslyFocused?.focus?.();
+    };
   }, [onClose]);
 
+  const hasLive = project.liveUrl && project.liveUrl !== '#';
+  const hasSource = project.githubUrl && project.githubUrl !== '#';
+  const titleId = `project-modal-title-${project.id}`;
 
   return createPortal(
     <motion.div
-      className="project-modal-backdrop"
+      className="pm-backdrop"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 500 }}
     >
       <motion.div
-        className="surface-card project-modal-card"
-        initial={{ opacity: 0, y: 40, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.98 }}
-        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="pm-dialog"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 12 }}
+        transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
         onClick={(e) => e.stopPropagation()}
-        style={{ width: '90%', maxWidth: '800px', maxHeight: '85vh', overflow: 'auto', padding: '32px', borderRadius: 'var(--radius-2xl)', position: 'relative' }}
       >
-        <button onClick={onClose} className="btn btn-secondary btn-icon" style={{ position: 'absolute', top: '16px', right: '16px', width: '32px', height: '32px', borderRadius: '50%', zIndex: 2 }} aria-label="Close modal">
-          <X size={16} />
-        </button>
+        <div className="pm-header">
+          <span className="pm-category">{project.category}</span>
+          <button ref={closeRef} type="button" onClick={onClose} className="pm-close" aria-label="Close project details">
+            <X size={18} />
+          </button>
+        </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '28px', alignItems: 'start' }}>
-          {/* Image */}
-          <div>
-            {project.image ? (
-              <img src={project.image} alt={project.title} style={{ width: '100%', height: '320px', objectFit: 'cover', borderRadius: 'var(--radius-lg)', marginBottom: '16px' }} />
-            ) : (
-              <div style={{ width: '100%', height: '280px', borderRadius: 'var(--radius-lg)', background: 'linear-gradient(135deg, rgba(99,102,241,0.08), rgba(34,211,238,0.04))', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-color)' }}>
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#pm)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.4 }}>
-                  <defs><linearGradient id="pm" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#c7d2fe" /><stop offset="100%" stopColor="#67e8f9" /></linearGradient></defs>
-                  <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" />
-                </svg>
-              </div>
+        <div className="pm-scroll">
+          <div className="pm-media-wrap">
+            <ProjectMedia project={project} className="pm-media" eager />
+            {/* Detailed images (e.g. architecture diagrams) can be opened at full resolution */}
+            {project.imageFull && (
+              <a
+                href={project.imageFull}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-media-expand"
+              >
+                <Maximize2 size={14} aria-hidden="true" />
+                {project.imageFullLabel || 'View full size'}
+              </a>
             )}
           </div>
 
-          {/* Details */}
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-              <span style={{ fontSize: '10px', color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono)', letterSpacing: '1px', textTransform: 'uppercase', padding: '3px 10px', borderRadius: 'var(--radius-full)', border: '1px solid var(--border-color)' }}>
-                {project.category}
-              </span>
-            </div>
+          <div className="pm-content">
+            <h2 id={titleId} className="pm-title">{project.title}</h2>
 
-            <h2 style={{ fontSize: 'var(--text-3xl)', fontWeight: 800, marginBottom: '12px', letterSpacing: '-0.02em' }}>
-              {project.title}
-            </h2>
-
-            <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '20px' }}>
-              {project.description || project.shortDescription}
-            </p>
-
-            {/* Tags */}
-            {project.tags && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px' }}>
-                {project.tags.map((tag, idx) => (
-                  <span key={idx} className="tag">{tag}</span>
-                ))}
+            <dl className="project-specs">
+              <div className="project-spec-item">
+                <dt className="project-spec-label">Role</dt>
+                <dd className="project-spec-value">{project.role || 'Developer'}</dd>
               </div>
+              <div className="project-spec-item">
+                <dt className="project-spec-label">Team</dt>
+                <dd className="project-spec-value">{project.team || 'Solo'}</dd>
+              </div>
+              <div className="project-spec-item">
+                <dt className="project-spec-label">Duration</dt>
+                <dd className="project-spec-value">{project.timeline || '—'}</dd>
+              </div>
+            </dl>
+
+            {/* Blank lines in the description start a new paragraph */}
+            {(project.description || project.shortDescription || '').split(/\n\s*\n/).map((para) => (
+              <p key={para.slice(0, 32)} className="pm-description">{para}</p>
+            ))}
+
+            {project.tags?.length > 0 && (
+              <>
+                <h3 className="pm-subheading">Tech stack</h3>
+                <ul className="tech-tags" aria-label="Technologies used">
+                  {project.tags.map((tag) => <TechTag key={tag} label={tag} />)}
+                </ul>
+              </>
             )}
 
-            {/* Actions */}
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              {project.liveUrl && project.liveUrl !== '#' && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-portfolio-primary btn-sm">
-                  Live Demo <ExternalLink size={12} />
-                </a>
-              )}
-              {project.githubUrl && project.githubUrl !== '#' && (
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-portfolio-secondary btn-sm">
-                  Source Code <Github size={12} />
-                </a>
-              )}
-            </div>
+            {(hasLive || hasSource) && (
+              <div className="pm-actions">
+                {hasLive && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-portfolio-primary">
+                    Live Demo <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                )}
+                {hasSource && (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-portfolio-secondary">
+                    Source Code <Github size={14} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </motion.div>

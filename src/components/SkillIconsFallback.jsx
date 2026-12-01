@@ -6,12 +6,12 @@ import {
   SiPhp, SiHtml5, SiCss, SiBootstrap, SiJavascript, SiGit, SiGithub,
   SiFlutter, SiKubernetes, SiVercel, SiVite, SiTailwindcss,
   SiGraphql, SiRedux, SiWebpack, SiJest, SiLinux, SiNpm,
-  SiRender, SiUpstash
+  SiRender, SiUpstash, SiTerraform, SiPytest, SiCypress, SiK6, SiScikitlearn
 } from 'react-icons/si';
 import { 
-  FaJava, FaNetworkWired, FaGitAlt, FaDatabase, 
+  FaJava, FaNetworkWired, FaDatabase, 
   FaRobot, FaMobileAlt, FaCodeBranch, FaEye, FaCogs, FaMagic, FaChartLine,
-  FaServer, FaBrain, FaMicrochip, FaVial, FaCloud
+  FaServer, FaBrain, FaMicrochip, FaVial, FaAws, FaLanguage, FaShieldAlt
 } from 'react-icons/fa';
 import { VscVscode } from 'react-icons/vsc';
 
@@ -39,7 +39,7 @@ export const fallbackIcons = {
   nestjs:        <SiNestjs color="#E0234E" size="24" />,
   node:          <SiNodedotjs color="#339933" size="24" />,
   fastapi:       <SiFastapi color="#009688" size="24" />,
-  prisma:        <SiPrisma color="#2D3748" size="24" />,
+  prisma:        <SiPrisma color="currentColor" size="24" />,
   redis:         <SiRedis color="#DC382D" size="24" />,
   bullmq:        <FaServer color="#C5364F" size="24" />,
   jwt:           <SiJsonwebtokens color="var(--text-primary)" size="24" />,
@@ -49,6 +49,7 @@ export const fallbackIcons = {
   postgresql:    <SiPostgresql color="#4169E1" size="24" />,
   mysql:         <SiMysql color="#4479A1" size="24" />,
   mongodb:       <SiMongodb color="#47A248" size="24" />,
+  sql:           <FaDatabase color="#0ea5e9" size="24" />,
   firebase:      <SiFirebase color="#FFCA28" size="24" />,
 
   // Mobile
@@ -59,7 +60,6 @@ export const fallbackIcons = {
 
   // Hosting & DevOps
   render:        <SiRender color="#46E3B7" size="24" />,
-  vercel:        <SiVercel color="var(--text-primary)" size="24" />,
   upstash:       <SiUpstash color="#00E9A3" size="24" />,
   neon:          <FaDatabase color="#12fff7" size="24" />,
 
@@ -73,7 +73,12 @@ export const fallbackIcons = {
   vscode:        <VscVscode color="#007ACC" size="24" />,
   playwright:    <FaVial color="#2EAD33" size="24" />,
   vercel:        <SiVercel color="var(--text-primary)" size="24" />,
-  aws:           <FaCloud color="#FF9900" size="24" />,
+  aws:           <FaAws color="#FF9900" size="24" />,
+  terraform:     <SiTerraform color="#7B42BC" size="24" />,
+  pytest:        <SiPytest color="#0A9EDC" size="24" />,
+  cypress:       <SiCypress color="#69D3A7" size="24" />,
+  k6:            <SiK6 color="#7D64FF" size="24" />,
+  githubactions: <SiGithubactions color="#2088FF" size="24" />,
   kubernetes:    <SiKubernetes color="#326CE5" size="24" />,
   jest:          <SiJest color="#C21325" size="24" />,
   webpack:       <SiWebpack color="#8DD6F9" size="24" />,
@@ -91,6 +96,9 @@ export const fallbackIcons = {
   workflows:     <FaCogs color="#A0AEC0" size="24" />,
   genai:         <FaMagic color="#ED64A6" size="24" />,
   optimization:  <FaChartLine color="#38B2AC" size="24" />,
+  nlp:           <FaLanguage color="#4FD1C5" size="24" />,
+  guardrails:    <FaShieldAlt color="#68D391" size="24" />,
+  scikitlearn:   <SiScikitlearn color="#F7931E" size="24" />,
 
   // Misc
   angular:       <SiAngular color="#DD0031" size="24" />,
