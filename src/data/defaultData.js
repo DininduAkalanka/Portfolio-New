@@ -19,6 +19,7 @@ export const portfolioData = {
     avatar: profilePhoto,
     location: "Sri Lanka",
     email: "akalankada2018@gmail.com",
+    phone: "+94 71 533 6122",
     resumeUrl: "/Dinindu_Akalanka_Resume.pdf",
     social: {
       github: "https://github.com/DininduAkalanka",

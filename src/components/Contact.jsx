@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mail, MapPin, ArrowUpRight, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Send, Mail, MapPin, Phone, ArrowUpRight, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 
@@ -148,6 +148,23 @@ function Contact() {
                   {profile.email || 'akalankada2018@gmail.com'}
                   <ArrowUpRight size={12} style={{ opacity: 0.5 }} />
                 </a>
+
+                {profile.phone && (
+                  <a
+                    href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}
+                    aria-label={`Call ${profile.phone}`}
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: '12px',
+                      color: 'var(--text-secondary)', textDecoration: 'none',
+                      fontSize: '15px', transition: 'color 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = 'var(--text-primary)'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
+                  >
+                    <Phone size={16} style={{ color: 'var(--accent-primary-light)' }} aria-hidden="true" />
+                    {profile.phone}
+                  </a>
+                )}
 
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: '12px',
