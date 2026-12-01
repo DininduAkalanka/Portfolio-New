@@ -2,6 +2,8 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const THEME_KEY = 'portfolio_theme';
+const DEFAULT_THEME = 'dark';
+const THEME_COLORS = { dark: '#0b1120', light: '#f8fafc' };
 
 // localStorage can throw (Safari private mode, blocked cookies, quota).
 // The theme is a nice-to-have, so storage failures must never crash the app.
@@ -17,60 +19,27 @@ const themeStorage = {
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  // 1. Initial theme selection: Check localStorage override -> Fallback to System Preference (prefers-color-scheme)
+  // Dark by default for every new visitor (device setting is not followed);
+  // a visitor's own choice from the toggle is remembered.
   const [theme, setTheme] = useState(() => {
     const saved = themeStorage.get();
-    if (saved && (saved === 'dark' || saved === 'light')) {
-      return saved;
-    }
-    // Auto-detect OS system setting
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'dark'; // High-end default for modern tech portfolios
+    return saved === 'dark' || saved === 'light' ? saved : DEFAULT_THEME;
   });
 
-  // Track if user explicitly clicked the toggle override
+  // Only a visitor's explicit toggle is saved, so the default stays dark for everyone else
   const [hasManualOverride, setHasManualOverride] = useState(() => {
-    return !!themeStorage.get();
+    const saved = themeStorage.get();
+    return saved === 'dark' || saved === 'light';
   });
 
-  // 2. Apply data-theme attribute & save to localStorage when theme changes
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    // Keep the mobile browser bar in step with the page
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
     if (hasManualOverride) {
       themeStorage.set(theme);
     }
   }, [theme, hasManualOverride]);
-
-  // 3. Listen to OS system color-scheme changes dynamically if no manual override is set
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const handleSystemThemeChange = (e) => {
-      // Only auto-switch if user hasn't set a manual preference in localStorage
-      if (!themeStorage.get()) {
-        setTheme(e.matches ? 'dark' : 'light');
-      }
-    };
-
-    // Modern & legacy listener support
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleSystemThemeChange);
-    } else {
-      mediaQuery.addListener(handleSystemThemeChange);
-    }
-
-    return () => {
-      if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener('change', handleSystemThemeChange);
-      } else {
-        mediaQuery.removeListener(handleSystemThemeChange);
-      }
-    };
-  }, []);
 
   const toggleTheme = () => {
     setHasManualOverride(true);

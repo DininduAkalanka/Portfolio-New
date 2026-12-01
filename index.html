@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Prevent Theme Flash (Anti-FOUC) — Auto-detects System Preference or Saved Theme -->
+    <!-- Prevent theme flash: dark by default, or the visitor's saved choice from the toggle -->
     <script>
       (function() {
         try {
           var saved = localStorage.getItem('portfolio_theme');
-          var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
       })();
@@ -29,8 +29,7 @@
       content="Dinindu Akalanka, Computer Science undergraduate at the University of Jaffna. I build web, mobile and AI software for real users, from a textile retailer's day-to-day system to tools for students and emergency responders."
     />
     <meta name="author" content="Dinindu Akalanka" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b1120" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack) -->

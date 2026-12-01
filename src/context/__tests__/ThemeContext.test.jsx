@@ -1,5 +1,5 @@
 import { render, screen, act } from '@testing-library/react';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ThemeProvider, useTheme } from '../ThemeContext';
 
 // A simple test component that consumes the theme context
@@ -13,55 +13,62 @@ const TestComponent = () => {
   );
 };
 
+const renderTheme = () =>
+  render(
+    <ThemeProvider>
+      <TestComponent />
+    </ThemeProvider>
+  );
+
 describe('ThemeContext', () => {
   beforeEach(() => {
-    // Clear localStorage and document attributes before each test
     localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('provides light theme by default as requested by the user', () => {
-    render(
-      <ThemeProvider>
-        <TestComponent />
-      </ThemeProvider>
-    );
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('uses the dark theme by default for a new visitor', () => {
+    renderTheme();
+    expect(screen.getByTestId('theme-value').textContent).toBe('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    // the default is not saved, only a visitor's own choice is
+    expect(localStorage.getItem('portfolio_theme')).toBeNull();
+  });
+
+  it('stays dark even when the device prefers a light theme', () => {
+    vi.stubGlobal('matchMedia', (query) => ({
+      matches: query.includes('light'),
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    renderTheme();
+    expect(screen.getByTestId('theme-value').textContent).toBe('dark');
+  });
+
+  it('toggles from dark to light and remembers the choice', () => {
+    renderTheme();
+    act(() => {
+      screen.getByText('Toggle Theme').click();
+    });
+    expect(screen.getByTestId('theme-value').textContent).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('portfolio_theme')).toBe('light');
+  });
+
+  it('restores a saved light choice on the next visit', () => {
+    localStorage.setItem('portfolio_theme', 'light');
+    renderTheme();
     expect(screen.getByTestId('theme-value').textContent).toBe('light');
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });
 
-  it('toggles theme from light to dark when toggleTheme is called', () => {
-    render(
-      <ThemeProvider>
-        <TestComponent />
-      </ThemeProvider>
-    );
-    
-    const toggleBtn = screen.getByText('Toggle Theme');
-    
-    // Initial state
-    expect(screen.getByTestId('theme-value').textContent).toBe('light');
-    
-    // Toggle to dark
-    act(() => {
-      toggleBtn.click();
-    });
-    
+  it('ignores an invalid saved value and falls back to dark', () => {
+    localStorage.setItem('portfolio_theme', 'purple');
+    renderTheme();
     expect(screen.getByTestId('theme-value').textContent).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(localStorage.getItem('portfolio_theme')).toBe('dark');
-  });
-
-  it('initializes theme from localStorage if available', () => {
-    localStorage.setItem('portfolio_theme', 'dark');
-    
-    render(
-      <ThemeProvider>
-        <TestComponent />
-      </ThemeProvider>
-    );
-    
-    expect(screen.getByTestId('theme-value').textContent).toBe('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });
