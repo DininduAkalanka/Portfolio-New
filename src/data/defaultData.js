@@ -381,26 +381,30 @@ export const portfolioData = {
     {
       id: "1",
       icon: "code",
-      title: "Web applications",
-      features: ["Full web apps, from interface to database", "Secure sign-in, payments and user roles", "Admin dashboards for day-to-day operations", "Responsive on every screen size"]
+      title: "Full-stack web development",
+      description: "Complete web applications, from the database and API to a responsive interface.",
+      features: ["End-to-end application architecture", "API design and third-party integrations", "Data modelling and database design", "Secure authentication, access control and payments"]
     },
     {
       id: "2",
       icon: "brain",
-      title: "AI features",
-      features: ["Assistants that answer from your own data", "Image classification for real-world reports", "Demand forecasting and recommendations", "Reliable fallbacks when AI is unavailable"]
+      title: "AI integration",
+      description: "Practical AI features built into real products, designed to be accurate and reliable.",
+      features: ["Language-model and AI assistant integration", "Intelligent search over business data", "Machine learning for vision, prediction and insights", "Responsible AI with built-in safeguards"]
     },
     {
       id: "3",
       icon: "mobile",
-      title: "Mobile apps",
-      features: ["iOS and Android from one codebase", "Sign-in and cloud sync with Firebase", "Designs turned into polished, working screens"]
+      title: "Mobile app development",
+      description: "Cross-platform mobile apps that feel native on every device.",
+      features: ["Cross-platform development from a single codebase", "Cloud-connected apps with real-time data", "Offline-ready experiences and notifications", "Clean, intuitive mobile interfaces"]
     },
     {
       id: "4",
       icon: "cloud",
-      title: "Cloud and deployment",
-      features: ["Automated build and release pipelines", "Cloud infrastructure on AWS", "Containerised apps with Docker", "Clear documentation for hand-over"]
+      title: "Cloud and DevOps",
+      description: "Deploying, automating and maintaining applications in the cloud.",
+      features: ["Scalable cloud infrastructure and deployment", "Containerised, portable applications", "Automated build, test and release pipelines", "Monitoring, security and clear documentation"]
     }
   ]
 };
