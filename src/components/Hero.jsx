@@ -11,14 +11,12 @@ function Hero() {
   const { profile } = usePortfolio();
 
   // Dynamic roles list specializing in Full Stack, AI/LLM, and Automation Systems
-  const roles = profile.roles && profile.roles.length > 0
-    ? profile.roles
-    : [
-        "Full Stack Developer",
-        "AI & LLM Systems Engineer",
-        "Automation Systems Developer",
-        "AI/ML Engineer"
-      ];
+  // Rotating line: honest titles plus availability (falls back to roles)
+  const roles = profile.headlines?.length > 0
+    ? profile.headlines
+    : profile.roles?.length > 0
+      ? profile.roles
+      : ["Computer Science Undergraduate", "Full-Stack Developer"];
 
   const handleScroll = (e, id) => {
     e.preventDefault();

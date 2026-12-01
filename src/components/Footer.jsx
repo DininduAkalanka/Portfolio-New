@@ -26,7 +26,7 @@ function Footer() {
         <div className="site-footer__top">
           <div>
             <p className="site-footer__name">{name}</p>
-            <p className="site-footer__tagline">Full-stack developer &amp; AI engineer · {profile.location || 'Sri Lanka'}</p>
+            <p className="site-footer__tagline">Computer Science undergraduate · {profile.location || 'Sri Lanka'}</p>
           </div>
 
           {social.length > 0 && (

@@ -3,10 +3,16 @@ import profilePhoto from '../assets/profile-photo.webp';
 export const portfolioData = {
   profile: {
     name: "Dinindu Akalanka",
+    // Honest titles for a student (shown in the hero editor)
     roles: [
+      "Computer Science Undergraduate",
+      "Full-Stack Developer"
+    ],
+    // Rotating hero line: the roles plus availability for recruiters
+    headlines: [
+      "Computer Science Undergraduate",
       "Full-Stack Developer",
-      "AI & LLM Systems Engineer",
-      "Cloud & DevOps Engineer"
+      "Open to internships & entry-level roles"
     ],
     bio: "I'm pursuing a four-year BSc (Hons) in Computer Science at the University of Jaffna, and I learn best by building things that solve real-world problems.\n\nI started with small projects and kept taking on bigger ones: a tour-booking website, a disaster-response tool and a study app for fellow students. I then led a five-person team building the platform a textile retailer now runs on in live production, covering everything from online orders and payments to its production floor, and deployed the same system to AWS myself to strengthen my cloud skills.\n\nI'm most interested in using modern technology and AI to turn everyday work into simple, reliable digital platforms that make people's jobs easier.",
     shortBio: "I use modern technology and AI to solve real-world problems and make everyday work easier.",
@@ -78,7 +84,7 @@ export const portfolioData = {
       imageBg: "#181818",
       tags: ["AWS", "Terraform", "ECS Fargate", "GitHub Actions", "Docker", "RDS PostgreSQL", "ECR", "ALB", "IAM / OIDC", "Secrets Manager", "CloudWatch", "Cloud Map"],
       category: "Cloud & DevOps",
-      role: "Cloud & DevOps Engineer",
+      role: "Infrastructure & CI/CD",
       team: "Solo Project",
       timeline: "14 Build Phases",
       liveUrl: "",
@@ -110,7 +116,7 @@ export const portfolioData = {
       imageBg: "#f2f0eb",
       tags: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "pgvector", "RAG", "WhatsApp API", "Docker"],
       category: "AI/ML",
-      role: "Full Stack Architect",
+      role: "Full-Stack Developer",
       team: "Solo Project",
       timeline: "4 Months",
       liveUrl: "https://commerce-pilot-multi-tenant-saa-s-c.vercel.app/login",
@@ -120,12 +126,12 @@ export const portfolioData = {
 
       id: "1",
       title: "CrisisFlow — AI-Powered Disaster Response Platform",
-      description: "Engineered an AI-powered disaster response platform that assists emergency management teams by automating incident analysis, geospatial intelligence, and crisis coordination. The platform integrates computer vision, natural language processing, vector similarity search, and spatial analytics to classify disaster events, extract actionable information from multilingual emergency reports, detect duplicate incidents, and visualize high-priority response zones through interactive mapping. Designed using a scalable API-first architecture with real-time system monitoring, performance optimization, and containerized deployment.",
+      description: "Built an AI-powered disaster response platform that assists emergency management teams by automating incident analysis, geospatial intelligence, and crisis coordination. The platform integrates computer vision, natural language processing, vector similarity search, and spatial analytics to classify disaster events, extract actionable information from multilingual emergency reports, detect duplicate incidents, and visualize high-priority response zones through interactive mapping. Designed using a scalable API-first architecture with real-time system monitoring, performance optimization, and containerized deployment.",
       shortDescription: "Intelligent disaster response platform using TensorFlow (87% accuracy) to classify and coordinate emergency incidents in real-time with interactive mapping.",
       image: "/projects/crisisflow.webp",
       tags: ["React", "FastAPI", "Python", "PostgreSQL", "TensorFlow", "Docker"],
       category: "AI/ML",
-      role: "Lead Architect",
+      role: "Team Lead",
       team: "3 Engineers",
       timeline: "3 Months",
       liveUrl: "",
@@ -166,7 +172,7 @@ export const portfolioData = {
     {
       id: "4",
       title: "CeylonTour.com — Tourism Management Platform",
-      description: "Architected and developed a full-stack digital tourism and itinerary management platform designed to streamline travel bookings and customer inquiries. The platform features an automated reservation engine with SMTP mailer integration for instant customer booking verifications, parameterized SQL database security against injection vulnerabilities, custom responsive UI layouts, and direct WhatsApp API dispatch. Built to deliver reliable performance, optimized database query execution, and seamless cross-device accessibility for high-traffic tourism operations.",
+      description: "Designed and developed a full-stack digital tourism and itinerary management platform designed to streamline travel bookings and customer inquiries. The platform features an automated reservation engine with SMTP mailer integration for instant customer booking verifications, parameterized SQL database security against injection vulnerabilities, custom responsive UI layouts, and direct WhatsApp API dispatch. Built to deliver reliable performance, optimized database query execution, and seamless cross-device accessibility for high-traffic tourism operations.",
       shortDescription: "Full-featured tourism & booking management platform featuring real-time itinerary reservation, automated SMTP email dispatch, secure SQL parameterization, and instant WhatsApp customer integration.",
       image: "/projects/ceylontour.webp",
       tags: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
@@ -246,7 +252,7 @@ export const portfolioData = {
     {
       id: "2",
       type: "work",
-      role: "React Native & React.js Engineer",
+      role: "React & React Native Developer (Freelance)",
       company: "Upwork",
       companyUrl: "https://www.upwork.com",
       logo: "/logos/upwork.webp",
