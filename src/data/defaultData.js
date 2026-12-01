@@ -381,7 +381,7 @@ export const portfolioData = {
     {
       id: "1",
       icon: "code",
-      title: "Full-stack web development",
+      title: "Full-stack engineering",
       description: "Complete web applications, from the database and API to a responsive interface.",
       features: ["End-to-end application architecture", "API design and third-party integrations", "Data modelling and database design", "Secure authentication, access control and payments"]
     },
