@@ -3,13 +3,15 @@ import profilePhoto from '../assets/profile-photo.webp';
 export const portfolioData = {
   profile: {
     name: "Dinindu Akalanka",
-    // Honest titles for a student (shown in the hero editor)
+    // What I do (shown in the hero code card); fields backed by projects, not inflated job titles
     roles: [
-      "Computer Science Undergraduate",
-      "Full-Stack Developer"
+      "Full-Stack Developer",
+      "AI & Machine Learning Engineering",
+      "Cloud & DevOps Engineering",
+      "Automation Systems Engineering"
     ],
-    // Rotating hero line: the roles plus availability for recruiters
-    // Rotating hero line: fields I work in (backed by projects), not inflated job titles
+    degree: "BSc (Hons) Computer Science",
+    // Rotating hero line: education, the fields above and availability for recruiters
     headlines: [
       "Computer Science Undergraduate",
       "Full-Stack Developer",

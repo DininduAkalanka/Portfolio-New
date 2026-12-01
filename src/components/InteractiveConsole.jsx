@@ -18,9 +18,10 @@ function profileTokens(profile) {
   const json = JSON.stringify({
     name: profile.name,
     roles: profile.roles,
+    degree: profile.degree,
     location: profile.location,
-    status: 'open_to_work',
-    focus: 'Full-Stack Dev & Applied AI',
+    status: 'undergraduate, open_to_work',
+    focus: 'AI for real-world problems',
   }, null, 2);
   const tokens = [];
   json.split('\n').forEach((line, i, all) => {
